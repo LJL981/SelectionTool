@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<html data-page-node-id="tB2B1bemy1o5vSHG1wdUmI" lang="zh-CN">
+<head data-page-node-id="BUMRioH3xkJLScJ8CBKinh">
+<meta data-page-node-id="c44nTYyFOlsaKOg8Pt7aZf" charset="UTF-8">
+<meta data-page-node-id="jSXlXOirggoKurN2nJjrTN" content="width=device-width, initial-scale=1" name="viewport">
+<title data-page-node-id="AEqx6o3WOwmcAmPokX06gq" data-pnid-children="422tRHeLRhnmC3ERAw1KZp">施耐德选型助手 · 断路器 OSMC · 按钮 XB2 · 继电器 RSL/RXM/RPM/RPF</title>
+<style data-page-node-id="vSSH8m8o27xUJ1T0ObW4IT" data-pnid-children="osqTD0FdYc6WlFHtDRaU7V">
+:root{
+  --green:#3DCD58; --green-d:#2BA746; --green-t:#EAF7EC;
+  --ink:#16231B; --ink2:#3C4C43; --muted:#6E7E75;
+  --bg:#F1F5F2; --card:#FFFFFF; --line:#DCE4DE; --chip:#EEF3EF;
+  --warn:#B26A00; --warn-bg:#FFF6E5; --err:#C0392B; --err-bg:#FDECEA;
+  --ok:#2BA746; --ok-bg:#EAF7EC;
+  --mono:ui-monospace,"Cascadia Mono","Consolas","SF Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  background:var(--bg); color:var(--ink); font-size:14px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- top bar（参照 NIDE 官网：白底 / 蓝标 / 黑字导航 / 胶囊按钮） ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50; background:#fff;
+  border-bottom:1px solid #EAECEE;
+  transition:box-shadow .35s ease;
+}
+.topbar.shrink{box-shadow:0 2px 14px rgba(0,0,0,.09)}
+.topbar-in{
+  max-width:1320px; margin:0 auto; padding:0 22px; height:74px;
+  display:flex; align-items:center; transition:height .35s ease;
+}
+.topbar.shrink .topbar-in{height:58px}
+
+/* 标识：NIDE 蓝色标 + 竖线 + 产品名 */
+.brand{display:flex;align-items:center;gap:14px;flex:none;height:100%;
+  cursor:pointer;text-decoration:none;color:inherit}
+.brand-logo{display:flex;align-items:center;color:#0F5EC5}
+.brand-logo svg{display:block;height:26px;width:58px;transition:height .35s ease,width .35s ease}
+.topbar.shrink .brand-logo svg{height:22px;width:49px}
+.brand-div{width:1px;height:26px;background:#DDE2E6;transition:height .35s ease}
+.topbar.shrink .brand-div{height:20px}
+.brand-txt strong{display:block;font-size:15.5px;font-weight:600;letter-spacing:.2px;
+  color:#111;line-height:1.3;white-space:nowrap}
+.brand-txt span{display:block;font-size:11px;color:#8C959C;letter-spacing:.7px;margin-top:2px;white-space:nowrap}
+
+/* 导航：黑字、宽间距、悬停与选中为品牌蓝 + 2px 下划线 */
+.tabs{display:flex;align-items:stretch;gap:clamp(14px,1.7vw,26px);margin-left:36px;flex:1;min-width:0;
+  overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  border:0;background:transparent;font:inherit;font-size:14.5px;color:#111;
+  padding:0;position:relative;cursor:pointer;white-space:nowrap;flex:none;
+  display:flex;align-items:center;transition:color .3s ease;
+}
+.tab::after{
+  content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#005FD5;
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
+}
+.tab:hover{color:#005FD5}
+.tab.on{color:#005FD5;font-weight:600}
+.tab.on::after{transform:scaleX(1)}
+
+/* 首页导航：仅在品类首页出现 */
+.home-nav{display:none;align-items:stretch;gap:clamp(24px,2.6vw,44px);margin-left:40px;align-self:stretch}
+body:not(.incat) .home-nav{display:flex}
+.home-nav a{display:flex;align-items:center;font-size:14.5px;color:#111;cursor:pointer;
+  position:relative;transition:color .3s ease}
+.home-nav a::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#005FD5;
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.home-nav a:hover{color:#005FD5}
+.home-nav a:hover::after{transform:scaleX(1)}
+
+/* 右侧：离线状态 + 胶囊按钮 + 版本号 */
+.top-right{display:flex;align-items:center;gap:14px;flex:none;margin-left:auto;padding-left:26px}
+.status{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#6E7A82;white-space:nowrap}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 3px rgba(61,205,88,.16)}
+.badge-ver{font-size:12px;color:#A2AAB0;letter-spacing:.5px;padding-left:14px;
+  border-left:1px solid #E6EAED;flex:none}
+@media(max-width:1180px){.badge-ver{display:none}}
+@media(max-width:980px){.status{display:none}}
+@media(max-width:720px){
+  .topbar-in{height:60px;padding:0 16px}
+  .brand-txt span{display:none}
+  .brand-div{display:none}
+  .brand-logo svg{height:23px;width:51px}
+  .tabs{margin-left:20px;gap:18px}
+  .home-nav{margin-left:20px;gap:18px}
+  .home-nav a{font-size:14px}
+  .tab{font-size:14px}
+  .top-right{gap:10px;padding-left:16px}
+}
+/* ---------- layout ---------- */
+main{max-width:1320px;margin:0 auto;padding:20px 22px 60px}
+.view{display:none}
+.view.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.grid-main{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+@media(max-width:1040px){.grid-main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 16px;border-bottom:1px solid var(--line);background:#FBFDFB;
+}
+.panel-head h2{font-size:13.5px;font-weight:700;letter-spacing:.4px}
+.panel-head .sub{font-size:11.5px;color:var(--muted)}
+.panel-body{padding:16px}
+.gr{padding:14px 16px;border-bottom:1px dashed var(--line)}
+.gr:last-child{border-bottom:0}
+.gr-t{font-size:11px;font-weight:700;color:var(--green-d);letter-spacing:1.2px;margin-bottom:10px;text-transform:uppercase}
+.f{margin-bottom:12px}
+.f:last-child{margin-bottom:0}
+.f>label,.f>.lbl{display:block;font-size:12px;color:var(--ink2);margin-bottom:5px;font-weight:500}
+.f .hint{font-weight:400;color:var(--muted);font-size:11px;margin-left:4px}
+input[type=number],select,input[type=text]{
+  width:100%;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:7px;
+  font:inherit;font-size:13.5px;color:var(--ink);background:#fff;outline:none;transition:.15s;
+}
+select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4.5L6 8.5L10 4.5' fill='none' stroke='%236E7E75' stroke-width='1.6' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(61,205,88,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;
+  font:inherit;font-size:12.5px;color:var(--ink2);cursor:pointer;transition:.12s;
+}
+.chip:hover{border-color:#B9C9BE}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(43,167,70,.25)}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.chip.mini{padding:4px 9px;font-size:12px}
+.chip.sw{display:inline-flex;align-items:center;gap:6px}
+.chip.sw i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block;flex:none}
+.chip.sw.on i{box-shadow:0 0 0 2px rgba(255,255,255,.65)}
+.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px}
+.scene{
+  text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+  cursor:pointer;font:inherit;transition:.13s;
+}
+.scene:hover{border-color:var(--green);box-shadow:0 2px 10px rgba(43,167,70,.12);transform:translateY(-1px)}
+.scene b{display:block;font-size:12.5px;margin-bottom:2px}
+.scene span{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+.mono{font-family:var(--mono)}
+.dash{color:var(--muted);font-size:12px}
+/* ---------- result ---------- */
+.res-hero{padding:18px 18px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#F6FBF7,#fff)}
+.res-caption{font-size:11.5px;color:var(--muted);letter-spacing:.6px;margin-bottom:4px}
+.model{
+  font-family:var(--mono);font-size:34px;font-weight:700;letter-spacing:-.5px;color:var(--ink);
+  line-height:1.1;word-break:break-all;
+}
+.model.none{color:var(--err);font-size:22px;font-family:inherit}
+.res-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:5px;background:var(--chip);color:var(--ink2);font-weight:600}
+.tag.g{background:var(--green-t);color:var(--green-d)}
+.tag.w{background:var(--warn-bg);color:var(--warn)}
+.tag.r{background:var(--err-bg);color:var(--err)}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media(max-width:560px){.spec{grid-template-columns:repeat(2,1fr)}}
+.spec div{background:#fff;padding:9px 12px}
+.spec dt{font-size:10.5px;color:var(--muted);letter-spacing:.4px}
+.spec dd{font-size:13px;font-weight:600;margin-top:1px}
+.calc{padding:14px 18px;border-top:1px solid var(--line)}
+.calc h3,.checks h3{font-size:12px;letter-spacing:.6px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.calc table{width:100%;border-collapse:collapse;font-size:12.5px}
+.calc td{padding:4px 0;vertical-align:top}
+.calc td:first-child{color:var(--muted);width:58%}
+.calc td:last-child{font-family:var(--mono);text-align:right;font-weight:600}
+/* 组成明细（组合型号 → 散件） */
+table.comp-t{width:100%;border-collapse:collapse;font-size:12.5px}
+table.comp-t th{font-size:11px;font-weight:600;color:var(--muted);text-align:left;
+  padding:0 0 6px;border-bottom:1px solid var(--line);letter-spacing:.3px}
+table.comp-t th:nth-child(3){text-align:right}
+table.comp-t td{padding:7px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+table.comp-t td:nth-child(2){color:var(--ink2);padding-right:10px}
+table.comp-t td:nth-child(3){text-align:right;font-family:var(--mono);font-weight:600}
+table.comp-t tr:last-child td{border-bottom:0}
+table.comp-t tfoot td{border:0;padding-top:9px}
+table.comp-t .mono{font-family:var(--mono)}
+.checks{padding:14px 18px;border-top:1px solid var(--line)}
+.ck{display:flex;gap:9px;font-size:12.5px;padding:5px 0;align-items:flex-start}
+.ck i{flex:none;width:15px;height:15px;border-radius:50%;font-style:normal;font-size:10px;display:grid;place-items:center;color:#fff;margin-top:2px;font-weight:700}
+.ck.ok i{background:var(--ok)}
+.ck.warn i{background:#E0A030}
+.ck.err i{background:var(--err)}
+.ck.info i{background:#8AA396}
+.ck span{color:var(--ink2)}
+.ck b{color:var(--ink)}
+.actions{display:flex;gap:8px;padding:14px 18px;border-top:1px solid var(--line);background:#FBFDFB;flex-wrap:wrap}
+.btn{
+  border:0;border-radius:8px;padding:9px 16px;font:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn.primary{background:var(--green);color:#fff;box-shadow:0 1px 2px rgba(43,167,70,.3)}
+.btn.primary:hover{background:var(--green-d)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.btn.ghost:hover{border-color:#B9C9BE;background:var(--chip)}
+.btn.ghost.arm{border-color:var(--err);color:var(--err);background:var(--err-bg)}
+/* ---------- 浮动清单抽屉 ---------- */
+.bom-fab{
+  position:fixed;right:0;bottom:120px;z-index:70;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  padding:14px 9px 14px 11px;border:1px solid var(--line);border-right:0;
+  border-radius:12px 0 0 12px;background:#fff;color:var(--ink2);font:inherit;
+  cursor:pointer;box-shadow:-8px 0 22px rgba(22,35,27,.1);
+  transition:background .15s,color .15s,opacity .2s,transform .2s;
+}
+.bom-fab:hover{background:var(--green-t);color:var(--green-d)}
+.bom-fab-txt{writing-mode:vertical-rl;letter-spacing:3.5px;font-size:12px;font-weight:700}
+.bom-fab-badge{
+  min-width:20px;height:20px;border-radius:11px;background:var(--green);color:#fff;
+  font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;
+  font-family:var(--mono);transition:.2s;
+}
+.bom-fab-badge.zero{background:#C6D2CA}
+.bom-fab.pulse{animation:bomPulse .5s ease}
+@keyframes bomPulse{0%{transform:scale(1)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+body.bom-open .bom-fab{opacity:0;pointer-events:none;visibility:hidden}
+
+.bom-drawer{
+  position:fixed;z-index:80;top:12px;right:12px;bottom:12px;
+  width:436px;max-width:calc(100vw - 24px);
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 18px 50px rgba(22,35,27,.2);
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateX(calc(100% + 26px));opacity:0;pointer-events:none;
+  transition:transform .3s cubic-bezier(.32,.72,0,1),opacity .22s;
+}
+body.bom-open .bom-drawer{transform:none;opacity:1;pointer-events:auto}
+.bd-head{display:flex;align-items:flex-start;justify-content:space-between;padding:15px 16px 10px;flex:none}
+.bd-head h2{font-size:14.5px;letter-spacing:.3px}
+.bd-head .sub{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.bd-x{border:0;background:var(--chip);color:var(--ink2);width:28px;height:28px;border-radius:8px;
+  cursor:pointer;font-size:18px;line-height:1;display:grid;place-items:center;flex:none;transition:.13s}
+.bd-x:hover{background:var(--err-bg);color:var(--err)}
+.bd-seg{display:flex;gap:3px;background:var(--chip);border-radius:9px;padding:3px;margin:0 16px 8px;flex:none}
+.bd-seg button{border:0;background:transparent;font:inherit;font-size:12.5px;color:var(--muted);
+  padding:7px 0;border-radius:7px;cursor:pointer;flex:1;font-weight:600;transition:.13s}
+.bd-seg button i{font-style:normal;font-family:var(--mono);font-size:11px;opacity:.75;margin-left:4px}
+.bd-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(22,35,27,.12)}
+.bd-body{flex:1;overflow-y:auto;padding:4px 8px 8px 14px;overscroll-behavior:contain}
+.bd-body::-webkit-scrollbar{width:8px}
+.bd-body::-webkit-scrollbar-thumb{background:#D5DFD8;border-radius:4px}
+.bd-foot{flex:none;padding:11px 16px;border-top:1px solid var(--line);background:#FBFDFB;
+  font-size:12px;color:var(--muted);line-height:1.75}
+.bd-foot b{color:var(--ink);font-family:var(--mono);font-weight:700}
+.bd-acts{display:flex;gap:8px;padding:11px 16px 14px;flex:none}
+.bd-acts .btn{flex:1;justify-content:center;padding:8px 10px;font-size:12.5px}
+/* 清单行 */
+.bom-list{padding-top:2px}
+.bi{padding:9px 8px 9px 0;border-bottom:1px solid #EDF2EE}
+.bi:last-child{border-bottom:0}
+.bi-main{display:flex;align-items:center;gap:7px}
+.bi-n{flex:none;width:16px;font-size:11px;color:#A8B5AC;font-family:var(--mono)}
+.bi-m{font-family:var(--mono);font-weight:700;font-size:12.5px;flex:1;min-width:0;overflow-wrap:anywhere}
+.bi-x{flex:none;font-size:10.5px;color:var(--muted);font-family:var(--mono);white-space:nowrap;
+  background:var(--chip);padding:1px 6px;border-radius:5px}
+.bi-q{width:46px!important;height:26px!important;font-size:12px!important;text-align:center;
+  flex:none;padding:0 4px!important;border-radius:6px!important}
+.bi-d{font-size:11.5px;color:var(--muted);line-height:1.5;padding:3px 0 0 23px;overflow-wrap:anywhere}
+.del{border:0;background:transparent;color:#B6C2BA;cursor:pointer;font-size:17px;line-height:1;
+  padding:0 4px;border-radius:5px;flex:none;transition:.12s}
+.del:hover{background:var(--err-bg);color:var(--err)}
+.empty{padding:40px 18px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9}
+.empty span{font-size:11.5px;color:#9AA89F}
+/* ---------- matrix ---------- */
+.mx-wrap{overflow-x:auto}
+table.mx{border-collapse:separate;border-spacing:3px;font-size:11.5px;min-width:820px}
+table.mx.narrow{min-width:520px}
+.mx th{font-weight:700;color:var(--muted);font-size:11px;padding:4px 2px;text-align:center;white-space:nowrap}
+.mx th.rowh{text-align:left;padding-left:8px;color:var(--ink2);white-space:nowrap}
+.mx td{padding:0}
+.mx button{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:5px;padding:6px 2px;
+  font:inherit;font-size:11px;font-family:var(--mono);color:var(--ink2);cursor:pointer;transition:.1s;
+  white-space:nowrap;
+}
+.mx button:hover{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.mx .band{background:var(--chip)}
+/* ---------- cards / text ---------- */
+.sec{margin-bottom:18px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.sec-h h2{font-size:15px}
+.sec-h span{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h4{font-size:13px;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.card p{font-size:12.5px;color:var(--ink2)}
+.card .code{font-family:var(--mono);font-size:11.5px;color:var(--green-d);margin-top:8px;font-weight:600;word-break:break-all}
+.card .note{font-size:11.5px;color:var(--muted);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.k{font-size:10px;padding:1px 6px;border-radius:4px;background:var(--chip);color:var(--muted);font-weight:600}
+.k.g{background:var(--green-t);color:var(--green-d)}
+.k.b{background:#EAF1FB;color:#2C6BB5}
+.k.o{background:var(--warn-bg);color:var(--warn)}
+.prose{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;font-size:13px;color:var(--ink2)}
+.prose h3{font-size:13.5px;color:var(--ink);margin:16px 0 7px}
+.prose h3:first-child{margin-top:0}
+.prose p{margin-bottom:8px}
+.prose ul{margin:0 0 10px 18px}
+.prose li{margin-bottom:5px}
+.prose table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 12px}
+.prose th,.prose td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+.prose th{background:#FBFDFB;font-size:11.5px;color:var(--muted);letter-spacing:.5px}
+.prose code{font-family:var(--mono);background:var(--chip);padding:1px 5px;border-radius:4px;font-size:12px}
+.callout{border-left:3px solid var(--green);background:var(--green-t);padding:10px 14px;border-radius:0 8px 8px 0;font-size:12.5px;margin:10px 0}
+.callout.w{border-color:#E0A030;background:var(--warn-bg)}
+.foot{max-width:1320px;margin:0 auto;padding:0 22px 40px;font-size:11.5px;color:var(--muted)}
+.toast{
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#16231B;color:#fff;font-size:13px;padding:10px 18px;border-radius:9px;z-index:99;transition:.22s;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* ---------- 品类首页 ---------- */
+.crumb{display:none;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);flex:none;
+  padding-left:14px;margin-left:4px;border-left:1px solid var(--line);max-width:230px;overflow:hidden}
+body.incat .crumb{display:none}
+.crumb b{color:var(--ink);font-weight:600;white-space:nowrap}
+.crumb .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1120px){.crumb .sep,.crumb .sub{display:none}}
+#tabs{display:none}
+body.incat #tabs{display:flex}
+.home-btn{
+  display:none;align-items:center;justify-content:center;gap:6px;
+  height:34px;padding:0 18px;border:1px solid #D6DBDF;background:#fff;border-radius:17px;
+  font:inherit;font-size:13px;color:#111;cursor:pointer;flex:none;
+  transition:background .3s ease,border-color .3s ease,color .3s ease;
+}
+body.incat .home-btn{display:inline-flex}
+.home-btn:hover{background:#005FD5;border-color:#005FD5;color:#fff}
+
+.home-hero{text-align:center;padding:30px 0 30px}
+.home-hero .eyebrow{font-size:10.5px;letter-spacing:2.4px;color:var(--green-d);font-weight:700}
+.home-hero h1{font-size:27px;letter-spacing:.4px;margin:9px 0 10px;font-weight:700}
+.home-hero p{font-size:13px;color:var(--muted);max-width:600px;margin:0 auto;line-height:1.7}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1020px;margin:0 auto}
+@media(max-width:820px){.cats{grid-template-columns:1fr}}
+.cat-card{
+  position:relative;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:26px 26px 20px;cursor:pointer;font:inherit;color:inherit;
+  transition:.18s;overflow:hidden;display:block;width:100%;
+}
+.cat-card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc)}
+.cat-card:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 12px 28px rgba(22,35,27,.1)}
+.cat-card:active{transform:translateY(-1px)}
+.cat-card.b{--acc:var(--green-d);--acc-bg:var(--green-t)}
+.cat-card.x{--acc:#1B7C8C;--acc-bg:#E7F4F6}
+.cat-ico{width:46px;height:46px;border-radius:11px;background:var(--acc-bg);color:var(--acc);
+  display:grid;place-items:center;margin-bottom:15px}
+.cat-card h2{font-size:19px;letter-spacing:.2px;font-weight:700}
+.cat-card .en{font-size:10.5px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;margin:4px 0 11px}
+.cat-card .desc{font-size:12.5px;color:var(--ink2);line-height:1.7;min-height:44px}
+.cat-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.cat-tags span{font-size:11px;background:var(--chip);color:var(--ink2);padding:3px 8px;border-radius:6px}
+.cat-go{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);
+  padding-top:13px;font-size:12.5px;color:var(--acc);font-weight:600}
+.cat-go .n{font-size:11.5px;color:var(--muted);font-weight:400}
+.home-note{max-width:1020px;margin:22px auto 0;font-size:11.5px;color:var(--muted);
+  display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.home-note b{color:var(--ink2);font-weight:600}
+
+@media print{
+  .topbar,.actions,.del,.foot,.tab{display:none!important}
+  body{background:#fff}
+  .panel{border:1px solid #ccc;break-inside:avoid}
+  .view{display:none!important}
+  .view.on{display:block!important}
+  .bom-fab,.bd-seg,.bd-acts,.bd-x{display:none!important}
+  .bi-q{border:0!important;background:transparent!important;width:36px!important;
+    -moz-appearance:textfield;-webkit-appearance:none;appearance:none;font-weight:700}
+  .bom-drawer{
+    position:static;transform:none!important;opacity:1!important;pointer-events:auto!important;
+    width:auto;max-width:100%;height:auto;bottom:auto;box-shadow:none;overflow:visible;
+    border:1px solid #ccc;border-radius:0;margin-top:16px;break-before:page;
+  }
+  .bd-body{overflow:visible;padding:0}
+  .bi{break-inside:avoid}
+}
+/* ---------- 继电器模块补充样式 ---------- */
+.res-sub{font-size:12.5px;color:var(--ink2);margin-top:5px}
+.alt{padding:14px 18px;border-top:1px solid var(--line);background:#FBFDFB}
+.alt h3{font-size:12px;letter-spacing:.6px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.alt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;
+  border-bottom:1px dashed var(--line);font-size:12.5px}
+.alt-row:last-child{border-bottom:0}
+.alt-row .am{font-family:var(--mono);font-weight:700}
+.alt-row .ad{color:var(--muted);font-size:11.5px}
+.btn.sm{padding:5px 11px;font-size:12px}
+.pin{display:flex;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px}
+.pin span{background:var(--chip);padding:3px 8px;border-radius:5px}
+.mx td .rowh{font-family:var(--mono)}
+table.mx.plain td{padding:6px 8px;border-bottom:1px dashed var(--line);font-size:12px;color:var(--ink2)}
+table.mx.plain td.rowh{font-family:var(--mono);font-weight:600;color:var(--ink)}
+/* 三品类首页 */
+.cats{grid-template-columns:repeat(3,1fr);max-width:1240px;gap:16px}
+@media(max-width:1080px){.cats{grid-template-columns:1fr 1fr;max-width:1020px}}
+@media(max-width:700px){.cats{grid-template-columns:1fr}}
+.cat-card.r{--acc:#6A4FB6;--acc-bg:#F2ECFB}
+.cat-card{padding:24px 24px 18px}
+.cat-card h2{font-size:18px}
+
+</style>
+<script data-page-node-id="ho1lhypJWduer41Qpy1ZZe" async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body data-page-node-id="PCaLUWTG5GC7ngfIvHVzdq">
+
+<header data-page-node-id="TThmNWbJhJTlxAKa4Xij9x" class="topbar" id="topbar">
+  <div data-page-node-id="RD8tIp5edzqItarUj6Vqek" class="topbar-in">
+    <a data-page-node-id="jSkc42VsmXmLIlbgb21YIx" class="brand" id="logoHome" title="返回品类首页">
+      <span data-page-node-id="aBtmpg7sDMQjtcbGFI6chq" class="brand-logo"><svg data-page-node-id="3VJT497Jxc7i5EgrPVPPi3" aria-label="NIDE 耐达" role="img" viewBox="0 0 71.803 32.2" xmlns="http://www.w3.org/2000/svg"><path data-page-node-id="IkYANDFU7oW2J8fsCf0ASU" d="M46.457,4.488V35.1c3.385,0,9.3.362,12.209-.575A9.07,9.07,0,0,0,62.3,31.815c1.84-2.268,1.43-7.049,1.43-10.056V11.751A8.085,8.085,0,0,0,61.033,5.8c-2.744-2.366-5.554-2.054-9.2-2.07H46.457ZM52.6,30.664V8.267a9.5,9.5,0,0,1,3.73,0c1.167.477,1.134,1.972,1.15,2.925.1,5.176,0,10.894,0,16.12,0,1.265,0,2.6-.986,3.089A16.6,16.6,0,0,1,52.6,30.664ZM67.934,4.7V35.068H83.216V30.549H74.08V21.5h9.153V17.272H74.08c-.115-2.383-.1-6.869,0-9.1H83.2V3.683H67.918ZM35.6,35h6.228V3.551H35.629Zm-23,7.279.69-.115a1.643,1.643,0,0,0,.279.986.871.871,0,0,0,.657.263.937.937,0,0,0,.526-.148.69.69,0,0,0,.312-.378,2.383,2.383,0,0,0,.082-.789V37.812h.838v4.256a3.023,3.023,0,0,1-.2,1.216,1.282,1.282,0,0,1-.592.657,2,2,0,0,1-.969.23,1.643,1.643,0,0,1-1.249-.477,1.988,1.988,0,0,1-.394-1.413Zm9.366-4.47h.822v3.6a4.223,4.223,0,0,1-.214,1.512,1.791,1.791,0,0,1-.756.887,2.744,2.744,0,0,1-1.462.362,3.024,3.024,0,0,1-1.43-.312,1.725,1.725,0,0,1-.805-.871,4.453,4.453,0,0,1-.23-1.643V37.812H18.7v3.6a3.106,3.106,0,0,0,.164,1.2,1.15,1.15,0,0,0,.509.608,1.89,1.89,0,0,0,.9.2A1.643,1.643,0,0,0,21.563,43a2.366,2.366,0,0,0,.394-1.643Zm2.416,4.239h.789a1.643,1.643,0,0,0,.246.772,1.545,1.545,0,0,0,.641.493A2.465,2.465,0,0,0,27,43.5a2.235,2.235,0,0,0,.838-.148,1.2,1.2,0,0,0,.542-.378.92.92,0,0,0,.164-.542.789.789,0,0,0-.164-.509,1.216,1.216,0,0,0-.559-.361,8.823,8.823,0,0,0-1.117-.312,4.765,4.765,0,0,1-1.2-.394,1.643,1.643,0,0,1-.674-.575,1.413,1.413,0,0,1-.214-.789,1.512,1.512,0,0,1,.263-.871,1.643,1.643,0,0,1,.789-.641,3.188,3.188,0,0,1,1.15-.214,3.089,3.089,0,0,1,1.216.23,1.725,1.725,0,0,1,.822.657,1.873,1.873,0,0,1,.3.986h-.789a1.282,1.282,0,0,0-.427-.9,1.643,1.643,0,0,0-1.085-.3,1.775,1.775,0,0,0-1.1.279.805.805,0,0,0-.345.657.707.707,0,0,0,.246.559,3.286,3.286,0,0,0,1.249.444,7.64,7.64,0,0,1,1.38.394,1.89,1.89,0,0,1,.805.641,1.63,1.63,0,0,1-.033,1.824,1.807,1.807,0,0,1-.822.69,2.793,2.793,0,0,1-1.2.246,3.549,3.549,0,0,1-1.413-.263,2.1,2.1,0,0,1-.9-.739,2.185,2.185,0,0,1-.362-1.117Zm8.216,2V38.535h-2.12v-.723H35.4v.723H33.361v5.521Zm6.063,0V37.812h4.207v.723H39.408v1.988h2.941v.739H39.408v2.826Zm6.376-3.023a2.448,2.448,0,0,0,.608,1.775,1.972,1.972,0,0,0,1.512.641,2.038,2.038,0,0,0,1.545-.641,2.711,2.711,0,0,0,.592-1.857,3.286,3.286,0,0,0-.246-1.331,2.1,2.1,0,0,0-.756-.887,2,2,0,0,0-1.117-.312,2.1,2.1,0,0,0-1.512.608,2.711,2.711,0,0,0-.69,2Zm-.854,0a3.385,3.385,0,0,1,.838-2.432,2.793,2.793,0,0,1,2.153-.887,2.974,2.974,0,0,1,1.643.427,2.547,2.547,0,0,1,1.052,1.15,3.7,3.7,0,0,1,.378,1.643,3.566,3.566,0,0,1-.394,1.643,2.58,2.58,0,0,1-1.085,1.134,3.056,3.056,0,0,1-1.512.394,2.991,2.991,0,0,1-1.643-.427,2.81,2.81,0,0,1-1.068-1.167,3.664,3.664,0,0,1-.427-1.5Zm8.3-.509h1.775a3.056,3.056,0,0,0,.887-.115.937.937,0,0,0,.477-.378,1.019,1.019,0,0,0,.181-.559.969.969,0,0,0-.329-.739,1.545,1.545,0,0,0-1.019-.279H52.471Zm-.822,3.484V37.763h2.711a3.73,3.73,0,0,1,1.282.164,1.5,1.5,0,0,1,.69.592,1.873,1.873,0,0,1,.263.937,1.643,1.643,0,0,1-.444,1.134,2.169,2.169,0,0,1-1.315.575,2.136,2.136,0,0,1,.493.312,3.615,3.615,0,0,1,.69.838l1.068,1.643H56.054l-.822-1.3a9.992,9.992,0,0,0-.592-.854,1.643,1.643,0,0,0-.427-.427,1.1,1.1,0,0,0-.378-.164H52.422v2.777Zm8.725,0V37.763h4.519v.723H61.2v2.038h3.451v.739H61.2V43.4h3.845v.723Zm7.394-2.563h2.136l-.657-1.725c-.2-.542-.345-.969-.444-1.315a7.689,7.689,0,0,1-.345,1.2Zm-1.791,2.563,2.4-6.244h.9l2.547,6.244h-.937l-.723-1.84H67.507l-.69,1.89ZM72.7,42h.772a1.643,1.643,0,0,0,.263.772,1.5,1.5,0,0,0,.624.493,2.547,2.547,0,0,0,.97.181,2.1,2.1,0,0,0,.822-.148,1.052,1.052,0,0,0,.542-.378.937.937,0,0,0,.181-.542.9.9,0,0,0-.164-.509,1.282,1.282,0,0,0-.575-.361,8.216,8.216,0,0,0-1.1-.312,4.93,4.93,0,0,1-1.216-.394,1.643,1.643,0,0,1-.657-.575,1.43,1.43,0,0,1-.23-.789,1.528,1.528,0,0,1,.279-.871,1.643,1.643,0,0,1,.772-.641,3.286,3.286,0,0,1,2.383,0,1.643,1.643,0,0,1,.805.657,1.89,1.89,0,0,1,.312.986h-.789a1.364,1.364,0,0,0-.444-.9,2.185,2.185,0,0,0-2.169,0,.805.805,0,0,0-.345.657.756.756,0,0,0,.23.559,3.287,3.287,0,0,0,1.249.444,8.413,8.413,0,0,1,1.4.394,1.742,1.742,0,0,1,.789.641,1.5,1.5,0,0,1,.263.887,1.775,1.775,0,0,1-.279.937,1.89,1.89,0,0,1-.822.69,2.843,2.843,0,0,1-1.2.246,3.5,3.5,0,0,1-1.413-.263,1.922,1.922,0,0,1-.9-.739,2.185,2.185,0,0,1-.345-1.068Zm8.331,2v-2.6l-2.4-3.6h.986l1.249,1.89a11.758,11.758,0,0,1,.624,1.052l.69-1.1,1.216-1.84h.969l-2.5,3.6v2.646ZM13.659,35.15h6.573v-14.1c.739,1.84,3.747,13.622,4.092,14.164h6.819V3.436H24.57V17.519L20.232,3.42H13.659Z" fill="currentColor" fill-rule="evenodd" transform="translate(-12.563 -3.42)"/></svg></span>
+      <span data-page-node-id="H5PoZyDkr4brNmjcDlH3qS" class="brand-div"></span>
+      <span data-page-node-id="hN9VqxjAbfo4Ix1yfEmpPu" class="brand-txt">
+        <strong data-page-node-id="2bua9vCEvJy99n1XR2NAEs"><!--pnid:PKkcugN5pzTrcRzIsYoP5z-->OSMART 选型助手</strong>
+        <span data-page-node-id="DKW6rN1YTEmRGyqo2ETD2o"><!--pnid:Td18I81nrWgsZu4EwJQFjp-->低压配电与工业控制</span>
+      </span>
+    </a>
+    <div data-page-node-id="gIaOlJDCMVyhmOpLbyeImF" class="crumb" id="crumb"></div>
+    <nav data-page-node-id="fZwqZd5kzX6qbCrubet3qj" class="tabs" id="tabs"></nav>
+    <nav data-page-node-id="wjPHE8lLJRw97Bm5kPaCtk" class="home-nav" id="homeNav">
+      <a data-page-node-id="BIaDaCGEvmKXEZlB6GyEds" data-cat="breaker"><!--pnid:GKewmCGMbCXUudXDMG6DYi-->小型断路器</a>
+      <a data-page-node-id="SozYx2wiPw9Fb13scgyuJS" data-cat="xb2"><!--pnid:9cUw2QlUIMWABpEZ9XjmBA-->按钮与指示灯</a>
+      <a data-page-node-id="llHLohJz40HIjwbHotEddS" data-cat="relay"><!--pnid:qzU4TMD1KtHPRSYwZL8eSg-->电磁式继电器</a>
+    </nav>
+    <div data-page-node-id="ctyO72zBBayXFd9vLB6V2o" class="top-right">
+      <span data-page-node-id="dxKIreuCy8dIt3ydEGdse5" class="status"><i data-page-node-id="4kYvVKDvYtz8Q2q1EwJ3gK"></i><!--pnid:DI46tF8rRxvzIj93u6oq4i-->本地离线</span>
+      <button data-page-node-id="cokvBoxC3JOXZ3WiJkmMIJ" class="home-btn" id="btnHome"><!--pnid:xpyx3pRZamCMuvEEqqc9n0-->← 品类首页</button>
+      <span data-page-node-id="zYdn2nMj8sl6v7ZfF9eN2A" class="badge-ver"><!--pnid:P8ldMcsAJ7C9Tq5fWWspmM-->v2.1</span>
+    </div>
+  </div>
+</header>
+
+<main data-page-node-id="zgyJ7IgyAlLo1NnV1omzHZ">
+  <!--pnid:IRjHZUcbAxXgIdRqdgtJbv--><!-- ============ 0. 品类首页 ============ -->
+  <section data-page-node-id="dvoT3eE4GYeAmqaEImlIWy" class="view on" id="view-home">
+    <div data-page-node-id="jrZfkuftwCtRvXZeL9u5oD" class="home-hero">
+      <div data-page-node-id="OFJK02cYEHHxzfeTh3yQv9" class="eyebrow"><!--pnid:bNCJycy9U1ZnOZS7HlVG3Y-->SCHNEIDER ELECTRIC · SELECTION TOOL</div>
+      <h1 data-page-node-id="OOtf3Kten1EPh6fGknqaZI"><!--pnid:7KhEoC9TRkE9gAr1Tr87yL-->先选品类，再选型号</h1>
+      <p data-page-node-id="Ts5E4LGvovIavbQL0tjd2h"><!--pnid:DAldLfPoQwF9mSvfJXWKXk-->断路器、按钮、继电器是三条独立的选型线，参数逻辑、编码规则、降额方式都不相通。选一个进去，工具只显示该品类的全部内容，清单也各自独立。</p>
+    </div>
+
+    <div data-page-node-id="JChBI9S212nGJoXhZPZvTh" class="cats">
+      <button data-page-node-id="o4kVtbGep3fujrjloiqznA" class="cat-card b" data-cat="breaker">
+        <div data-page-node-id="Qvgh9tmfzMzka5SeFIBZQM" class="cat-ico">
+          <svg data-page-node-id="OUdy3VchL2C65r4U8HQQKT" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="24">
+            <rect data-page-node-id="6dbqrYmCytvXOYtfPOVidV" height="18" rx="1.5" width="7" x="3" y="3"/><rect data-page-node-id="9d7FsdkoFk5vdsZcrC4e6V" height="18" rx="1.5" width="7" x="14" y="3"/>
+            <path data-page-node-id="8eZkYQ3xOo5BzSvJKpie8L" d="M5.2 8h2.6M5.2 12h2.6M16.2 8h2.6M16.2 12h2.6"/>
+          </svg>
+        </div>
+        <h2 data-page-node-id="mcybMHQPpzRbWLcD2EnPuE"><!--pnid:hPi6PEIFw8YXEslmqwKJLP-->小型断路器</h2>
+        <div data-page-node-id="oogxFa2l60mdXKXNSBNPjK" class="en"><!--pnid:uIYWkEh70IGEcDErmTGh3m-->OSMC32N · OSMC65H</div>
+        <div data-page-node-id="UnabHVBlXGPTsHK2kcXyiB" class="desc"><!--pnid:IvkBcQAhVfIG4aaLvmWNoD-->按负载算电流、按温度降容、按短路电流定分断能力，直接输出订货号。含型号矩阵、附件选配、降容表。</div>
+        <div data-page-node-id="z9bEA1bGKXodAOperCWvBM" class="cat-tags">
+          <span data-page-node-id="78XoquOeQsFBbYraOO4Ag3"><!--pnid:v1aZQ9Eh9USFcuX21TF2uJ-->1–63 A</span><span data-page-node-id="tmxx2QyCQJkz22t0fEtyKf"><!--pnid:MaMmvrL9f75d4NKORtvnBO-->1P–4P</span><span data-page-node-id="yoE3CzMzwiOoEU4pKPaq9F"><!--pnid:W1yuRq0i5mlrKNtSwaoPyM-->B / C / D 曲线</span><span data-page-node-id="raB2gqPmltJKVsDinP8eRs"><!--pnid:cCtYcSWPt7m3XXRLjcqnIe-->6 kA · 10 kA</span><span data-page-node-id="jG4rNPvpZk4Grf8qf0OCSN"><!--pnid:jibBMwlBSrZqwp9PvndegG-->18 mm/极</span>
+        </div>
+        <div data-page-node-id="Lc3wTpXbemwMM9udIXvQqO" class="cat-go"><span data-page-node-id="RJxHusCM41mglkfQpSr4aq"><!--pnid:ICFEqxExbehMJAXAL9iTWM-->进入断路器选型 →</span><span data-page-node-id="dfuxS1wjtFsXEOqvPUZJcb" class="n"><!--pnid:BpAUDUsMQm5V4RoKn5QN7i-->4 个模块</span></div>
+      </button>
+
+      <button data-page-node-id="vVlmYRgPfbl2wQjl8ut5K2" class="cat-card x" data-cat="xb2">
+        <div data-page-node-id="7l6aig9w9YMubnQcJsU8Pg" class="cat-ico">
+          <svg data-page-node-id="DTQGoC9Ujop9PKyULdPjU0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="24">
+            <circle data-page-node-id="dV3282KEE1UkkXL7GaXtcN" cx="12" cy="12" r="9"/><circle data-page-node-id="1TYQRZDl0LgVVdeHu8sQIG" cx="12" cy="12" r="4.2"/><path data-page-node-id="O4YcWtiwMLQTnWXnfaqUeo" d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21"/>
+          </svg>
+        </div>
+        <h2 data-page-node-id="MPtBBZkxYO5wdgpJ2MBSck"><!--pnid:OCNKiqc8DK3M9LWutOFwGo-->按钮与指示灯</h2>
+        <div data-page-node-id="G4ineNYU4HhhlVziBrHF1E" class="en"><!--pnid:pxr12xPYiAqPswgJUBPZsf-->Harmony XB2 · Ø22</div>
+        <div data-page-node-id="iNFqKicO7lRPiWmAbe4MU2" class="desc"><!--pnid:ZUf4fdZHHBswNFszvjaYIl-->按功能、颜色、触点、灯压组合出型号，颜色语义按 IEC 60204-1 约束。含选择开关、急停、钥匙开关速查。</div>
+        <div data-page-node-id="fVmnHW5m0NvdA9l8aeZY5d" class="cat-tags">
+          <span data-page-node-id="yKWiimENXnJ0iCohPcy36e"><!--pnid:brVSpSRBG4W5cZ2jzfKGlT-->Ø22.5 开孔</span><span data-page-node-id="JF2mjU7sssNIkBJPbqXjxv"><!--pnid:sN1fGI6uERPe2Wus6gYzNx-->IP65</span><span data-page-node-id="0oHPPEfejUylE1MULZBxOh"><!--pnid:vrwfeGxZq9z33wouMjJJCq-->10 A / 600 V</span><span data-page-node-id="2n2ttzpGYEQGIrLV5x7qHk"><!--pnid:9NYQDMuB63hdPcAWbjMKh2-->24V · 220V · 380V</span><span data-page-node-id="Sv8oEU7IVPhKLZz6OYqMGU"><!--pnid:WJiMTNAcbMsvDy9rMKObc2-->A600</span>
+        </div>
+        <div data-page-node-id="SkEsrqHrzXqDiJzhYhpu8s" class="cat-go"><span data-page-node-id="XoEI11NSqFlFEYgMIwWNOj"><!--pnid:DrdHmDkH8g9vv2iMfANmHT-->进入按钮选型 →</span><span data-page-node-id="XPhyIxItDfvwPzXtC8jhii" class="n"><!--pnid:dkrzSfrDnzM5x3NKAY5QS3-->3 个模块</span></div>
+      </button>
+
+      <button data-page-node-id="rl-card" class="cat-card r" data-cat="relay">
+        <div data-page-node-id="H5cnXgoDlvyl8tsTXgeNQC" class="cat-ico">
+          <svg data-page-node-id="w6UO1Fu3h1ms5cbNhjMqqp" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="24">
+            <rect data-page-node-id="Xz6FsPrc2m7s9t43r6TyV0" height="12" rx="2" width="18" x="3" y="6"/>
+            <path data-page-node-id="ihOnX2fxvCrpwUXMfNZScE" d="M7 6V4.5M12 6V4.5M17 6V4.5M7 19.5V18M12 19.5V18M17 19.5V18"/>
+            <path data-page-node-id="73PNZ3K8J4ruZwlkp7rQS9" d="M6.5 12h3.2l1.6-2.4 1.4 4.8 1.6-2.4h3.2"/>
+          </svg>
+        </div>
+        <h2 data-page-node-id="oHcmjiYFR57hxJaDQMFD62"><!--pnid:b7tsdbZbnIGl3swSLWFz1P-->电磁式继电器</h2>
+        <div data-page-node-id="dxRLiaGtMg65RplyVjLpKy" class="en"><!--pnid:0bcKqETYuJSeY3PTTgkB8R-->Harmony RSL · RXM · RPM · RPF</div>
+        <div data-page-node-id="u6diZf2VbAT7nCECxIesYZ" class="desc"><!--pnid:ulx8weDORYfzSNyYCCfxdB-->按触点组数、负载类型、线圈电压选型，触点按使用类别降额，底座按针数与电流一起配。含全集型号矩阵、底座对照、镀金低电平型。</div>
+        <div data-page-node-id="vLmaOQmGVCj4KPRtTEM9FM" class="cat-tags">
+          <span data-page-node-id="AjhLpL3cC5vmPUylqlUr5V"><!--pnid:M1wGNPy2CI6GCxcLF6GxtU-->1–4 CO</span><span data-page-node-id="xdKYgMdmoWUxPE19wFUm8r"><!--pnid:tG4gtWXdQmQjKlp30Az06h-->3–30 A</span><span data-page-node-id="IJAvKYypwvLVgkNtHhDYHh"><!--pnid:2c8InHeNxNRSeovMjVOwBC-->DC 12–220 V</span><span data-page-node-id="pAy7Up8dJyjoYrirM70anY"><!--pnid:mzJQw0jO3KiXz7mbubToNb-->AC 24–240 V</span><span data-page-node-id="PW36cV6Vuxu7ij0rbCgGrX"><!--pnid:qgS6aoPGERIwU9EdeQlgKc-->6 mm 超薄</span>
+        </div>
+        <div data-page-node-id="xCfzqMAjNl0KGtMExs8iej" class="cat-go"><span data-page-node-id="vB01uSuA7U83NdMP3WwRoR"><!--pnid:nmRnPLi6IFia3yKDawYYPV-->进入继电器选型 →</span><span data-page-node-id="c5ocHJJKIarz1PzYye17OQ" class="n"><!--pnid:tX7XXRpq6Tf183iANEmaAi-->5 个模块</span></div>
+      </button>
+    </div>
+
+    <div data-page-node-id="aaCA2JV2aH8Fe582hxQuUT" class="home-note">
+      <span data-page-node-id="Z1nk2BWtkA4D3VEANlGJl0"><b data-page-node-id="JDd6zTTBeUBRcIAjOQmjeX"><!--pnid:41XEeCCQsyEmT10xgwG314-->三个品类的清单互相独立</b><!--pnid:Tn86jypUgxpswO9hAr78Qn-->，各自导出 CSV</span>
+      <span data-page-node-id="svFh2AkVumpgD8a8zTwaA2"><!--pnid:zuF3cpm2LJ82Cr8czl7W0y-->数据源：施耐德电气中国官网 · 2026-12</span>
+      <span data-page-node-id="diKne5B7KPbjSzkWpQhCAY"><!--pnid:pBf83BC6VApHzNjQgKfQMY-->纯本地运行，不联网不上传</span>
+    </div>
+  </section>
+
+  <!--pnid:CFceAkZzNR1CF00VzCop7T--><!-- ============ 1. 选型 ============ -->
+  <section data-page-node-id="1Zh2tOEtKQFbDQc4JthDXf" class="view" id="view-calc">
+    <div data-page-node-id="hqzqYWXldE9pMTvaV6oscj" class="grid-main">
+      <!--pnid:0wQTepSNCZzPeRlsih0Rvp--><!-- inputs -->
+      <div data-page-node-id="5qMPv8nNbtaBYp3hF3AuEm" class="panel">
+        <div data-page-node-id="LlGw4etIR9jXy6quziGtbO" class="panel-head">
+          <h2 data-page-node-id="0x3YdxosCicXXQN23w9OB5"><!--pnid:fYHxmgdPb3e0fziIV5jITX-->输入条件</h2>
+          <button data-page-node-id="HwEpWLtWg2u201PG24CG9q" class="btn ghost" id="btnReset" style="padding:4px 10px; font-size:12px"><!--pnid:PFJTr7NGgXvh03XFd5Azz6-->重置</button>
+        </div>
+
+        <div data-page-node-id="clYZxLbj3wbUjRiCPioOqD" class="gr">
+          <div data-page-node-id="rUETqFFZftmKlCt5Gg4uZL" class="gr-t"><!--pnid:J8vGp1H37AyR24yWBDsrnt-->系统参数</div>
+          <div data-page-node-id="ufAsmAYMuEwHe0gr3nfU9A" class="f">
+            <span data-page-node-id="hfDU83hzfLHBgojqRL722c" class="lbl"><!--pnid:mU0lZ6GYwM2vVtuFBCFmax-->供电制式</span>
+            <div data-page-node-id="8x6s1ykvW3scL8C5UIFrnr" class="chips" id="cPhase">
+              <button data-page-node-id="fmN2O5cO7t0is2JZP4BiFO" class="chip" data-v="single"><!--pnid:6fjG7qZefDmlfFPNTM0frQ-->单相 220V</button>
+              <button data-page-node-id="I3jbwnVbE92teNS9sH9DSI" class="chip on" data-v="three"><!--pnid:5CkD4A29OY7RXxnGWsRc4r-->三相 380V</button>
+            </div>
+          </div>
+          <div data-page-node-id="K6undlUModK9G7uszIOp0Q" class="f">
+            <label data-page-node-id="zGjW1W579XFkNrc9bkdXOp" for="loadType"><!--pnid:OK5L8Q0mZZSAi4MGXm22ng-->负载类型 <span data-page-node-id="GzEmP5qKYb2HaU4fmfPFFu" class="hint"><!--pnid:7U3iitfy5K0XQ050EWa06R-->决定默认 cosφ / 曲线 / 裕量</span></label>
+            <select data-page-node-id="4ZSBKwqJ4UmcbL23p9ZuQs" id="loadType"></select>
+          </div>
+          <div data-page-node-id="oBYEdZoawM3mfd2YOygRuo" class="f">
+            <span data-page-node-id="G0fzfHlhnxR949sRVXxO3L" class="lbl"><!--pnid:2GvcRB1OhQS14kz29RPjo2-->输入方式</span>
+            <div data-page-node-id="pqaeZVdtPdT3akuLWEgRBH" class="chips" id="cMode">
+              <button data-page-node-id="zoc3doZ5B0jV275xuqcl4f" class="chip on" data-v="power"><!--pnid:JXgwLSjYuYWgQ5R7DtS6x5-->按功率</button>
+              <button data-page-node-id="FVvJZOzAklgppzWr3gEefn" class="chip" data-v="current"><!--pnid:dUpaX3evlP5SEkX8mv39up-->按电流</button>
+            </div>
+          </div>
+          <div data-page-node-id="fzsBVKnZsd3M8PGQBVP4Or" class="row2">
+            <div data-page-node-id="VBdpNuAPydRYVfVRAz5E72" class="f">
+              <label data-page-node-id="598cYBlm1SuXTgayQo0qxs" for="power" id="lblPower"><!--pnid:78CB7iDEkewG01h0pLAX2j-->功率 <span data-page-node-id="UJ58O81MZZrdpaXuBYXMcI" class="hint"><!--pnid:1lYX8a4mUYpvv9W5i3ZSiU-->kW</span></label>
+              <input data-page-node-id="H5aIxJBQsBH9UKCGNtCUrP" id="power" min="0.01" step="0.1" type="number" value="7.5">
+            </div>
+            <div data-page-node-id="ZaOLFFIWLQyZ5youF3mKHI" class="f" id="wrapCos">
+              <label data-page-node-id="uMb29iNUeUoGqXkZTtzQdd" for="cos"><!--pnid:cYXg16g4q364JHm6Y0Fyko-->功率因数 cosφ</label>
+              <input data-page-node-id="E0JMSeltyPUrfkmn4EFBgC" id="cos" max="1" min="0.1" step="0.01" type="number" value="0.85">
+            </div>
+          </div>
+          <div data-page-node-id="6pllvqAV5chlem6E03DW6V" class="f" id="wrapEta" style="display:none">
+            <label data-page-node-id="ZzoruhOmiHMdUqlvSc9HpN" for="eta"><!--pnid:YLQnr4zq89K9NEmr2zsraF-->效率 η <span data-page-node-id="EorOdepkgQgaO3WCOL1G3M" class="hint"><!--pnid:26dguRrPz3Bbt0MmUMkN6H-->电机轴功率换算用</span></label>
+            <input data-page-node-id="0MhJV5s1JZrsJ3qbvRx7Sb" id="eta" max="1" min="0.5" step="0.01" type="number" value="0.88">
+          </div>
+        </div>
+
+        <div data-page-node-id="R8OzlhwM5PdsI3oojQZGMS" class="gr">
+          <div data-page-node-id="VKma8OyZDuU8gQ4VF7WyCf" class="gr-t"><!--pnid:2yTdbf7Mus7o24SuXVWErY-->断路器参数</div>
+          <div data-page-node-id="FR5wDJugeIsbIt514tXwTd" class="f">
+            <span data-page-node-id="JWH6geDENy5C2qAVxxB0Sd" class="lbl"><!--pnid:rZtkbDAF00savlGUjvoFw2-->极数</span>
+            <div data-page-node-id="IDt5axPmPGfY5EsurMhfUu" class="chips" id="cPoles">
+              <button data-page-node-id="Mw6itkLH3BzssoDBNU6n9v" class="chip" data-v="1"><!--pnid:T9gL2DLnfR1S76Z2NaSqym-->1P</button>
+              <button data-page-node-id="dWFX6Gn7xm1PaGdJ9GeQtf" class="chip" data-v="2"><!--pnid:LItFhHegngDb5huMckgpyx-->2P</button>
+              <button data-page-node-id="9z2oQ6wvm9BJYd7xRUTx6E" class="chip on" data-v="3"><!--pnid:BIQshsR9diNEaxbMXiPnT1-->3P</button>
+              <button data-page-node-id="N9mkrnhzxQLCEZqL8kMkXa" class="chip" data-v="4"><!--pnid:8djAilWRw4uh7a599WZFuU-->4P</button>
+            </div>
+          </div>
+          <div data-page-node-id="dgQ7IwOSCUdgqyQhOsy1h7" class="f">
+            <span data-page-node-id="RuXkLghk3OenUxdm9TuX7m" class="lbl"><!--pnid:4NC0jECR8TqSmk7xkRtKSX-->脱扣曲线</span>
+            <div data-page-node-id="r7H4cpvps25XDMtHf3ETUt" class="chips" id="cCurve">
+              <button data-page-node-id="xoz48rFXriVsRfzI2tYozj" class="chip on" data-v="C"><!--pnid:cBpSIhlMydH6likDUSAieO-->C · 常规</button>
+              <button data-page-node-id="BzRpTdmlcWVwclUc77r2M7" class="chip" data-v="B"><!--pnid:aNjgRSVz2ZTEKZMThk8TrJ-->B · 阻性</button>
+              <button data-page-node-id="Yt7APy8zOn7MqDxOGkZHsv" class="chip" data-v="D"><!--pnid:evVaWc29Ztm9XseBhthFpC-->D · 动力</button>
+            </div>
+          </div>
+          <div data-page-node-id="YSTRm5wRDWMAvChWBJuiZC" class="f">
+            <span data-page-node-id="hSloQBGRg9qvsUj3Av4hW6" class="lbl"><!--pnid:FIDw7IlcZ6TNZxMXGr04p6-->系列</span>
+            <div data-page-node-id="ywJxkdNjbcIf21tXMSZAF5" class="chips" id="cSeries">
+              <button data-page-node-id="K10A9ho7K3hPDKAQ5uCl4u" class="chip on" data-v="auto"><!--pnid:3gUCV4RX77UuQDg4ApUCY0-->自动匹配</button>
+              <button data-page-node-id="f5OmZJXzNE80ogW718wJx0" class="chip" data-v="OSMC32N"><!--pnid:V7xGk6qLxSHU59GJL6tgHV-->OSMC32N 6kA</button>
+              <button data-page-node-id="AZGDENWwVceV0IGrl5zT1P" class="chip" data-v="OSMC65H"><!--pnid:SaRWvRruXNuhplm7NjP0pJ-->OSMC65H 10kA</button>
+            </div>
+          </div>
+          <div data-page-node-id="AphIvrilDLWugJxlD39NB4" class="row2">
+            <div data-page-node-id="3Mj4dXKVLjS9H5s4lFat0e" class="f">
+              <label data-page-node-id="6l1uGbZ5iwfGX4u6PD7FwD" for="isc"><!--pnid:VxYGvp5UTXwpVvXdjUJmNO-->预期短路电流 <span data-page-node-id="Aqw9CNDMB2kzzqMOCdRpUR" class="hint"><!--pnid:ByAOyWUd31wcEYNKnwYJQj-->kA</span></label>
+              <input data-page-node-id="IPqGYZOLSot7VNEk1xeEoq" id="isc" max="50" min="0.5" step="0.5" type="number" value="6">
+            </div>
+            <div data-page-node-id="JekGrUujk2ZOLFr6Ok8Asi" class="f">
+              <label data-page-node-id="dZLiIuLHFH0RIxsXMMsINX" for="margin"><!--pnid:gqXFYhJpxxhulm1T0R908G-->裕量系数 K</label>
+              <input data-page-node-id="FSKeWaYeIFYeMlar4M9hz1" id="margin" max="2" min="1" step="0.05" type="number" value="1.25">
+            </div>
+          </div>
+        </div>
+
+        <div data-page-node-id="Tu5G6Tb9Qz1wtxiwwWgzPZ" class="gr">
+          <div data-page-node-id="ruIPUPu2vHiInbWaDnNag7" class="gr-t"><!--pnid:RSzICD2AP0LCiwRg3p4eBm-->安装环境修正</div>
+          <div data-page-node-id="6Vb9S233XynoEiGtyMssZG" class="row2">
+            <div data-page-node-id="svnWGhMZdp6OhAV3FTbCPe" class="f">
+              <label data-page-node-id="SOIAeM5g8e9x6YRzRnNosn" for="temp"><!--pnid:DIlOngV576HKV2f6WFCodg-->环境温度 <span data-page-node-id="cP0RLeJGSgocCieZFYsEjl" class="hint"><!--pnid:uOdg5WAxHJOWeJ3xTrpjVA-->℃</span></label>
+              <input data-page-node-id="6TJ6vshimToDaekGozDzpk" id="temp" max="70" min="-20" step="1" type="number" value="40">
+            </div>
+            <div data-page-node-id="jo5lGp0Uc9ieIuZoIHCEoj" class="f">
+              <label data-page-node-id="t5xwar1sCj2ij5R7sbfjk4" for="parallel"><!--pnid:WQl0V3nmitinRCREy8czyf-->并装台数 <span data-page-node-id="x74EqLt7blTdecrHqvVV81" class="hint"><!--pnid:EmPifzaSK65chwRJMIPz1G-->相邻</span></label>
+              <input data-page-node-id="tL3SSW7IyxjhK9Iu72mcqB" id="parallel" max="12" min="1" step="1" type="number" value="1">
+            </div>
+          </div>
+          <div data-page-node-id="cEEQEwHO9DtN00Zq9vImX3" class="f">
+            <label data-page-node-id="pEzVrxBYAncLHQPLgomhKg" for="alt"><!--pnid:cPItsZfllGpnkG6njXPUdK-->安装海拔</label>
+            <select data-page-node-id="c0wXGDpgxh2rdfRjbvPZA9" id="alt">
+              <option data-page-node-id="xi4eQAJFIkyidtcvhvx3bd" value="1000"><!--pnid:oNikHkxAUjNgt7aEsUS1WC-->≤2000 m（不降容）</option>
+              <option data-page-node-id="uCwgHFi422FFosgLKeKRsM" value="2500"><!--pnid:DKCmacBMlXNnUj3MYmrBY1-->2000–3000 m（×0.95）</option>
+              <option data-page-node-id="jNY4CmqxjkyMWvBFmvJmw0" value="3500"><!--pnid:g8Fr9CRVpjrgWELHpoRyvH-->3000–4000 m（×0.90）</option>
+            </select>
+          </div>
+          <div data-page-node-id="cgWkEP8VrfdwE8AdHIG4pc" class="f">
+            <label data-page-node-id="hGIkfqLtwnRmcSA0MXq2Hs" for="qty"><!--pnid:dcjynywyNCLtfwzhzMZPSB-->本回路数量 <span data-page-node-id="YpztvpTzbCBZnPZU7LQcsI" class="hint"><!--pnid:0FQfG02Su8I2lOZTCB3HE1-->加入清单时使用</span></label>
+            <input data-page-node-id="HU0NsikQgIYrYVCJt913RN" id="qty" max="999" min="1" step="1" type="number" value="1">
+          </div>
+        </div>
+      </div>
+
+      <!--pnid:hMNdIggGUKD0m12W3BgDpF--><!-- result -->
+      <div data-page-node-id="4eLRg01yWktfTg1u4SpF3K">
+        <div data-page-node-id="y1pV2R8JCoa8DOvFXzsz9v" class="panel" id="resPanel">
+          <div data-page-node-id="2WYh7eqvyY2GqRjT3rckOx" class="res-hero">
+            <div data-page-node-id="wQhmc1ZOPm7BYOcKyW0FHW" class="res-caption"><!--pnid:X82uCAy1LdmAzxUaojULRJ-->推荐型号 / ORDERING CODE</div>
+            <div data-page-node-id="WcLdez6V8TCGOtzCmosdmG" class="model" id="resModel"><!--pnid:mCm4SYKL7pxBZaBpapll9b-->—</div>
+            <div data-page-node-id="60E8ybdgaARdlx4FRpDF1b" class="res-tags" id="resTags"></div>
+          </div>
+          <div data-page-node-id="o5bE3Cxnn0zZMBZEWallDb" class="spec" id="resSpec"></div>
+          <div data-page-node-id="40LPWNfTdlTYvMeKGglmnP" class="calc" id="resCalc"></div>
+          <div data-page-node-id="GHcZ2DhtyGXniOAusPnR1u" class="checks" id="resChecks"></div>
+          <div data-page-node-id="w30jMQbnrqYNyXmT7lP6Gm" class="actions">
+            <button data-page-node-id="fQ7sUItb4rY67LoxGYZBWo" class="btn primary" id="btnAdd"><!--pnid:kIM84093IL9T99IUYs4Joh-->＋ 加入清单</button>
+            <button data-page-node-id="ngBqdZGh3aD0lEqcI9GSY0" class="btn ghost" id="btnCopy"><!--pnid:UyJRMpXrx4pOjmnFtipkiU-->复制型号</button>
+            <button data-page-node-id="yYWKkMVvJYA01O5JGoW1wC" class="btn ghost" id="btnPrint"><!--pnid:67rsqMQ8M2o4h8OzkogNMt-->打印/另存 PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!--pnid:mVnAvDRCivDmdaxkjHfNuf--><!-- ============ 2. 型号矩阵 ============ -->
+  <section data-page-node-id="1bVojd06oIM08EFJxOYu8a" class="view" id="view-matrix">
+    <div data-page-node-id="InWNqtqRzRS1SAft2qnyqJ" class="sec">
+      <div data-page-node-id="qk3TWaJVjRZVGqEDYtVKuB" class="sec-h"><h2 data-page-node-id="Rlcn6T6oZYLu26Uv0qAQxT"><!--pnid:zBoAsCzkyJvXZEnpc6xjp0-->OSMC32N · 6 kA</h2><span data-page-node-id="PFf0Gk1BamukjB8cthbvFg"><!--pnid:aYoTizaRKjEtbQcdsT2fcx-->IEC 60898-1 / GB 10963.1 · 1P 230V · 2/3/4P 400V · 点击直接加入清单</span></div>
+      <div data-page-node-id="gYVBDiUtSPhgHRqOavg7Yd" class="panel"><div data-page-node-id="LUCEkpa6AIQTcvQuXEsIav" class="panel-body mx-wrap" id="mx32"></div></div>
+    </div>
+    <div data-page-node-id="9kLFOM0sPQZlThgVTWkl8d" class="sec">
+      <div data-page-node-id="Lh6jULKTm0Fn9y2oh3FOpc" class="sec-h"><h2 data-page-node-id="nvR818qnIQl9xUlSAHNrEE"><!--pnid:40Au3pZEDEFlrDuatn7oJc-->OSMC65H · 10 kA</h2><span data-page-node-id="mnxDjs6WBb2ioK8gqh5lLl"><!--pnid:h96RZfsHQDfssVt18HU3oF-->IEC 60947-2 / GB 14048.2 · 1P 240V · 2/3/4P 415V · 点击直接加入清单</span></div>
+      <div data-page-node-id="V90SpmLjq93zLXg4m9JHZx" class="panel"><div data-page-node-id="nKUXIY8TQhiWXPCG2Ajb7e" class="panel-body mx-wrap" id="mx65"></div></div>
+    </div>
+    <div data-page-node-id="w8sd82V30Vb4qbWRuWfpfs" class="callout"><!--pnid:ZLzchj83dFrJYfwI9bf5rp-->
+      型号规则：<code data-page-node-id="cigU5dIkqaGbnVHoeWUrw0" data-pnid-children="gbPe3tgHb2dKgz38yAtXxa">OSMC32N</code><!--pnid:esN4b4usyasY6syAuBKR3O--> + <code data-page-node-id="trUG0nHJ7y6a86QM8Pqjxh" data-pnid-children="hT8k5LbzWfSyCnItm42egn">极数</code><!--pnid:bHd4jvVLGMorCVAPFivEEa--> + <code data-page-node-id="OWR5ovrRggTRnaHsZdMQef" data-pnid-children="qpuoZV60dsFILWIXdeMxVm">曲线</code><!--pnid:BKoQ6VlrY24rhztbJhJ7RA--> + <code data-page-node-id="njTgEmmaDN4iIGintwm17X" data-pnid-children="nnl7vIKhvLbJPtpx51t6jK">额定电流</code><!--pnid:IJemoiDRKwwD5a3d9gLrPv--> —
+      例如 3P / D 曲线 / 32A → <code data-page-node-id="jAYYXVPYyQqzzaEL9uQOSL" data-pnid-children="9fJyvkBitKWdnToHN5sI7X">OSMC32N3D32</code><!--pnid:1Qd12TRu7yoO5L3xJO8drp-->。两个系列 1–63A 共 13 档、3 种曲线、4 种极数，型号完全同构。
+    </div>
+  </section>
+
+  <!--pnid:MbJAqgoptkuKk2gxzIPXH9--><!-- ============ 3. 附件 ============ -->
+  <section data-page-node-id="oCNTMdbcIJ0WpYDFyTEtwc" class="view" id="view-acc">
+    <div data-page-node-id="yGDUn55vZJkd0TBYkEfSaq" class="sec">
+      <div data-page-node-id="8sMzHawqlYwlzwY13pWquf" class="sec-h"><h2 data-page-node-id="ajeBzu2N77QQBejbjsVq3J"><!--pnid:a84FJaplfgW9ooVg89oYID-->电气附件</h2><span data-page-node-id="CA6iaJYOgnlU1oKBYIfDmU"><!--pnid:ebldzTzzB3WwqFCRuoONKL-->卡装在断路器左侧，无需工具；总宽度 ≤54mm，最多 3 个指示类附件</span></div>
+      <div data-page-node-id="TULNDtU7KBDn7Bd85jbMwO" class="cards" id="accElec"></div>
+    </div>
+    <div data-page-node-id="hE1ai93scTqZ1bMZF7HnnE" class="sec">
+      <div data-page-node-id="wSGh3wA3PN7CV5swLUBi3k" class="sec-h"><h2 data-page-node-id="qI4pxoz4Ugl2OQahVhVjjA"><!--pnid:XfSbkXE02AlfUSMwU9VMbG-->机械附件</h2><span data-page-node-id="JiizVyJeSro7pofMQYRcyv"><!--pnid:4PCg7bD3vnS0eaCjQHqA4X-->柜门操作、检修锁定、免拆线更换</span></div>
+      <div data-page-node-id="iLqgswO8N8zpCfORPB2zhq" class="cards" id="accMech"></div>
+    </div>
+    <div data-page-node-id="xLhRSaJmFOFGVm8PNL5qDs" class="callout w"><!--pnid:55wsQXclMqc0mmfqU7ykOw-->
+      附件订货号随控制电压（AC/DC）、触点型式不同而变化，本工具只做功能选配，<b data-page-node-id="SjynG8d1C6zqTByIjdsM4a"><!--pnid:GW3Wc7wMsPgTbV2zxs6T7K-->具体订货号必须按最新样本核对</b><!--pnid:x2Llabdsk5iGZGDsnFmRTE-->。
+      唯一可确认的通用件：OSMC32N / OSMC65H 辅助触点（OF/SD）= <code data-page-node-id="5pqNL9nnPYZVDDAWCPhTh8" data-pnid-children="VO1mmgR1BdNwznz95KsjEr">26924</code><!--pnid:ZyVC8xGfvBzGkordUYt9cL-->。
+    </div>
+  </section>
+
+  <!--pnid:i1yToDCLh1u52SpMHWWPzj--><!-- ============ 4. 依据 ============ -->
+  <section data-page-node-id="4Wp3hMLFPOFPmVxvlJqHaf" class="view" id="view-help">
+    <div data-page-node-id="ig7WudXMvQGY5vHfgbFe0d" class="prose">
+      <h3 data-page-node-id="vuH4aKbeeJtXlEYxamNsS3"><!--pnid:QRGTroMxfNU97bHWcuZE1U-->一、两个系列怎么选</h3>
+      <table data-page-node-id="ldz8h5IIQIFdh2jVawXCQo">
+        <tr data-page-node-id="uHO0VA2A2hPL3kFhENLGrB"><th data-page-node-id="6s3Q6OBkCw7wIRTycLC2xu"><!--pnid:fg5iALuB7JB6SVhMf6MclJ-->项目</th><th data-page-node-id="0EbaKnUnInRDjmVYBLjOY3"><!--pnid:MgPb0DlW2s6xAbHRAubcGy-->OSMC32N</th><th data-page-node-id="VAABTyy5rrhhVJjmK0ZTP4"><!--pnid:QDk4cvk4N2Y7Owtpq50bUb-->OSMC65H</th></tr>
+        <tr data-page-node-id="upme1N1qSpwZRTClw12S69"><td data-page-node-id="x8ibMDV9loyWFlzIRPELbV"><!--pnid:JS1UMZL9tZYDxATdxeqpIy-->分断能力 Icn</td><td data-page-node-id="oGRFFowWmIsGOq3scllQam"><!--pnid:zRA4ka5VRa2sxUpaKNkZwI-->6 kA</td><td data-page-node-id="eBNmockO80RGNOC6fX0Jfq"><!--pnid:5XgijfmsdxmUFsjUhDH9hR-->10 kA</td></tr>
+        <tr data-page-node-id="4ihRNTitoaHtH93hNSNcOk"><td data-page-node-id="sk0GHcLsjTAmXZ5YNNZOcM"><!--pnid:a887TYlpw8mBZHXZUxqR0D-->产品标准</td><td data-page-node-id="lhOcVnfd9LEmDjHR6swZrV"><!--pnid:qnsa82X5CWHnWfoxUIp1Ov-->IEC 60898-1 / GB 10963.1（家用及类似场所）</td><td data-page-node-id="UcM69PXocidBxuqOodc55U"><!--pnid:Doh0pUKUro6YTYpwgL6eBT-->IEC 60947-2 / GB 14048.2（工业用断路器）</td></tr>
+        <tr data-page-node-id="xTfChMLxEVp840tOq3Aj86"><td data-page-node-id="eimXSLlrQwkoV4t5uJfllT"><!--pnid:2DAxvagZtqb3qGEerldzhu-->额定电压</td><td data-page-node-id="nQQAUolg6EvHsxmgxS3fUb"><!--pnid:MgXF1tGsQxL5VypZJBptlt-->1P：230V；2/3/4P：400V</td><td data-page-node-id="vitIs7FOBX39nJ8xhLWb0U"><!--pnid:JFWCmtxwcLCDsEIRq7KKHV-->1P：240V；2/3/4P：415V</td></tr>
+        <tr data-page-node-id="eqQUciguWJdqxVBRDmaSIk"><td data-page-node-id="ivtoBUWFiznGu9FzuGyrJU"><!--pnid:21DuHJ7PTQxvJKkQpctPcX-->额定电流</td><td data-page-node-id="7tO4MheKTyCIgUNtkDU7nu"><!--pnid:uPOG3RIqnSVljpyachxaZG-->1–63A（13 档）</td><td data-page-node-id="R1K6Bei4TSAo6ffzQeFHh5"><!--pnid:PMh8S0m9GxdDVMYnLkUSws-->1–63A（13 档）</td></tr>
+        <tr data-page-node-id="SKaqVVTnC6QMhkABA81030"><td data-page-node-id="DL3MssADbKorLVVULY4zzy"><!--pnid:yxEq4OKBD8ePrqDqWYSwVs-->脱扣曲线</td><td data-page-node-id="UMUu74Uh0a7pcwuNhgq1HX"><!--pnid:EARtHwj3OWP5Hj9hNesJE9-->B / C / D</td><td data-page-node-id="ySCumKsILGJwo1h9ADLkkw"><!--pnid:c7n72zNerAsERowJfnH59F-->B / C / D</td></tr>
+        <tr data-page-node-id="AHJpWhkJerGEuAg8yK9Ra8"><td data-page-node-id="AWI2PBZRaAehiY2b6X9kWu"><!--pnid:mU5KM3KZ2U7MSXj06gyAK9-->电流基准温度</td><td data-page-node-id="FwnHIiSwUtBCq1km2JS5Td"><!--pnid:VhGnQeeg987ix3OGP5yh6S-->30 ℃</td><td data-page-node-id="ca6LwISl03xtkKj32U2GQR"><!--pnid:QHb2bPD8iTRvnwF2lVbIJw-->40 ℃</td></tr>
+        <tr data-page-node-id="0glQpe8EhEMYSlGQQfZknV"><td data-page-node-id="o4ssSttG04F9ULet4NRTiJ"><!--pnid:2ocTpP4RTXOqLRzAmC7SkC-->冲击耐受电压</td><td data-page-node-id="2vXDdeim63RCbtf1TgFgIu"><!--pnid:InQLVL3Sx4PeXuPIFjjNtX-->6 kV</td><td data-page-node-id="D0tn03A6CJDb75sWuDiEoN"><!--pnid:wZU0HfFsyNbedLbnyuHiI1-->4 kV</td></tr>
+        <tr data-page-node-id="8686kfg1u2yjuoaP6S50I0"><td data-page-node-id="lpEivbcJ7YXIZSXwaBaqsJ"><!--pnid:JBl9R8FcLOADCmvbVsjHIz-->认证</td><td data-page-node-id="OjTbLR7lCmhxOwxtMN1tmJ"><!--pnid:sHn41uTFM7V03qKydjesjW-->CCC、CE、CCS、RoHS、REACh</td><td data-page-node-id="LVPJ4FQn7yvWoTKxZreQmf"><!--pnid:xjsoTOKsMLLLmgyOfvjqmX-->CCC、CE、UL、TÜV、RoHS、REACh</td></tr>
+        <tr data-page-node-id="8KVTwzI48DDGL6VU27IIee"><td data-page-node-id="L14WFPsXuwA5kWDT14zWlq"><!--pnid:iFYMy0DrNPaRpWcHdaa9JA-->宽度</td><td data-page-node-id="kJzTHYLlIdITj6C5FIlrR3" colspan="2"><!--pnid:RTN6qvZ75X7AZfZd0ARsAO-->18 mm/极（1P:18 / 2P:36 / 3P:54 / 4P:72）</td></tr>
+        <tr data-page-node-id="WPFPOSQQXsd9cpTv5sbYxa"><td data-page-node-id="DlU8CX6u56kpixSTqVptAQ"><!--pnid:ywz3kysxz0BAveJdNBzeco-->接线端子</td><td data-page-node-id="i7LUKUhttlifJFueULmEds" colspan="2"><!--pnid:mXGmgV3hGYuU9IGWk44sLn-->隧道式；1–32A ≤25mm²，40–63A ≤35mm²</td></tr>
+        <tr data-page-node-id="nYl75dDIwBlkUX0ONbeOjw"><td data-page-node-id="MKx9XcHbcCyU3Rw3Gs7qdt"><!--pnid:pJT0i5cOnZywCZiqEdlt17-->机械寿命</td><td data-page-node-id="Xxt3FMA96HUFHP4ogWfWOS" colspan="2"><!--pnid:7HjeCg9TVHRQOThsADxmYX-->20 000 次</td></tr>
+      </table>
+      <p data-page-node-id="fKkNd6VKpx2GnCM5ODEI14"><b data-page-node-id="FjDYjubI7WfEXslLRzAEHM"><!--pnid:GAzfTD4S9LuUpQHEMhPQp1-->判断规则：</b><!--pnid:kshFZZRNy48RNnNRwZ1O5h-->短路电流 ≤6kA 且按建筑/类似场所标准验收 → OSMC32N；短路电流 6–10kA、或客户/出口要求 IEC 60947-2 与 UL 认证 → OSMC65H。两者外形与安装尺寸一致，可混用同一根导轨。</p>
+
+      <h3 data-page-node-id="KPcUqsUtdAvKNeYqrnLtcr"><!--pnid:tZOwYbcfajjGIJEposiyoP-->二、脱扣曲线</h3>
+      <ul data-page-node-id="HOnZn9RAx3a9gdQ7XT74yU">
+        <li data-page-node-id="PK1QB6eOu1N3FZqkQ1UuT8"><b data-page-node-id="gD2XmytdPg7C4eDtyqPyAW"><!--pnid:zkPFOWXxpTXB59bZ8tp22L-->B（3–5 In）</b><!--pnid:HjXsA9aFT3bXKtg2NbZpAX-->：纯阻性负载、长距离线路（末端短路电流小）、电子设备。<b data-page-node-id="uLtmf9QBSO77Jb3jGZ4hKu"><!--pnid:bI7NTrCn6D8fcs4MxITa7v-->不要用于电机</b><!--pnid:aIeE5atjGsYZdZPn1PDjGl-->，启动即跳。</li>
+        <li data-page-node-id="qAZ2Ngnd0b2ReKBQfoBQjB"><b data-page-node-id="8uDP1Kzibwgk734yPEogb3"><!--pnid:RtxpYb40CU6etib3x6cr0L-->C（5–10 In）</b><!--pnid:YPv9kUrMIAwKLNP6oFQJ3n-->：常规配电、照明、插座、变频器进线。默认首选。</li>
+        <li data-page-node-id="s8xIVgtZQThnOksPclcVtz"><b data-page-node-id="oQG3n90umpCEc4LSFzRGS7"><!--pnid:E073LoAvkdBAIge0VKN3Jx-->D（10–14 In）</b><!--pnid:BXrHunwKx2W1GhhVQSb76I-->：电机、水泵、风机、压缩机、变压器一次侧、电焊机等高冲击负载。</li>
+      </ul>
+      <div data-page-node-id="N8GLH9u2dVMyHoSgoDS90A" class="callout"><!--pnid:QJrdhxkejYEJMlyamNVdnt-->电机回路只选 C/D。D 曲线瞬时脱扣下限 10 In，是躲过直接启动 6–7 倍启动电流的前提；如果 10×In 仍小于启动电流，说明 In 选小了或必须降压启动。</div>
+
+      <h3 data-page-node-id="poSzZTMMu7xDJBpWvtLFJa"><!--pnid:1G0Ly827wGdnbwKzqirLr6-->三、温度与并装降容</h3>
+      <p data-page-node-id="2xpazy6isyBgrpI7mtcCMn"><!--pnid:BP1hAkMbr3X5vujA2YHMKA-->断路器额定电流是在基准温度（32N：30℃，65H：40℃）下标定的，柜内温度普遍 40–55℃。本工具按下列系数折算实际承载能力（IEC 60898 附录参考值）：</p>
+      <table data-page-node-id="C7GcEGfJH8Z0ZfQbinJB4e" id="tempTable"></table>
+      <p data-page-node-id="qcAD1Gl7vw73wSExdoJdFd"><!--pnid:7i3iZIKnhWtXAXMUHnmge7-->并装降容（相邻多台同时满载，散热变差）：1 台 ×1.00；2–3 台 ×0.95；4–6 台 ×0.90；＞6 台 ×0.85。海拔 &gt;2000m 每升高 1000m 约降 5%。</p>
+      <div data-page-node-id="1kLEw67JHhfD9VPWWNK4i1" class="callout w"><!--pnid:aqo97o7WSUdJ4LhhMunV8V-->降容算反了是最常见的选型事故：55℃ 柜内、6 台并装的 C16，实际只能带 ≈11.9A，直接带 15A 负载会长期过热跳闸。</div>
+
+      <h3 data-page-node-id="BgNRoW5UOeRSZlbNF8zCin"><!--pnid:QJjHB0PsmJL7fth1u2HhEj-->四、计算口径</h3>
+      <ul data-page-node-id="myZDbHKZZzfYraVkkBab58">
+        <li data-page-node-id="Lp5ulz8ZSUa5WpxMEXW4Mr"><!--pnid:SGktfVzANor7pKqMIjF2pM-->单相：<code data-page-node-id="hGTusRdjzgZoIYcPFTrD7e" data-pnid-children="dryUU1a3OZQpOXyKC8L3Sx">I = P×1000 / (220 × cosφ × η)</code></li>
+        <li data-page-node-id="KSOfpX7mOova9YrNfsoq28"><!--pnid:lIuLYLxVmZIDwZsKY34vqt-->三相：<code data-page-node-id="rUOEJUtx5bDJqcTwYO8k2Z" data-pnid-children="KfMIm1tLJw69cqhlETUWKm">I = P×1000 / (√3 × 380 × cosφ × η)</code></li>
+        <li data-page-node-id="i29A0xDx0U2bSsuRryiLwl"><!--pnid:dJc5EGc5kDeqexTOf060JT-->电容补偿按容量：<code data-page-node-id="jWp0YXwspN3fDLv1gbDTfr" data-pnid-children="GTl8dJYcpgBoJuYM0C70fq">I = Q×1000 / (√3 × 380)</code></li>
+        <li data-page-node-id="MulzckvpLnsigTqbQDkqkF"><!--pnid:1E72das3AelJs5nOWwzz1d-->选型：<code data-page-node-id="bHar6SsBF0ipGSXi47v8pw" data-pnid-children="oEYvnAeNOmKXiJ1fGkobFm">In ≥ I × K / (Kt × Ka × Kp)</code><!--pnid:MrP9tyRSIJf13ReDjbthYE-->，Kt 温度系数、Ka 海拔系数、Kp 并装系数</li>
+        <li data-page-node-id="GZk5ifu52jnzPQRfAB2yZw"><!--pnid:J9VhLRBJeSK45hmXQtTbH7-->In 取 1/2/3/4/6/10/16/20/25/32/40/50/63 中不小于计算值的最小档</li>
+      </ul>
+
+      <h3 data-page-node-id="WWTxzcNt7zbXwdaBbbIDZQ"><!--pnid:uJV2gyIOtzp8LhwidnQjrt-->五、必须人工确认的地方</h3>
+      <ul data-page-node-id="7GDNJf6ZhC2IniF4Zt5oyg">
+        <li data-page-node-id="JDb9tMj1jGPpgJZ8C9NXzJ"><!--pnid:wPlMVKFjLiNXsYzdlsrK7C-->本工具算的是<b data-page-node-id="ev7f5pDZUc4yePjg4rXkn0"><!--pnid:9hLcelNRTnjqgwmD9QrpLB-->单台负载</b><!--pnid:Gu8ftAYdenVF170ch9GHDY-->的选型，不是整柜短路电流计算；Isc 需由上级变压器容量与线路阻抗实测或计算得出。</li>
+        <li data-page-node-id="AKmPE7Rmv510G720EMguUY"><!--pnid:GbyhIzioaaAWihRi8u22yJ-->上下级选择性：相邻两级 In 至少差 1.6 倍，且上级瞬时脱扣值大于下级；同系列仅靠电流差实现有限选择性。</li>
+        <li data-page-node-id="6aOcTzunYgZWH8aUrGu59l"><!--pnid:c8InUIK7gqQJzXugdJpsMh-->直流回路、400Hz、变频器输出侧不能直接用交流曲线，需查厂家直流参数。</li>
+        <li data-page-node-id="6H1RfE8NeGhZuK3QTRNmuF"><!--pnid:v6N9Ds8r8gryevQGyds1Ia-->Osmart 系列定位 OEM 工业设备与控制柜，<b data-page-node-id="uqNhnanzyXUjBZGPGw5WRY"><!--pnid:CQhnYij7xToMPOCjPXtWje-->官方明确不适用于建筑领域低压配电系统</b><!--pnid:R9RuDpnPOiWWluntJ4e0Zt-->；建筑项目改用 iC65/iC60 系列。</li>
+      </ul>
+
+      <h3 data-page-node-id="AaxA9eHSYdrZT0VTKsZ6nl"><!--pnid:28Km9W0s7MkvW5vacA8VnQ-->六、数据来源</h3>
+      <p data-page-node-id="pDdb9C5DSBwNrJinsgzpcB"><!--pnid:xjsjh1esIviUnJvPuKr3UI-->施耐德电气中国官网产品页（OSMC32N 产品系列 1956、OSMC65H 产品系列 2274）及官方 FAQ FA413746，2026-12 抓取。参数以最新样本为准；价格、货期不含在工具内。</p>
+    </div>
+  </section>
+
+  <!--pnid:T5SMpOmFsIx3aywVCARZ8U--><!-- ============ 4. XB2 按钮 ============ -->
+  <section data-page-node-id="22IkaS1u6VWwKbHbXPwghs" class="view" id="view-xb2">
+    <div data-page-node-id="JpX5Lwg98SCuCaVcuZ1n5S" class="sec">
+      <div data-page-node-id="RfNOVp8oJBDhELccqAuGGm" class="sec-h"><h2 data-page-node-id="DvI4Fqi7tHQMLWHNr26vkK"><!--pnid:7NvgmvosjXt1aeFLikzg6C-->按场景快选</h2><span data-page-node-id="mFcQh1nOcgA7Ls6k7Xnxtc"><!--pnid:UyQbnlHrjq3VEja9UtxVTV-->颜色遵循 IEC 60204-1，点一下出组合型号，下方同时给出散件</span></div>
+      <div data-page-node-id="lZrUFM9EsrhtNTmwjjp60s" class="scenes" id="xScenes"></div>
+    </div>
+
+    <div data-page-node-id="dZRp2eywurMShB3LNYyPAl" class="grid-main">
+      <div data-page-node-id="w3hhc2PyFUnC2jAFjENsQX" class="panel">
+        <div data-page-node-id="LYJMuJq1mWVMm6kh8vus63" class="panel-head"><h2 data-page-node-id="WIEbIViCwDDOkqEjtSd2KK"><!--pnid:iFrGUYA8QtZNOgRNEFVwi8-->选型向导</h2><span data-page-node-id="fHNKy134IiCQfYzhe2IZQE" class="sub"><!--pnid:sD2z69tHQIHNnxkc5xUkDB-->Harmony XB2 · Ø22 金属</span></div>
+        <div data-page-node-id="z2aKPMie4awX0tmKBVmsH6" class="gr">
+          <div data-page-node-id="XEGMxraVq02BYwbEFqBWls" class="gr-t"><!--pnid:G9nGXzjVg060eV2kXHzZZa-->1 · 产品功能</div>
+          <div data-page-node-id="z2wvWYpkpmF0zoF45DR8xa" class="chips" id="xFamily"></div>
+        </div>
+        <div data-page-node-id="UA0bSSUb9ZEJrINOyFyWZB" id="xFields"></div>
+      </div>
+
+      <div data-page-node-id="rrQygcWhj6C9PH01hxkL82" class="panel">
+        <div data-page-node-id="gbNjNNjjWha0iIcMg7xatX" class="res-hero">
+          <div data-page-node-id="NUYsnua9JMAct9GtRiCwRw" class="res-caption"><!--pnid:92qj4sCic13hmy3LChv32J-->推荐型号 / ORDERING CODE</div>
+          <div data-page-node-id="SznVbq2jHSUSAA8MhaeASG" class="model" id="xModel"><!--pnid:WZ4cbZgs9A0RRQb8tMy1Xs-->—</div>
+          <div data-page-node-id="031hE9rLuyILM7jgy8x2gl" class="res-tags" id="xTags"></div>
+        </div>
+        <div data-page-node-id="Akpl9I0Y1RNuGKtlL4g7Nh" class="spec" id="xSpec"></div>
+        <div data-page-node-id="ct0Da387N5UIIiPrRtUXgz" class="calc" id="xParts"></div>
+        <div data-page-node-id="U2uPQKhSdpGXmhCRE8JEXX" class="checks" id="xChecks"></div>
+        <div data-page-node-id="kQ71jmDiwy7xMz1CqmA0ZI" class="actions">
+          <button data-page-node-id="Ottueo4RRRrbMlOfFe5Lo2" class="btn primary" id="xAdd"><!--pnid:i7QDAQcrHyRwXC7H98U6Hn-->＋ 拆件加入清单</button>
+          <input data-page-node-id="ryfGXXwsK5mbsdtrGWmlBL" id="xQty" max="999" min="1" title="数量" type="number" value="1" style="width:70px; height:36px; text-align:center">
+          <button data-page-node-id="iIad0G9MgsTBP1HrasrWGg" class="btn ghost" id="xCopy"><!--pnid:3lDHZ1vigRmLF2vzRM7Z7z-->复制型号</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!--pnid:pVecseCn1Ls8a9gFcqJYXM--><!-- ============ 4b. XB2 型号速查 ============ -->
+  <section data-page-node-id="Zg9IdfaVv1Bh84fesQ6QW4" class="view" id="view-xbmx">
+    <div data-page-node-id="1qHQRf9vUqwRgoCRoSfQVE" class="sec">
+      <div data-page-node-id="UKvTIe6WtpVkFntB57v9AE" class="sec-h"><h2 data-page-node-id="UqM44edwUL0VznI24Yw6Zb"><!--pnid:MLQAEyCCBFK06XhIAjBNab-->常用型号速查</h2><span data-page-node-id="7zvOaAjXEyOLHA6chEyioD"><!--pnid:ETlrKdeI4CCllT4FHPigAr-->点击任意行按散件加入清单（组合型号自动拆分）</span></div>
+      <div data-page-node-id="HOupojm2CMsVHT39IuwgeN" class="panel"><div data-page-node-id="afE9X6oovjDZyU8i32VaX7" class="panel-body mx-wrap" id="xTbl1"></div></div>
+      <div data-page-node-id="dUJmy6Cr0GiY4abCP47BJl" class="panel" style="margin-top:12px"><div data-page-node-id="rrffasaTRPD1zDbrDYmC78" class="panel-body mx-wrap" id="xTbl2"></div></div>
+      <div data-page-node-id="OWFsJOPuQY2Fq4Jx5ZQuLm" class="panel" style="margin-top:12px"><div data-page-node-id="Xr8OmuthdbZomXWCdiF9Cx" class="panel-body mx-wrap" id="xTbl3"></div></div>
+      <div data-page-node-id="qYcseYranAFhlrLn09R3Tb" class="panel" style="margin-top:12px"><div data-page-node-id="3BU73mc0JJgIDcGHiV2ccm" class="panel-body mx-wrap" id="xTbl4"></div></div>
+    </div>
+  </section>
+
+  <!--pnid:coiUMopgYwfr9nLDjMKtPn--><!-- ============ 4c. XB2 规范 ============ -->
+  <section data-page-node-id="OyxpKNC5XzOvoKlLAWTN5g" class="view" id="view-xbhelp">
+    <div data-page-node-id="j1oWJqdLJZ5wdydryj0P2N" class="sec">
+      <div data-page-node-id="iQF0SirqP4BWRTbh1OynkN" class="sec-h"><h2 data-page-node-id="FGEgwrHuD4yaPkWnLKcAp7"><!--pnid:httUepkEJQmJJrJKXxekId-->颜色语义与触点规则</h2><span data-page-node-id="ecjX9Yd5oJUGkNuRQLxoih"><!--pnid:B9b7LnbsGJI7n2dQssMBJd-->IEC 60204-1 机械安全 · 机械电气设备</span></div>
+      <div data-page-node-id="PaHiJBBx6MliKaDq8pg6hu" class="prose">
+        <table data-page-node-id="LG21ZDWD9l58WkxdBAMDyS">
+          <tr data-page-node-id="C53W68zSdOjfnLZGjps6pZ"><th data-page-node-id="Fks53zTnBSMUsfq2UTBerL"><!--pnid:MxF1yyvw7PdBdmy8PWyQCV-->颜色</th><th data-page-node-id="6ohGbBT9BiOEJxZLkhVb9H"><!--pnid:i7MSl08N9oXClh8oWlpfLD-->代码</th><th data-page-node-id="63GPb9AUvxXLLCtT1IvpXI"><!--pnid:OBKiwPqmcjWpmM0LGWdfgj-->含义</th><th data-page-node-id="84yIDAZU5ErLCZTvomzxqK"><!--pnid:b8Ic59VOiuLJX31I9yiSsL-->典型用途</th></tr>
+          <tr data-page-node-id="ES7tRD3XnfK7jmzQLF08Dr"><td data-page-node-id="qKkHj4TBpZh3gqruHfoUEs"><!--pnid:92FvVTB5AytdhWq53IRjKz-->红色</td><td data-page-node-id="f0XsSVa5DFhtJDFaLJhXOs"><!--pnid:5YLvPcpFVftHYaO5sR8JUs-->4</td><td data-page-node-id="a6IqVwtCyjMLCuNnO8zZ3v"><!--pnid:uMoCb3uXj8PKfbG3N5LUtx-->紧急 / 停止</td><td data-page-node-id="GasmD4zDhdrcjf3EppONNp"><!--pnid:ajMVpgohhzbeEWyBh2JEe7-->急停、停止、故障复位前切断</td></tr>
+          <tr data-page-node-id="v55kWOQ3TZgP0sWFxhILic"><td data-page-node-id="JDMXUNnb8ry6JgNITw89ml"><!--pnid:hyfzCJu8NJL104sSsEA0ma-->绿色</td><td data-page-node-id="35Xz5riJOsGRu02MJniv4P"><!--pnid:PLzJ9fQgyEyRG23PdZdm8M-->3</td><td data-page-node-id="L0XNf4rVlsMSrJ69pgbdhn"><!--pnid:v8eVqBfIUUiPzDGN7UNi96-->正常 / 启动</td><td data-page-node-id="WIkCvLFn4fzPMXSHpROla2"><!--pnid:sQQ9gnJhv8SaaRqBhjKYC4-->启动、通电、运行正常</td></tr>
+          <tr data-page-node-id="YIPw8tjriHiww7VGUtiqC7"><td data-page-node-id="kffDwzXKyDq2QwRFpguVn7"><!--pnid:bUZrfvQFcxf7ngYDhAO7T9-->黄色</td><td data-page-node-id="lKcfOtdJTPPRChV3oZxrub"><!--pnid:QVkT1aK7xriLXwvuArvtVN-->5</td><td data-page-node-id="81pD158sd1Q9lMFB0JhtKp"><!--pnid:H6SXupP3NRPI50f06iZJpm-->异常 / 警告</td><td data-page-node-id="AxLcNwwn9BsP6CMuOHStq3"><!--pnid:b30aK0Cg1zloA1PGkVVcUB-->干预、抑制、异常状态提示</td></tr>
+          <tr data-page-node-id="QXkkLT4w37IQY0SHve4O5q"><td data-page-node-id="Pr2ibgXW8bgw4eSZ72DmcZ"><!--pnid:CsD5k4xDvk0jKBKWtx9RPp-->蓝色</td><td data-page-node-id="3EJziSTEZWv3ViyqKLx55G"><!--pnid:tQu2Shm4LpbxBpIlodkNMk-->6</td><td data-page-node-id="q8G50QkhJU55aYNoSZOjGp"><!--pnid:tQvpfodSYjALhvxfBMKf9U-->强制动作</td><td data-page-node-id="yOGQwF4NJc99gKG9LxkQiF"><!--pnid:oh22I3e5UDAwuiBccMgNbV-->复位、强制运行（需专用回路）</td></tr>
+          <tr data-page-node-id="pldmSJuDErjhD59imYLNUA"><td data-page-node-id="Jk4edXw9Y6xxrZhpgXQksS"><!--pnid:oBFkoho1vb0PEd5wXUEpxy-->白色</td><td data-page-node-id="BKDP7q2WNDfKgLvTF3RVSa"><!--pnid:SuCicfb7v4GVTFkiFlGAr9-->1</td><td data-page-node-id="SoSfuz8TCeyQEHGocACgJf"><!--pnid:PcF5sEdKcXiTSCMSKLfGil-->一般 / 未指定</td><td data-page-node-id="M8zvJJRARMKLzhU5iIQvwZ"><!--pnid:UkvHn93JS69gVW6Gjd27KA-->启动兼停止、一般功能</td></tr>
+          <tr data-page-node-id="4KmF15M9xh53Ov2l2yonaJ"><td data-page-node-id="PF7ARR9Dp60NE5ep8bTFMc"><!--pnid:GRmQTXwkPeoerdwIvPCIzh-->黑色</td><td data-page-node-id="AE1zgtZ6NwyjosCA9KQuWQ"><!--pnid:WzqSmkSZ0GEP2TCIMbQrJ1-->2</td><td data-page-node-id="ei1T6B0JxwL4WYDiJE0JLz"><!--pnid:DmB1HxVz6VUwUHLWBGEMPL-->一般 / 未指定</td><td data-page-node-id="w350P4CU3qkAypap87Imvl"><!--pnid:sOasXya1TEukjR78yHtvuh-->选择开关、一般操作</td></tr>
+        </table>
+        <h3 data-page-node-id="pGB6KXV14btA7eD7GddAbb"><!--pnid:Tjh3WkVtmostrRWnKxziuY-->拆件规则（组合型号 → 散件）</h3>
+        <ul data-page-node-id="zvybF5PNMvKu6blhkvXa1d">
+          <li data-page-node-id="K6m4tYbjQGaXc35d8fua5T"><b data-page-node-id="pIx8VLJeusxkGXzjykepqY"><!--pnid:73zq9mmGi3KEQK4TLVB0a2-->底座和触点不是两个零件。</b><!--pnid:QqMyon0H5P4jIDtoi5E8kU-->国产 XB2 的 <code data-page-node-id="SESjI5AC7lfmdKLotMp5XN" data-pnid-children="qXl1GgP6qvs56n34Pd669h">ZB2BZ101C</code><!--pnid:yyIw1lcOyvcVvsCUBkpC0K--> 本身就是“带触点基座”——金属基座 + 1NO 触点模块一体化，不能分开买。老款 <code data-page-node-id="sgFqgJHGE0CbKCgnyNZ6iz" data-pnid-children="hQ6jZRiLCRHjj0fNOtgYJQ">ZB2BZ009</code><!--pnid:BqAGMnqalAQmbiAnTvBCuU-->（不含触点的空基座）已不能单独订购，别按老 BOM 找。</li>
+          <li data-page-node-id="wksUQ0RvYMyCMbrivMpqXd"><!--pnid:dw5mH2DCTYCeGR64xFhhO1-->普通按钮 / 选择开关 / 钥匙 / 急停 = <b data-page-node-id="DzmTkeyzaGLkbbgVLe730W"><!--pnid:P9vj775bQfdSB1BdNTmiKg-->操作头 + 带触点基座</b><!--pnid:6iTzao1rBiWxu7QKeqa7RV--> 两件：<code data-page-node-id="Tq8ldiAPNvUBkvvGu8rLjd" data-pnid-children="sMqPcBALUC8gnwSaqvEEpp">XB2BA31C = ZB2BA3C（头）+ ZB2BZ101C（底座）</code><!--pnid:uhx9fohXPrHWPRYta1Y5YJ-->。</li>
+          <li data-page-node-id="Ws9aNFx56M4jq9YOZkGXjL"><!--pnid:wVfaDzJO0p9DVP7is878o5-->带灯按钮 = <b data-page-node-id="riQHhFFMFZGFvR3Ws3kyBX"><!--pnid:R5eQ3r93bXzwNkhLpymxAv-->带灯头 + 灯座基座</b><!--pnid:azKV2pEsXlP3fc9ZhbE8qM--> 两件，基座自带灯模块，不能拿普通触点基座替代：<code data-page-node-id="Pxb7U1Jav4g93Z2vFbYGSz" data-pnid-children="RRFgRvnAMVDNxmA9vz4wAh">XB2BW33B1C = ZB2BW33C（头）+ ZB2BWB31C（24V 灯座 + 1NO）</code><!--pnid:m3M2VmqQlorVY0WymfSJnP-->，220V 版基座为 <code data-page-node-id="PSA74RDLuhrgBnrr1w2uXV" data-pnid-children="F5sSN3YUeytRlupJv5BjyO">ZB2BWM31C</code><!--pnid:OL3TzfNv74xdfumyuLPzwN-->。</li>
+          <li data-page-node-id="k3RKBR6NV9SFVq0aESVroK"><!--pnid:CDnSWGmDF2gZk9500VIyOZ-->指示灯是<b data-page-node-id="7Lmoc59ZQ32CBVjEXztSMz"><!--pnid:5iSMdntog442bef0PXBwh2-->一体件</b><!--pnid:BgJxOe9gRH94pbrKcMRnhF-->，内置 LED 与 BA9s 灯座，没有底座可拆，直接按整只订货。</li>
+          <li data-page-node-id="6lYnAutJbqmP2DcCVcmgkQ"><!--pnid:t15XvTtnAszmnJMt4a91WR-->触点基座编码：<code data-page-node-id="zF7B92RAciZXuo6OBipbrG" data-pnid-children="IsK8QCyuCcHN015X4QuZiQ">ZB2BZ101C</code><!--pnid:eww9IntT6zOgJxIvjIobZ4-->（1NO）、<code data-page-node-id="V986vAjLwk7GIuou4myFxO" data-pnid-children="mrzgfeof3gqEETkfJacF9M">102C</code><!--pnid:uly90PxMpI6YhucA0UaiV1-->（1NC）、<code data-page-node-id="1H4WwEe5Bk4W3OEDndafhj" data-pnid-children="CkjQKdTHJWZNDZIZVe2pKD">103C</code><!--pnid:prs5ty3oyiIDmt9EFzyODX-->（2NO）、<code data-page-node-id="mI96gpRZ0QIoq0lRlui8Pq" data-pnid-children="88143iT01PjD2Vmq3Qlpz4">105C</code><!--pnid:ATfulibzrFgBzZvd91hlIg-->（1NO+1NC）。需要更多触点时在此基座后方卡装追加模块。</li>
+          <li data-page-node-id="4RO1hVp6FNl6PG7DafEffB"><!--pnid:mLhEkk2EeNie4EoxXcloZK-->单只按钮最多 3 个触点模块（约 6 个触点），总厚度受柜内深度限制；带灯型号灯座本身占一个模块位。</li>
+          <li data-page-node-id="K2evVMzKysyhd6epyo5ZrL"><!--pnid:wH1dsKtiqXxc0WbM7A7Oon-->急停、安全回路必须是 <b data-page-node-id="jr18D4XJbzfiyPsLPNyQtX"><!--pnid:N0lxB6qQzwdM0oAQI6l2Sa-->1NC + 硬线直接切断</b><!--pnid:PztfrmYyuWEtBZRjnnq6by-->，不能只送 PLC 软逻辑。XB2 为标准型，安全等级要求 SIL/PL 时改 XB4/XB5 的安全型或 XALK 安全模块。</li>
+        </ul>
+        <h3 data-page-node-id="eCFVlg7l8gbfSK3oo0cR5n"><!--pnid:ijKQVOZwQVkHSDD23WDzJV-->统一技术参数（XB2 全系）</h3>
+        <table data-page-node-id="ixL107xvHsXcEtE6NDJxkl">
+          <tr data-page-node-id="w1CGPq4dozk8YUj8b9xeIT"><th data-page-node-id="wlZDGfiIS6DvCSqCjXdaw9"><!--pnid:F0U8AzjfB6uQfMnErTM47v-->项目</th><th data-page-node-id="b2Ufe6daB6lWtQQHRj1nAr"><!--pnid:DS702DJv7vgW0cvsDD6Jo1-->参数</th></tr>
+          <tr data-page-node-id="bldWRl8tp8tCkM9yr1ZzxS"><td data-page-node-id="ndZ4Jucnl0H2phLxGu1a2h"><!--pnid:wjcLuzx7lrbpmRt2hqFuHs-->安装孔径</td><td data-page-node-id="fjVucxTM4p0rX8LEnxPKsO"><!--pnid:HOZlMHnKezxDNvDATLkGgV-->Ø22.5 mm（推荐开孔 Ø22.3 +0.4），面板厚度 1–6 mm</td></tr>
+          <tr data-page-node-id="6I0BELZc1pDFm4U59RRjpz"><td data-page-node-id="R6mqDUzJBkgITx97y5poAQ"><!--pnid:8bTmucwFj6pUKxaxcnk3RB-->安装孔距</td><td data-page-node-id="11xTllpcv9IZ514V2OrzHk"><!--pnid:wGC6hx70FgfpgZT2w9VF7g-->≥30 × 40 mm（BC/BT/BS5/BS8 为 40×40，BR/BS6 为 60×60）</td></tr>
+          <tr data-page-node-id="j7INPcScetelbbhEuIljrA"><td data-page-node-id="Q6SV4DESfjTPzzQtoMGvjb"><!--pnid:st6vzzcGoibic5CUijK8qm-->额定绝缘电压 Ui</td><td data-page-node-id="xUbs5T1BKFu6I6ViTfkIGD"><!--pnid:6cc7dWdI70gwCTxHjE6Kki-->600 V（污染等级 3）</td></tr>
+          <tr data-page-node-id="J0uatrZDYl3ob1BGuGWLTl"><td data-page-node-id="4IwYS8vYwWhiyE3Fyj7GJg"><!--pnid:JaUMWZKSAL1dssYCwNQK3n-->约定发热电流 Ith</td><td data-page-node-id="QWCkvyGka0gvumm75O5V8M"><!--pnid:2LOIlXlcC2PtSdXmXkvXH5-->10 A</td></tr>
+          <tr data-page-node-id="B65JOOoeoLiYHYlheBLlfH"><td data-page-node-id="qjmXie1krEEP2taAcJZjrO"><!--pnid:Ox0bp6v2R6mORY5LXav26r-->使用类别</td><td data-page-node-id="fc5Z7R6NtxfNnGstTfpLcF"><!--pnid:eiT5EwflqDWeSPlfWBP9xq-->AC-15：3 A / 240 V；DC-13：0.27 A / 250 V（A600）</td></tr>
+          <tr data-page-node-id="KGA59Rkxq51KFITuveOSN5"><td data-page-node-id="iJfXuY0Ie8p0oTLe9kMj2i"><!--pnid:CU8202FfDhTwLjGoniaYcZ-->额定冲击耐受 Uimp</td><td data-page-node-id="Bf7oQrXevS6sHRuR5OZBCj"><!--pnid:nqggoz5OnNmkO3yhNRVMXe-->6 kV</td></tr>
+          <tr data-page-node-id="19FO1gqoEw6Cir4TcUS8J3"><td data-page-node-id="A7mrayP0f7cnCD0tjwIPXg"><!--pnid:8737lRwtyZSAi5QfqU1cvv-->防护等级</td><td data-page-node-id="4ytRKYIr54NqZIBnXaaIlm"><!--pnid:M4CXlI7zXV2P7SvGFs5aLJ-->IP65（指示灯 XB2BV 为 IP66），IK06</td></tr>
+          <tr data-page-node-id="wrOxpceMVVvfwSoIFVXBlO"><td data-page-node-id="hzGkApGrhT1MqUMVcnfQaF"><!--pnid:FphnrqJDqeQ48KUVMfpvlD-->工作温度</td><td data-page-node-id="zx0ciBKgrUqKRj66R1hPyB"><!--pnid:RosVHPZU5Tg2serkCabrVm-->-25 ~ +70 ℃（储存 -40 ~ +70 ℃）</td></tr>
+          <tr data-page-node-id="1fQ9yG3HiX5QipoAHzALGx"><td data-page-node-id="2eVeoor9nYUMzOhsrFkQPW"><!--pnid:y0JnlnjCX5a992mYVCleuF-->机械寿命</td><td data-page-node-id="ULBVl8EKJbzPC6HowtQyqY"><!--pnid:dUpm42tG90pqRo8KZd4Oaz-->按钮/开关 1 000 000 ~ 3 000 000 次</td></tr>
+          <tr data-page-node-id="ERInWWFX1YsZOqG9BNJx6s"><td data-page-node-id="4lOVx49GW7N7ILqQeM1nUV"><!--pnid:siASVWdVaET2sXBQHnLAvY-->接线</td><td data-page-node-id="V8ndGNCZPmMfC4xRhhy6vf"><!--pnid:Df9U3PQyF69rg0Y480mEmC-->螺钉压紧端子 ≤2×1.5 mm² 或 1×2.5 mm²；扭矩 0.8–1.0 N·m</td></tr>
+          <tr data-page-node-id="9xEGw6EibFwVdf27sIbEef"><td data-page-node-id="3ciuLiNRmwNZZt4ZcH1p9W"><!--pnid:a1S1cMQUTZY0eovaKOovVa-->短路保护</td><td data-page-node-id="Xg10xNP0y6gTtu94DgODMo"><!--pnid:Y9IbiIA8cwD4xB99i5dL8f-->10 A gG 熔断器</td></tr>
+          <tr data-page-node-id="VKwjLNMX7T6GteC9faxbEI"><td data-page-node-id="TYFyXlwQMXapwDodpHcp2h"><!--pnid:3QQsZFuGBSwdbd0bojTFCJ-->认证</td><td data-page-node-id="hbKjKSlxUG6iQgwm9PGHFu"><!--pnid:BXGXQgj5np5ZFdVcCSmXgI-->CCC、CE、RoHS、REACH（标准 IEC 60947-5-1 / -5-4 / GB 14048.5）</td></tr>
+        </table>
+        <div data-page-node-id="8crQ0wiLdaq4LRwS1O0Sav" class="callout w"><!--pnid:8SJjfxjY9wASCdOP9ZBcnx-->
+          本页型号按 <b data-page-node-id="SLbBvMUdQBsJhQbfjsC76N"><!--pnid:XbsepJ1dPnRsl1xNEOptwB-->XB2…C</b><!--pnid:Pvt33V32YINgXoOZzWBGsX-->（国产金属、C 版本）编码规则整理。个别颜色＋触点组合并非常备库存，
+          下单前用订货号在施耐德官网或分销商系统校验一次；指示灯 380V 规格仅绿、红两色。
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--pnid:csaLn8AGtGG6pwvgVETln7--><!-- ============ 继电器 · ① 选型向导 ============ -->
+  <section data-page-node-id="LjNHziJtrewHGWp0rEZrS8" class="view" id="view-rlwiz">
+    <div data-page-node-id="B1xaQBRmBrmfUr6H6uaURB" class="grid-main">
+      <div data-page-node-id="HDi9zIp1lCM2x1mvNzA7Wq" class="panel">
+        <div data-page-node-id="IGo5xePA8A3aLx6uwzWfvd" class="panel-head">
+          <h2 data-page-node-id="ZCMBQiZVu2swTjmFvHSKDL"><!--pnid:6Gmxv5zHWDdmWsgf7mLkwP-->输入条件</h2>
+          <button data-page-node-id="XWn4R3NbjF4NqfPX6gOeD8" class="btn ghost sm" id="rlReset"><!--pnid:hnmRSQr1weKpM0uKoyunUf-->重置</button>
+        </div>
+
+        <div data-page-node-id="16l1QEVPyr91BWtn3ZRHPq" class="gr">
+          <div data-page-node-id="Ed4Lqx3SxoFEeFTS9UOlrc" class="gr-t"><!--pnid:BQeOFefKuPwDdYJy7QP2AJ-->常用场景</div>
+          <div data-page-node-id="7zstdH16CnZp2BUIsaVehq" class="scenes" id="rlScenes"></div>
+        </div>
+
+        <div data-page-node-id="gbdHuXDIVSQuJNManYiepN" class="gr">
+          <div data-page-node-id="TuXUaVm61qgEHUP3m0A7JO" class="gr-t"><!--pnid:eUYULO4P6kHWfqUU4ziL3o-->触点需求</div>
+          <div data-page-node-id="E1PmMhKxQ7fMCNAdypbLoM" class="f">
+            <span data-page-node-id="OWBWxetLeNqvlFL4Lp1N3j" class="lbl"><!--pnid:j8P4NE9yIo3SFH6bsMyBnM-->需要的转换触点组数 <span data-page-node-id="pZLYjhvwYlmfot3kwbOrqh" class="hint"><!--pnid:90Wk5713UtndRVs8kWmEmb-->CO = 1NO + 1NC</span></span>
+            <div data-page-node-id="B6bBpQDRapdZr7N7AMOGrM" class="chips" id="rlPoles">
+              <button data-page-node-id="k1cuj0fBqq6VJiwuUNjJuH" class="chip" data-v="1"><!--pnid:fmLNThQvUgMYBVOewguDQ4-->1 CO</button>
+              <button data-page-node-id="lqUwwc7meQYgbVd9T7xVtS" class="chip on" data-v="2"><!--pnid:yqXZQ2M0bnn0hIMUe1O5SO-->2 CO</button>
+              <button data-page-node-id="0xuywqfYpS7GsAnR4TpgYd" class="chip" data-v="3"><!--pnid:wRiiHEtcbWcPhUJWtBmGZw-->3 CO</button>
+              <button data-page-node-id="Y2VVlfkP7b41S50yMusE2M" class="chip" data-v="4"><!--pnid:FU2w3722aLm7jmFRYfvTCj-->4 CO</button>
+            </div>
+          </div>
+          <div data-page-node-id="tknmTwNpukiKWbDxQyi6bS" class="f">
+            <label data-page-node-id="NjdmSOYedK1QoyfewVA1lw" for="rlLoad"><!--pnid:2Szo3prMa74C5aDMHYusO7-->负载类型 <span data-page-node-id="lvzUmH8p82Xl0amA4hfA6s" class="hint"><!--pnid:GYE2vuM7wy5vHM2nSr10N0-->决定降额系数与触点材质</span></label>
+            <select data-page-node-id="cUbCVNolIgYFMX31dljlPM" id="rlLoad">
+              <option data-page-node-id="hSJt97RKt1v33DMAKOv0w9" value="res"><!--pnid:Z0xu6Zv40orEmgQgBEei27-->阻性负载（加热、照明、电阻炉）AC-1</option>
+              <option data-page-node-id="uDUIpNb9vKJGniVlWyOtLm" value="ind"><!--pnid:o7yBjyzEqX7CDbaPv0lLwJ-->感性负载（电磁阀、接触器线圈、继电器）AC-15</option>
+              <option data-page-node-id="YOS31hfMM98EFeuKNep82I" value="motor"><!--pnid:Eymz68HsX4NedgD4GSMxn4-->电机直接启动 AC-3</option>
+              <option data-page-node-id="NEYCnfyBuOw21DMji1tQsB" value="dc"><!--pnid:FPd59IoXzqxAtiPA8GNrJ3-->直流电磁负载 DC-13（DC24 电磁阀 / 抱闸）</option>
+              <option data-page-node-id="jclJgtXBSiOGFJEtmlfUVW" value="low"><!--pnid:i905tOknxh0w3aAmglGJcM-->低电平信号（≤30 V / ≤100 mA，PLC 输入、通讯）</option>
+            </select>
+          </div>
+          <div data-page-node-id="Pk3TLMY3vIEdlTZ1hfuBqY" class="row2">
+            <div data-page-node-id="obSPzmNj5D1n1UC8xh4DDl" class="f">
+              <label data-page-node-id="pVmUQfqqSXHpzZp1skJdb4" for="rlAmps"><!--pnid:SxGa2tAYRy5C933nPeLh99-->每路负载电流 <span data-page-node-id="IWrzhDU8EGi5i0phiO0y9u" class="hint"><!--pnid:mzi9BR3KAf28hTWdL4Los9-->A</span></label>
+              <input data-page-node-id="xnlZJExbq9eO4BlcC5boDu" id="rlAmps" max="40" min="0.01" step="0.1" type="number" value="2">
+            </div>
+            <div data-page-node-id="GWi6l8TuXlgIGZ66N2tccH" class="f">
+              <label data-page-node-id="59IxinWGI19qomy25e9ylU" for="rlLv"><!--pnid:jnChuYRdjQ3zHDU7xtjkAm-->负载电压</label>
+              <select data-page-node-id="PTPyB6wUY6SXwyGLZgTtWA" id="rlLv">
+                <option data-page-node-id="Rc4GYGu7scvgNAoAFbTrul"><!--pnid:VNR5zO3mKuibhypAL6jEbF-->AC 220 V</option>
+                <option data-page-node-id="gmuqFqpOZBfDe4KXMlIeB6"><!--pnid:4xwJ16DFcTkDk80ejPnjMz-->AC 380 V</option>
+                <option data-page-node-id="H3E4OCrqSaFhQK2CWzE80h"><!--pnid:gWFCyUQPYBRl7L1vVV5ERk-->AC 110 V</option>
+                <option data-page-node-id="9yv6fAjRxhUnmvdD6GJH05"><!--pnid:afTvWh2WRW0n8R1yMlr58M-->DC 24 V</option>
+                <option data-page-node-id="8i0ZpkemgsUHTNFN23Axio"><!--pnid:1awNkZjG1i5J5hv52KHzwd-->DC 48 V</option>
+                <option data-page-node-id="kVFQ72HQxPCc2kUxgxjris"><!--pnid:w5HO4HaMjJ4SJMocubzL80-->DC 110 V</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div data-page-node-id="l2PRczzfyjZ1VlOs4kVZbs" class="gr">
+          <div data-page-node-id="Y6WpnD2MCdfNodBF1L5DZ4" class="gr-t"><!--pnid:OLNFSIaAYl3O2WNScZHJMM-->控制回路</div>
+          <div data-page-node-id="YjmIdM8E8xLpVKqxcpQeNi" class="f">
+            <label data-page-node-id="lXpFRlTlCEwRNwk3GLhBIa" for="rlCoil"><!--pnid:fy60r0LwMgXgDrHEXDNmq7-->线圈控制电压（PLC 输出 / 控制电源）</label>
+            <select data-page-node-id="5gIBG9lP6p5YQkZN9OkhCC" id="rlCoil"></select>
+          </div>
+          <div data-page-node-id="BtLWFY6LxFYn7zLlKtYodO" class="f">
+            <span data-page-node-id="7YktqgUEI1SlICfNbWPpuf" class="lbl"><!--pnid:tVCNgQFKNoZc3C2iucST8b-->安装空间</span>
+            <div data-page-node-id="AKA4yytppDd8EPLuBCmhpA" class="chips" id="rlSpace">
+              <button data-page-node-id="ULiktkcSK0pu2qoKWwn4pF" class="chip on" data-v="std"><!--pnid:kw5ifBQ5fbUFlZhAQPH82W-->标准导轨柜</button>
+              <button data-page-node-id="8OfaxoNimK1A4qhkjSItf2" class="chip" data-v="slim"><!--pnid:nlv967YfN8AlYFaJHRgyig-->极紧凑（6 mm 级）</button>
+            </div>
+          </div>
+          <div data-page-node-id="zKCEmCI6RofrmTu4Aj2Et6" class="f">
+            <span data-page-node-id="ICciwmy6c0TQFiD0S6scje" class="lbl"><!--pnid:hayqZEKhjqPlaAIJTl2Har-->柜内环境温度</span>
+            <div data-page-node-id="4sqbe0FoVv5VI2TnnhJOol" class="chips" id="rlTemp">
+              <button data-page-node-id="YOViVjKEmRNRMRa6G87zg9" class="chip" data-v="25"><!--pnid:ogsrrxLRTCc4DIBJivA9xi-->25 ℃</button>
+              <button data-page-node-id="yMOIi2qymahjD3W97Qmufl" class="chip on" data-v="40"><!--pnid:XOaJXhn145eNy5UqaXhu7w-->40 ℃</button>
+              <button data-page-node-id="0A8yrvqYqUoAnlb3Q4Gb5k" class="chip" data-v="55"><!--pnid:gEQERh4GNvrtovq1q9RxG8-->55 ℃</button>
+            </div>
+          </div>
+          <div data-page-node-id="PmYjxpPS8vxcePW8SQcrte" class="f">
+            <span data-page-node-id="VVrrE4utNyjzDX7Buk5Djx" class="lbl"><!--pnid:IZGyGGZmd6zromB2Hgp4P9-->状态指示</span>
+            <div data-page-node-id="Od8nljMZ7u8CgnMAgCuDvs" class="chips" id="rlLed">
+              <button data-page-node-id="Tl0cJQD3VODkDaqojpoO7d" class="chip on" data-v="1"><!--pnid:AIah7j8DmL3pWw1BCpuRwD-->带 LED + 测试按钮</button>
+              <button data-page-node-id="woV6QSATtwBBUffDZVJmXY" class="chip" data-v="0"><!--pnid:xNJu60UxOxZyzIHHNNHMH3-->不带 LED（成本优先）</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div data-page-node-id="Fj2lkt5tobVcTgjGe4X9nM" class="panel">
+        <div data-page-node-id="PwtL9RPdhbxXmLtCaa2CtV" class="res-hero">
+          <div data-page-node-id="AHxZcTUc1WqN8SZpuwnIw2" class="res-caption"><!--pnid:YV8NUYCDadHHkveQtRTh8J-->推荐结果</div>
+          <div data-page-node-id="l3YcHWQYzDbNQc773HGbAX" class="model" id="rlModel"><!--pnid:AXw0ZfdSdQBU8Ikj42Im0z-->—</div>
+          <div data-page-node-id="7pLWBGY9plXuPRNSu1BqP2" class="res-sub" id="rlName"></div>
+          <div data-page-node-id="FRdDR3gCxNHNjsNjsXsy7C" class="res-tags" id="rlTags"></div>
+        </div>
+        <dl data-page-node-id="mtiAHpgelQxBUscsyPQ50u" class="spec" id="rlSpec"></dl>
+        <div data-page-node-id="yME8ElxlM4vjJKnLcnRnaJ" class="calc">
+          <h3 data-page-node-id="6mqInym1H195gJpd0rXQxD"><!--pnid:XX3RjiflGi5RCe7Eh6VUB8-->选型核算</h3>
+          <table data-page-node-id="dcwRUHMkYCyVed864jZi7C" id="rlCalc"></table>
+        </div>
+        <div data-page-node-id="zYiVFh5POeHZP59tdjsk5H" class="checks">
+          <h3 data-page-node-id="DcJb0nUphndZB0lYLeo1uG"><!--pnid:o9VrJ1rhyOEJUG7KYzXwVG-->校验与提醒</h3>
+          <div data-page-node-id="hJyTrlSdwW3ZqgUK0T2n74" id="rlChecks"></div>
+        </div>
+        <div data-page-node-id="OtHIS2rmXso0slM0sRroYQ" class="alt">
+          <h3 data-page-node-id="bTS8P6qwZTu28j4zT2DZrP"><!--pnid:nuRojRFThovGPTSm0m9l2K-->备选方案</h3>
+          <div data-page-node-id="VSrM95zVwFupRBVCICr3V5" id="rlAlt"></div>
+        </div>
+        <div data-page-node-id="9PWAz9EfpR2GHNgg2siz6w" class="actions">
+          <button data-page-node-id="6cyAYAA5q02D80gH6swVCS" class="btn primary" id="rlAdd"><!--pnid:bTe8hQWAXVP8RQlCUqfPBE-->加入清单（含底座）</button>
+          <button data-page-node-id="2mMrdZ8wZqWHhZbAmGzpvH" class="btn ghost" id="rlCopy"><!--pnid:41MvdrmvIucDfQ5WdP3Gru-->复制型号</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:r6T0eYEqfSol5oKsuFyo03--><!-- ============ 继电器 · ② 型号矩阵 ============ -->
+  <section data-page-node-id="UWhz8viQnGnyJuuHwqcjtY" class="view" id="view-rlmx">
+    <div data-page-node-id="XVRjF2VfKYIDtHJP8us5Y5" class="sec">
+      <div data-page-node-id="g7sf61FuTgBRrWTpOPioVj" class="sec-h">
+        <h2 data-page-node-id="LMb0h0DvQwoOfzardEPMxq"><!--pnid:bQkqDRYVi4FhuGUpTgvQJW-->RXM 小型继电器</h2>
+        <span data-page-node-id="rJmeyQq2KGI9hwEggRUQEI"><!--pnid:4jJOW9CuMN1H0rd8IhNluB-->2 CO 12 A / 3 CO 10 A / 4 CO 6 A · 点击型号加入清单（自动带底座）</span>
+      </div>
+      <div data-page-node-id="5VcJmgIpiAQj1bdRwsC1Uz" class="panel">
+        <div data-page-node-id="ievzwG27QcGf4o9deFWzcV" class="panel-head">
+          <h2 data-page-node-id="SoRQXOHO26OijYbOYVZybD"><!--pnid:JCnXPYTzkrgH7rxlc9xwUn-->RXM 型号矩阵</h2>
+          <div data-page-node-id="zWxYqz4yyPikcaWmh6vlr8" class="chips">
+            <button data-page-node-id="mKeqN2vUCD8FB5FrN1AWJf" class="chip on" data-led="1" id="rlMxLed1"><!--pnid:4kTDp6R4PgbvbnkkY8k7hE-->带 LED + 测试按钮（AB2）</button>
+            <button data-page-node-id="fcdJ5hEwihjReLAJXPv117" class="chip" data-led="0" id="rlMxLed0"><!--pnid:Bm1Jm3s0yem3OnJkUW9ZlW-->不带 LED（AB1）</button>
+          </div>
+        </div>
+        <div data-page-node-id="G8dOeFiChLRp38Qj0nf0hi" class="mx-wrap" style="padding:12px 14px 16px">
+          <table data-page-node-id="5ISKI19NKlxWvCcR9WTgYJ" class="mx" id="rlMxRxm"></table>
+        </div>
+      </div>
+    </div>
+
+    <div data-page-node-id="3o4MTXp06nbuYmINGwXn7Y" class="sec">
+      <div data-page-node-id="dM0Yi5eTJHY03uGwTG2EGF" class="sec-h"><h2 data-page-node-id="woVONuJM6n4fH2Qo4KciDQ"><!--pnid:5a2Oo0e1RMQid8vKgriYql-->RSL 超薄继电器</h2><span data-page-node-id="2EGdCoheEzy5JV1OIgQW34"><!--pnid:yitgFBIsRp1hFutGFfYZFR-->1 CO 6 A · 6 mm 宽 · 线圈为直流，配 RSLZVA1 底座可接 12–24 V AC/DC</span></div>
+      <div data-page-node-id="uVUyeVC4UyNhFTD8fDMnI5" class="panel"><div data-page-node-id="C7TumzDMGFwc6aAAcnCDuc" class="mx-wrap" style="padding:12px 14px 16px"><table data-page-node-id="pIkaSB5YwPScFxSAezmR09" class="mx" id="rlMxRsl"></table></div></div>
+    </div>
+
+    <div data-page-node-id="LjKKZtMdHkukZ0Z04EFx1X" class="sec">
+      <div data-page-node-id="YWNA635dpjOPjVliytYuSd" class="sec-h"><h2 data-page-node-id="3jjy1UOLDAMke5S353SxDi"><!--pnid:zPIP0tMhBkYcsJcrqpsj1w-->RPM 功率型继电器</h2><span data-page-node-id="NbTm1Fn6CJibeA44mPKJBQ"><!--pnid:FlV4WXu1iZOSm60ABn1Cei-->15 A 约定发热电流 · 2 / 3 / 4 CO · 需 RPZF 底座</span></div>
+      <div data-page-node-id="cJaHNlZV4DXb2U1YEXmeTk" class="panel"><div data-page-node-id="QoSEOAYRyDyexEAZvnfnaI" class="mx-wrap" style="padding:12px 14px 16px"><table data-page-node-id="KmCrvM8hhNgioYajlqUfeY" class="mx" id="rlMxRpm"></table></div></div>
+    </div>
+
+    <div data-page-node-id="omgLkiI3dOJeReSUjJ4D5N" class="sec">
+      <div data-page-node-id="GIH0vWdhzRNHDQlItn1OPl" class="sec-h"><h2 data-page-node-id="IhzPWD9AOCynQ8xz5Wqg3n"><!--pnid:UCX8bxi1ye8kAcH4Sk0zuW-->RPF 大功率继电器</h2><span data-page-node-id="unKTV6xupLavFRU6FmIavJ"><!--pnid:dZJ2ZLv0LNpDQnVXK6Vvxm-->30 A 约定发热电流（触点 25 A）· 快接端子，直接面板 / 导轨安装，无需底座</span></div>
+      <div data-page-node-id="ZbQ357lCx6G2gWcrPf1Qij" class="panel"><div data-page-node-id="ca24CybZ4YhvVAF6VdtRJ7" class="mx-wrap" style="padding:12px 14px 16px"><table data-page-node-id="kfOpvbBU9OuUesStvol98X" class="mx" id="rlMxRpf"></table></div></div>
+    </div>
+  </section>
+
+  <!--pnid:UAVc0ENHUYkDCq5PKPHKTK--><!-- ============ 继电器 · ③ 系列对比 ============ -->
+  <section data-page-node-id="V2YYF6ozvJOJOtRkLMAn0v" class="view" id="view-rlcmp">
+    <div data-page-node-id="AYkBgxNKJUHOMmooe5fdHX" class="sec">
+      <div data-page-node-id="yHulmbKfI3Hh4SKsjgVtgM" class="sec-h"><h2 data-page-node-id="QbrBb87tW0Hm0JyJyjttVP"><!--pnid:gMMTkqD8N8HDTLjUMrrGGx-->五个系列，四条边界</h2><span data-page-node-id="OaOFiFaWpiWf2gJjh9pvRC"><!--pnid:dMq43TSsLQo6V4vMKNeljk-->典型值，以官方样本与产品页为准</span></div>
+      <div data-page-node-id="UZ4oZjr9E3H8aCNZ34n0wR" class="prose">
+        <table data-page-node-id="J2GifmkuPCYd6HiAR6Bczf">
+          <thead data-page-node-id="iHJxnTBqybQAld86p9NiYT">
+            <tr data-page-node-id="KRzLFnZRHfSbEo6pk1r4EZ"><th data-page-node-id="XDiiFADMsgdjebkYLyleoS"><!--pnid:wwMPCa63ThJKjgAOmFP70g-->系列</th><th data-page-node-id="zTKXrGo8vimTOQBo9835a5"><!--pnid:mk6GjLajqlIRMadrdEm4Xd-->触点组合</th><th data-page-node-id="O2GxiAToh2cqr6hUYOJoKo"><!--pnid:tatvMLP3OHKuZ8IYk2cK6v-->额定电流</th><th data-page-node-id="4QbvW6r1E8abPEbzmjH7tL"><!--pnid:lzSeJKlWMmv25t4oLNN5Wc-->宽度 / 针脚</th><th data-page-node-id="mPQdFGTPV2LNU2VjfYikM3"><!--pnid:jENkV7SFIzLtzHnxFhcqGx-->线圈</th><th data-page-node-id="pss8R32lNKK8YenSxfio2n"><!--pnid:gmRVaUqLIqPxe8hS6Dwi3z-->配套底座</th><th data-page-node-id="9ngI7LZFr81zN4p78PnHIN"><!--pnid:zYJdWER4rdXEbYeIwtavaL-->典型用途</th></tr>
+          </thead>
+          <tbody data-page-node-id="GEJPyC4yNdoCreLwZmdIOC">
+            <tr data-page-node-id="kXrRQxN3wW9FuxXyCKQBfJ"><td data-page-node-id="v6WzHjKbLimDfC9cBLv2iO"><b data-page-node-id="ueYVdlhx5fmmEN8cbMG9tM"><!--pnid:mRRkdy1n6xZcZJOLR4U08s-->RSL</b><!--pnid:nyNVc5abZQ3K2nx7YJaRCx--> 超薄接口</td><td data-page-node-id="sWA2CWurtYGYx9828JempF"><!--pnid:9D42r8cz0zR7Gh8kctEN0T-->1 CO</td><td data-page-node-id="DdrofOLdaYeIZhVJa1kyK7"><!--pnid:POW01PNWI8i1BRB7aoDLNc-->6 A</td><td data-page-node-id="OrAyjqt9MFzAmtmjhbPjVi"><!--pnid:SoagIvZa9vwXh56SjOjMxP-->6 mm / 5 脚</td><td data-page-node-id="UvBLAwlJ5GadB5n2aFBGGp"><!--pnid:eELOI3efyonHpHG9owaqfq-->DC 12 / 24 / 48 / 60 V</td><td data-page-node-id="tU9VWDClvp4MPVfAicCpJ1"><!--pnid:ETXBNPb0wLZdZ9DICmu7wc-->RSLZVA1（螺钉，带灯）、RSLZRA1（弹簧）</td><td data-page-node-id="NiMYzhPMqvVp7PhYnCBbdg"><!--pnid:sA7CG8iauFmFFVbp2cK6I2-->柜内空间极限、PLC 输出隔离、密集安装</td></tr>
+            <tr data-page-node-id="EftGEClr1OA4S0cb5WEDN3"><td data-page-node-id="ad0BsoxeaeHkn5vWzqkXV9"><b data-page-node-id="g5X31ELRd01vbZ8GCDe2Lk"><!--pnid:1gh43M82gcmWvToxR6ZzyP-->RXM</b><!--pnid:trTgipK9cFwRpLlJi83YJw--> 小型中间</td><td data-page-node-id="zqulqQAOMccLnEDBcAAT3i"><!--pnid:p5uW5mBYNuWoJcTtJQMbO1-->2 CO / 3 CO / 4 CO（另有 4 CO 3 A 镀金）</td><td data-page-node-id="8Kxbqdf9TYG8jCSfBbtB1k"><!--pnid:bZb7VWAuQiO2yJOLDQg8YA-->12 / 10 / 6 A</td><td data-page-node-id="HhisD2PZDWaahN6zqH1CZD"><!--pnid:eIH8St0UO09ziSayuA7e3W-->8 / 11 / 14 脚</td><td data-page-node-id="IMNXa8m4G1sJhbAjOuNIgs"><!--pnid:EsLuF22ZiUfRqqPB7dSH7X-->AC 24–240 V，DC 12–220 V</td><td data-page-node-id="LZY5e9K91nc1esJ6Eca7EX"><!--pnid:ftnmZvjo1ykf5nJkiwueH3-->RXZE1M2C / RXZE1M4C / RXZE2M114 / RXZE2S108M / RXZE2S111M / RXZE2S114M</td><td data-page-node-id="zgKlss2y58DTjKiECdjsWz"><!--pnid:kbrIp26DrBpOYsHuYUuWKz-->用量最大：PLC 接口、信号分配、电磁阀驱动</td></tr>
+            <tr data-page-node-id="UaEPB4aVAcY6gQv57PHVIW"><td data-page-node-id="HpTbkyyCD7vhvRIM324mC3"><b data-page-node-id="Tpl49E7MPRyFTGoGbdbm6E"><!--pnid:NXwmrOyqnRJi02S80Un0Jq-->RPM</b><!--pnid:LkJAHT5oL47Fg6Rw2UUQds--> 功率型</td><td data-page-node-id="slIh7tiCv7kIAI80iN9yJm"><!--pnid:7xOJWk4qAaIUXwHhQEiHDa-->2 / 3 / 4 CO</td><td data-page-node-id="3fWuyQlZTrcTCNgrXFAlHm"><!--pnid:RBU0f2sPenTY9UgGbHbC7n-->15 A（NO 15 / NC 7.5 @250 V AC）</td><td data-page-node-id="GQIv2lt7NbNwBedEuM1YBF"><!--pnid:HQY63FBqyQQ3a1iTIyFB9k-->8 / 11 / 14 脚</td><td data-page-node-id="GxnkXqLOk2zupmEB8CHYL9"><!--pnid:dZO8GzoWyUf7nT5SQ7N7uM-->AC 24–230 V，DC 12–110 V</td><td data-page-node-id="GM9yvqxsTBrZDkMfNQDW7w"><!--pnid:4V83UkgRjRUQ9qyN9hyj0c-->RPZF2 / RPZF3 / RPZF4</td><td data-page-node-id="CcEiclAgFba5kHE0vdP0Ns"><!--pnid:vhvBEtKJpOlAqWczhme6al-->中功率电磁阀、加热器、照明、多极控制</td></tr>
+            <tr data-page-node-id="lfdrrMYJItXzBn5qEYJ2k5"><td data-page-node-id="Zi597g7uV9v3Jc96wWV160"><b data-page-node-id="xwN7rTpg1sFUi6JPbSKZy7"><!--pnid:vJ3gjQUwo6tGaiPP4dRCUz-->RPF</b><!--pnid:ZGljUKvmX6VW3AdJjEnJzW--> 大功率</td><td data-page-node-id="QfLtew3XKgr6eCXljwP2jq"><!--pnid:k38pItDjWdAUX6MZJFgfyz-->1 NO / 2 NO / 2 CO</td><td data-page-node-id="qdgGtEuzXbj9bOpz7h0c6I"><!--pnid:CpmxAmoFcsl03GeIktN8hi-->30 A（Ithe），触点 25 A</td><td data-page-node-id="Vy6RbnEjjMakVoTyekGP7S"><!--pnid:DoOVN6wmwwNNOU7UoxLMl2-->快接端子 6.3 mm</td><td data-page-node-id="Vs0UgsjGuzJTnGkZGFeTnX"><!--pnid:aPhzfgva2MPSY2rp7quzS8-->AC 24 / 120 / 230 V，DC 12 / 24 V</td><td data-page-node-id="8Gbu5rWvWtzLUun45vZK0A"><!--pnid:gT8f5xonnzbx9WoeyejXH8-->无（面板或导轨直接安装）</td><td data-page-node-id="qUAXAGYNcaQwbByP2KkN1q"><!--pnid:unEwU7MaNcV6PNVdJNAXLn-->直接切换 30 A 级负载，替代小接触器</td></tr>
+            <tr data-page-node-id="nts8Ik2dITEJA7tAEoL5c7"><td data-page-node-id="PqtBxG8F6Uye6LFdgZr0NX"><b data-page-node-id="RLSVe5l2czqrWh9VHbQkK5"><!--pnid:LVTCUCcbxgGPsgHDmkfB37-->RUM</b><!--pnid:Bi3x7NZLjBW9pWgBhSfovU--> 通用型</td><td data-page-node-id="OtqC0kO1SRAXrChYgW15Ir"><!--pnid:ldttJhaHVtd5mUkTMl6fzM-->2 CO / 3 CO</td><td data-page-node-id="EgyNNduYQXJTtj9nNIQ3Uu"><!--pnid:w8fJ3HYa6yjdNsTKLxQmCr-->10 A</td><td data-page-node-id="HdnHZVUsyTEn2NWsHvqR3d"><!--pnid:dPGj3Xn5EMwHTTQfkNGRZJ-->圆针 / 平针</td><td data-page-node-id="oxLTts9PppxXHqDBjekytK"><!--pnid:uHuVEJyGOpZm3Bxo0DpS6z-->AC / DC 主流等级</td><td data-page-node-id="OLsqV51gCKKaxv6tyenfcy"><!--pnid:Wc8dz9CUX2dmkahW39AYqU-->RUZC / RUZSC 系列</td><td data-page-node-id="TagjGR4ikMtoTSKp5eLPcc"><!--pnid:T4PY5LuZTEiKX6MY0qJZjB-->需外加 RUW101MW 延时模块（通 / 断延时、闪烁）</td></tr>
+          </tbody>
+        </table>
+        <div data-page-node-id="YFvQJTrW3byyMXlUqfZvmE" class="callout w"><b data-page-node-id="jJlz3SpqhkDbUUmU56ILeE"><!--pnid:TJ81eSWCSR5ngjUzsCaiAw-->选型顺序：</b><!--pnid:lhlf01fvkv4ftjFxKFGgyR-->先算触点电流（按负载类型降额）→ 再定触点组数 → 再定线圈电压 → 最后配底座。底座电流等级必须 ≥ 实际工作电流，不能只看针数对不对。</div>
+      </div>
+    </div>
+
+    <div data-page-node-id="Z46OaHgZwvJjhkU0P20icd" class="sec">
+      <div data-page-node-id="GVLDK4iF9CKSO2EvJOSXmu" class="sec-h"><h2 data-page-node-id="Kvew97bbq89wcRz1bmneGB"><!--pnid:g93Tkj8TZw88tAZC9x294B-->降额系数怎么来的</h2><span data-page-node-id="GtE0T4sJKYSEofb3g9RJ4v"><!--pnid:ABVDH0XSZgkzznhghYy38Q-->工具里的计算依据</span></div>
+      <div data-page-node-id="bp36Le204ELbEFfIvVQsNX" class="prose">
+        <table data-page-node-id="1jM5hCs6SnijYU9xS3eAgB">
+          <thead data-page-node-id="VkMPRvi2n7qxzxH9NVNfjt"><tr data-page-node-id="7cy6CmUgZBTz0NwgSQrBxQ"><th data-page-node-id="GvwHT4qhFuWfFeUlBPchdV"><!--pnid:2FRQLbg38Y8bPmI8IRn8vm-->负载类型</th><th data-page-node-id="tIayW3StXv1xTpkrEPRZsg"><!--pnid:HXaAX0CVHc0wF59bVrx7fz-->使用类别</th><th data-page-node-id="OO2mgDSIGjmxWjkYxwNTFf"><!--pnid:Z2FEvFOCmrpufrrbiRUtxt-->降额系数</th><th data-page-node-id="JGGAMkqITj0DGhIb0Ym8oO"><!--pnid:KQ2Ir1etPkkoZvJ66iVuvm-->说明</th></tr></thead>
+          <tbody data-page-node-id="wnmpVWxaZDtZt3svt4W2r1">
+            <tr data-page-node-id="7lXq7BQzJIMqEoQbggGUxf"><td data-page-node-id="jooKLrRPFes57LNso9EN4R"><!--pnid:G940OktJDnehvXWFjDI2Tv-->阻性</td><td data-page-node-id="r4ThMjkNjxX0RuL52uR3K3"><!--pnid:SVvwb9JEzRCMvUbcfEe9P0-->AC-1</td><td data-page-node-id="YcJsgWwZaWdHv1bKProEK0"><!--pnid:0RCl0o8yJp8o85sKDNRQp7-->1.00</td><td data-page-node-id="ucEFXBleJae8nzJcSkRz0k"><!--pnid:oHa0SJIMxCFOtQsZJj18PM-->额定值直接可用</td></tr>
+            <tr data-page-node-id="k9Cg2vqjAZOOivGGWcWOOc"><td data-page-node-id="4hI4sFdrJvHGdRanl5tNwH"><!--pnid:pFl3zYBO1IQmkA5dS0hITA-->感性（电磁阀 / 线圈）</td><td data-page-node-id="uHU47eFxUroYfC45qn0GQk"><!--pnid:V9NCGT6AdGAesMYZGKjuml-->AC-15</td><td data-page-node-id="QpuTmC8Ak7I8uI1h9OCwhf"><!--pnid:MsEAVz827EidPyupTxLCkT-->0.75</td><td data-page-node-id="JXmoc8sD5y0Jhe7oHD4vrJ"><!--pnid:fOWzTapCmwG2ztd15ClJEf-->cosφ≈0.4，接通浪涌 3–10 倍</td></tr>
+            <tr data-page-node-id="RuxU3hkt8436RhRCCEqKxg"><td data-page-node-id="18AxZlbDpUZqLS2KG36zK9"><!--pnid:fPAXpY6c5zl8jC9joaY3C3-->电机直接启动</td><td data-page-node-id="Ui7LHISdsyoZepoEFMMgED"><!--pnid:vzt9uuLrFxQRbc0Go6ZmCa-->AC-3</td><td data-page-node-id="BhW0Z69V7sx3fFfzr93pUI"><!--pnid:9ea7rRAlcUUj11j3UqlylP-->0.40</td><td data-page-node-id="CBO87p78UfWa68M5vLOzRD"><!--pnid:JKGB7YX9OVbCq1MrpyVc7K-->启动电流 6–8 倍，继电器不适合频繁启动</td></tr>
+            <tr data-page-node-id="LhypFlb73A9uzVIF6gLIBZ"><td data-page-node-id="uobp1wkMUlPVwfA3xwUkWS"><!--pnid:WiMxBwwvAFpiZoqFFJalSK-->直流电磁</td><td data-page-node-id="wyh0VOR9abrdOk7kQ2oGTp"><!--pnid:xNPQJsO4fStp6PxsoX0j1v-->DC-13</td><td data-page-node-id="6PCR6xKXew0MMimeYsHZPk"><!--pnid:XAQngeEWEKt5O356NJGOrk-->0.60</td><td data-page-node-id="7ung9LsDXnFKrW1ZmMGaoc"><!--pnid:PbJgc2FsDHKBbQpP7xY9lL-->直流灭弧难，L/R 时间常数大</td></tr>
+            <tr data-page-node-id="ZVgrLDRLYvPWCIdioarMQP"><td data-page-node-id="hxXjY82n7NbIyvikKoWekK"><!--pnid:7EyAjVU8NBCXn4fj0Bci5K-->低电平信号</td><td data-page-node-id="0eXsGFeUcsdbNz0kk9zMqb"><!--pnid:cJEZvK2UdrAnBDvnhBdqww-->—</td><td data-page-node-id="QAO6aAp1lj0pfffcwEsYXx"><!--pnid:GfmWP69cBqGjXwKgeFrBTI-->按 0.1 A 校核</td><td data-page-node-id="8RLRHZG2eBJnI8ebQbR6QJ"><!--pnid:Y9LPMLeVK7s8WO0xjCwpn2-->必须选镀金触点，普通银触点会氧化虚接</td></tr>
+          </tbody>
+        </table>
+        <p data-page-node-id="smSilqaL4cvixE192eixjJ"><!--pnid:70Qw5Cuei5PDFPdy9SKQKl-->温度降容：40 ℃ 以上每升高 1 ℃，触点载流按 1 % 递减（55 ℃ 时约 0.85）。这是工程经验值，精确数据看各系列样本的降容曲线。</p>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:zG19e5NGB5J2WNFwMovB7n--><!-- ============ 继电器 · ④ 底座与附件 ============ -->
+  <section data-page-node-id="miMTZwZxc7sKo7OyMhHOwt" class="view" id="view-rlbase">
+    <div data-page-node-id="HHME4D4S7vRJPMnDpPXmAe" class="sec">
+      <div data-page-node-id="B3s9Dh8ehipQ8CaiEqtLL8" class="sec-h"><h2 data-page-node-id="F7FKx8OlPrqjVTpGZ8GQoB"><!--pnid:KmvUWCdY1vVskTR3Z5yh67-->RXZE 底座：先看电流，再看针数</h2><span data-page-node-id="QVMoiI9k2dwsPVOPxNC63j"><!--pnid:gemHqGx7FQco4NVsYGTV5H-->优化型 / 混合式 / 分离式三级</span></div>
+      <div data-page-node-id="Pfs7fxwWPMS4hhZzVGFl9k" class="panel">
+        <div data-page-node-id="ihAsPsi9RDvAYAyh5xoHmn" class="mx-wrap" style="padding:12px 14px 16px">
+          <table data-page-node-id="YMzE1o02ltDAypxKBaRuv0" class="mx" style="min-width:720px">
+            <thead data-page-node-id="96uTWnSAJqFoYiWDAIEPPW"><tr data-page-node-id="Hxe6xkAwJjViXZ0KV4XHEI"><th data-page-node-id="rh9ZGcp2DaJlO4uX1Sumtg" class="rowh"><!--pnid:rQGx7gWcDwDd2UXoTvZ0gR-->底座型号</th><th data-page-node-id="BAjRhaSRkeu1vfOYR6ytdR"><!--pnid:idDtzgRFBqFeXHLmJpW5bb-->适用继电器</th><th data-page-node-id="QjibofsLfsIa4yzWHCz4zl"><!--pnid:GKAnrGCPeUF5kvdYaqgF5r-->额定电流</th><th data-page-node-id="Ppx4KDra7qmTH7e2qMQvpl"><!--pnid:BiFCTjZhTEGwDrIsz4WG1W-->结构</th><th data-page-node-id="MVrZ6S9l541GXWzkQ5OciD"><!--pnid:7iROgyAeG0nNepIDIHXKxj-->可加保护模块</th><th data-page-node-id="UvUKnjhr8XyHJFTROSb2qk"><!--pnid:tnThWFvHVqLWTNCTRxqZtI-->可加横联片</th></tr></thead>
+            <tbody data-page-node-id="3SUJstvNIGIwkSoAYbzX8H">
+              <tr data-page-node-id="7JXiE0ozf6riAM2gBzLonm"><td data-page-node-id="hUwmjJ81lQJD8IO6AXEEae" class="rowh"><!--pnid:WCGQV1IYg4i65UzczvnKND-->RXZE1M2C</td><td data-page-node-id="8ooXxDCx5hLPwxEUSHxctI"><!--pnid:gMo1kC7fDvPT5KJN0pE1C9-->RXM 2 CO</td><td data-page-node-id="f0UldzV9N8QfFG5kwpUtUh"><!--pnid:u1wFeG093bVvLzPffgDhnx-->7 A</td><td data-page-node-id="Xtk9JRWndaCbCaYokUkYJc"><!--pnid:224bIRx7ffXiz6cw1Pdq5i-->优化型 · 螺钉</td><td data-page-node-id="GLry5HrwbGF1LBq7rRTtjU"><!--pnid:xf7448xWEDWH2gQlZ94KJu-->否</td><td data-page-node-id="affwSDZVClvSvW8QX0yPAs"><!--pnid:N3yeN5Dx2HWFYZGGMiIEi5-->否</td></tr>
+              <tr data-page-node-id="BzRRUIMI2J12LQTfK8P4dj"><td data-page-node-id="FGwObwAr8daIgHoi5frBWj" class="rowh"><!--pnid:ZvzHZPwkXCsCJlfXmiDjAF-->RXZE1M4C</td><td data-page-node-id="wv6mqXSebvOCBBMHYVujtn"><!--pnid:YA6YIiYEoaNGXMVtlmC1CQ-->RXM 4 CO</td><td data-page-node-id="S1iZmEaldVtMOOn0GhPuD0"><!--pnid:yHlK4UQB5u8GmtpqMK0T0J-->7 A</td><td data-page-node-id="0CYbfkiDBO8Cx2XRzpCbVW"><!--pnid:9KZ4JGNkhsSjOxZDHN7fiK-->优化型 · 螺钉</td><td data-page-node-id="XUuM9cQmlDs3KIsQWTAhq1"><!--pnid:DUFk0g1PldYCcCZiLnXZIL-->否</td><td data-page-node-id="Ez8a1B1NMRRjQKoJMAsIbD"><!--pnid:Yp1oe3Mzy0xMAWDaUbKnGx-->否</td></tr>
+              <tr data-page-node-id="JKnQ342BFH0orZZ9PAARKE"><td data-page-node-id="5ufVh4Kw5wuDJWkE0cuICg" class="rowh"><!--pnid:Ye4g7J2ZrMRwjUe8nVzxLs-->RXZE2M114</td><td data-page-node-id="FlC0lNg1h2NJ7PAJ8bsK0a"><!--pnid:u0oD8ipGmH6jM2IXeyrqGw-->RXM 2 CO / 4 CO</td><td data-page-node-id="h11FN6xNflE4KRJNajwYpO"><!--pnid:QIlNSdrCMnGPypO3tNp99y-->10 A</td><td data-page-node-id="oxpIjeGZQUFp9Wk8HsDg5M"><!--pnid:y2j72L5GwAWKCHlYdM5Cfp-->混合式 · 螺钉</td><td data-page-node-id="nRyg5WrrHMRdEzoiYf2AAX"><!--pnid:oPEN9A6IVFTOOLl6npRvYe-->是</td><td data-page-node-id="7oLqzVrdzylvmKAeKyurEo"><!--pnid:KoCRNvySyRLfEiQsSxlxOd-->否</td></tr>
+              <tr data-page-node-id="SNZIGM3cgcIZ9AIeD7jvws"><td data-page-node-id="bgihrDPuUPlYPcfaXoEcM3" class="rowh"><!--pnid:2qZQkpGyLmLSQfjwdB9BP2-->RXZE2S108M</td><td data-page-node-id="XnOyWs8I7MYmm9ViRox0ec"><!--pnid:snShnSAPlD5U17fw9izSnB-->RXM 2 CO</td><td data-page-node-id="tp08v7eysxCrLwkDze7yGO"><!--pnid:yIhutxgbRIcrSsm5vPrAAS-->12 A</td><td data-page-node-id="xwjGiwOj8vsYbB26XYDbe6"><!--pnid:sTQMfc5f1i1flNxDGNy8VE-->分离式 · 螺钉</td><td data-page-node-id="h9ZxGnEcKyNIIgpEKEitAC"><!--pnid:nHdGg3Dnr16NEsiiU8ECMg-->是</td><td data-page-node-id="BNLgHLPObSQ3QN4IMede3C"><!--pnid:YEBKqtQ9x6jaCMAi2IAuUi-->是</td></tr>
+              <tr data-page-node-id="3shyDRkttke5WhkGhNn8qY"><td data-page-node-id="hbJwbwzEyYIKgEyLOMxcqd" class="rowh"><!--pnid:gycvyNPV3lQZccNRKYnnNm-->RXZE2S111M</td><td data-page-node-id="jedqIwJWy5EfUZvdmddaoI"><!--pnid:u3WJ5UbjIGELJK84B6Dh9I-->RXM 3 CO（11 脚）</td><td data-page-node-id="7vfAGt1ymrcJ2lP8ij2ybj"><!--pnid:NBwExxYLmbRUoNzMDy6zZ9-->12 A</td><td data-page-node-id="lI394pNwqgneN6AdMjIEyW"><!--pnid:Dux2gdsCLBZ9tEcCcQWOxk-->分离式 · 螺钉</td><td data-page-node-id="ViEckHCXEWbLU9pIIQjcHM"><!--pnid:bzHq9ItUmDIUqeRLJCob5t-->是</td><td data-page-node-id="pVzWGTzkRpllC4zaqUNr6F"><!--pnid:YzAjGoQqnWmJfnErqFx76m-->是</td></tr>
+              <tr data-page-node-id="a2vBYAdETlEZ6hPQOvOKVW"><td data-page-node-id="04T92d4n4BelInSbcYRlml" class="rowh"><!--pnid:7nWXRvG9K6FrQpfUsxTm7V-->RXZE2S114M</td><td data-page-node-id="AYmqeoJTbvuIoNbkb9ig7o"><!--pnid:MwgJsDISXLjwDh7YEl01VJ-->RXM 4 CO</td><td data-page-node-id="z60zKBABopuCByUq18Kfed"><!--pnid:ugpwtnQgD8rivD8GyefF3T-->12 A</td><td data-page-node-id="p5eYKDdyTXfIMbPqBMky9a"><!--pnid:WfVh7YPObkH7O4ZSBPmJOH-->分离式 · 螺钉</td><td data-page-node-id="2T3fQwK2M0xOgNAF9vGfSt"><!--pnid:usB5bQmL5DZ0BJFJeMJFxn-->是</td><td data-page-node-id="udZ10lOKg8r1ht27AeSg9X"><!--pnid:8uFqpXIbvV111kvj6HDZ5x-->是</td></tr>
+              <tr data-page-node-id="wVO3fLlStyJVX1KPWy0SHa"><td data-page-node-id="f9Wi592N72YrtWfwwczf6S" class="rowh"><!--pnid:BgM6C4Yg8YMluGXZYbs2ao-->RSLZVA1</td><td data-page-node-id="ldJ4LXRm2b18BpLwhlqMp2"><!--pnid:sRBsKLfsTnHn4MWw19QZrs-->RSL 1 CO</td><td data-page-node-id="hcqt3kp6sC8VpDHPRAsIaP"><!--pnid:C9tMgNS3EAPoDPq5uKzPm4-->6 A</td><td data-page-node-id="bnUzF8ab5zYa62P2UFTQOY"><!--pnid:01pK7CNa0c3rV0NWXbqcdI-->螺钉 · 带 LED · 12–24 V AC/DC</td><td data-page-node-id="1mdjsOrBqTRPkZcjys1nYQ"><!--pnid:9gCTaq26dbJ3lwvbWd0NAQ-->—</td><td data-page-node-id="nazlsmVAYKpUtuJC66EsKb"><!--pnid:VxQWjOTS3yUoZRXczRLPmK-->—</td></tr>
+              <tr data-page-node-id="4hMuOD4lLdQuM2HW7nR2iz"><td data-page-node-id="QddJPgOCErf8m6oGb4GWKT" class="rowh"><!--pnid:497dZJqePFDMBGL4N75Soq-->RSLZRA1</td><td data-page-node-id="zVOLk6DGsaD2zMM3gjqtJA"><!--pnid:mIYwJ5Q2ZjqqJb3w85R2we-->RSL 1 CO</td><td data-page-node-id="QQELrre5D6QyfhIjAbk01q"><!--pnid:VBAqNfRuH1bSzO6adfo1A1-->6 A</td><td data-page-node-id="XP12wzYvxxwlbOD42SjGwJ"><!--pnid:t0l8ezTowq0B7MHAZSPnfu-->弹簧（推入式）</td><td data-page-node-id="9GBKrMsofwtBM9OYNoTEFp"><!--pnid:WKQDjTa8eDFEWfbZ8AcgNJ-->—</td><td data-page-node-id="K3pg3ZKhBKCrJvIFju0xlJ"><!--pnid:LbBLKT9glRsH6VaZx6Fy4V-->—</td></tr>
+              <tr data-page-node-id="29XKQPRiKyqLMmmtiHTBns"><td data-page-node-id="7JjOj1ZyMMEkqusA6LUKrR" class="rowh"><!--pnid:CGI4k7NWTiBv5i1HLmrj6i-->RPZF2 / RPZF3 / RPZF4</td><td data-page-node-id="GqcO1NevNK31rKJypJ7Lvg"><!--pnid:Rv8EeRoyhhYQEfOP9LoS3s-->RPM 2 / 3 / 4 CO</td><td data-page-node-id="hZmR3WvAfnOvZlc8QH016h"><!--pnid:BrpTAgOOtvvqjuHNLcksPd-->16 A</td><td data-page-node-id="mmKXWsSo4CGBSs1LAgaGCM"><!--pnid:6n78PbvwthWn1P5UpZ57Gl-->混合式 · 螺钉 · 导轨或面板</td><td data-page-node-id="WUXpier31oqkwUjYTv0Zcl"><!--pnid:Jyf9dRVUjKnhRkmsmyrHFt-->是</td><td data-page-node-id="LxMGXXzNMgfyROjhzNBoQA"><!--pnid:Rc8jbtSMf8rlJkmcOIK0gg-->—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div data-page-node-id="BAXRJ5HQMsS7rNGipb23Eb" class="sec">
+      <div data-page-node-id="L8GH2doqBfaNFOzIFbsk6s" class="sec-h"><h2 data-page-node-id="rtnI8wYhbJm9fpH59YZNEf"><!--pnid:uDxQpjoCfn2Bx9gwdP19yA-->附件常被漏掉，现场必卡</h2><span data-page-node-id="kQBWbrz2DI17MoL3jz6N9i"><!--pnid:QIcJz0ORAcJnFT6OHUFHUy-->按需加入清单</span></div>
+      <div data-page-node-id="hivlFGfIXgHTTwtr73M8TQ" class="cards">
+        <div data-page-node-id="54IbGsEoLY92slgEHy9aYQ" class="card">
+          <h4 data-page-node-id="iPDQf6uu9MG1UmP9rRJDF3"><!--pnid:ELMlA5YZawF4KQTBerWZYH-->金属保护夹 <span data-page-node-id="vkCpEJBWi8GiXkmjA6c692" class="k o"><!--pnid:Wh8tM9tHgUy7lbLI5adIGC-->防振</span></h4>
+          <p data-page-node-id="gJHGK0l3AeRipf1cfIDtBU"><!--pnid:wp0Ru65SGzZNeTblQ3RrMP-->RXZ410（2 CO 用）、RXZ420（4 CO 用）。有振动、行车、泵站的柜子必须装，否则继电器会因振动脱出底座。</p>
+          <div data-page-node-id="aawmqae2JedHFgc386Kj33" class="code"><!--pnid:HLhrrqLJokB6fBGLheclYy-->RXZ410 / RXZ420</div>
+        </div>
+        <div data-page-node-id="Fus6iQ7gajii1bNftGTgdF" class="card">
+          <h4 data-page-node-id="GOG4oXN30Nt1qaOFjfFBPF"><!--pnid:8nDDVIvUJtJwAjvSeKqZFr-->塑料保护夹</h4>
+          <p data-page-node-id="SgPt1NE7Qu0ctqtAsF97TM"><!--pnid:dQvmGX3dSzFonMmNEQy7jd-->RXZ400，通用型，成本低。注意：装了夹子会挡住测试按钮，调试完再装。</p>
+          <div data-page-node-id="5DZQQcZwmowaNLCBVMmegB" class="code"><!--pnid:06ukd4d77FInzJNcK4aZ36-->RXZ400</div>
+        </div>
+        <div data-page-node-id="oRnybnbeTqsOth0YMJpQPL" class="card">
+          <h4 data-page-node-id="KLGgayoJ5EVVjSMY80mUV1"><!--pnid:rJpqU8wdAbsLyT51zRvTun-->横联片</h4>
+          <p data-page-node-id="hiSUVmDyeRO03X2YDJIB0K"><!--pnid:9CG9wXLt5zMaXnfqxWqRFg-->RXZS2，2 极，仅分离式底座可用，用于公共点（A1 或 COM）跨接，减少跳线。</p>
+          <div data-page-node-id="NEYd768teGGgphXid8Kwwi" class="code"><!--pnid:Q5JJ3SmEoJ0p7J0sYv60Zf-->RXZS2</div>
+        </div>
+        <div data-page-node-id="yuQOkso3VHLK0dmfA3T5kx" class="card">
+          <h4 data-page-node-id="TltavEMmwBAPGhFtnVgLoI"><!--pnid:nGUIIupe6rNBeDvLKwzKHO-->保护模块 <span data-page-node-id="MiNzTimOgFUizVy1UUfTEk" class="k g"><!--pnid:9IG8DPRTpbgpLct7yfLbnU-->推荐</span></h4>
+          <p data-page-node-id="TyRsLYdETO4SGXNLqLtHVi"><!--pnid:UbR1YYUYZFVIhIYPZeFYWh-->二极管 / RC / 压敏，插在混合式或分离式底座上，抑制线圈反峰。感性负载或 PLC 直驱时几乎是必需品。</p>
+          <div data-page-node-id="jHKNFCBAcyIkPKfhW0S0JH" class="note"><!--pnid:v9FJlBtnAY9Mi2tCC9RH3q-->优化型底座（RXZE1M2C / 1M4C）不能加</div>
+        </div>
+        <div data-page-node-id="7akne63qUZw6lshHVFd558" class="card">
+          <h4 data-page-node-id="ZLEO3lCG4StbnVImCxUen8"><!--pnid:d3yuyQbP5Bfmp2MMaZssCe-->标识牌</h4>
+          <p data-page-node-id="k4o3Zu2eQDZ6g6Nt721mm3"><!--pnid:I3AL7KjmijAOLYo7msEIav-->装于底座上的标签件，柜内编号必备。优化型与混合式不支持，选分离式底座才配。</p>
+        </div>
+        <div data-page-node-id="o5ZsaWbo6YZlNxCkxhbVP2" class="card">
+          <h4 data-page-node-id="U9aFDNECakq8ZxQCTt9fbE"><!--pnid:FP18qygtrGfWY4jUlY9o6I-->预组装件</h4>
+          <p data-page-node-id="BfhODVDgQw3E3Y0jFRyErV"><!--pnid:59Y5N50BFtuZ1576rY7FRI-->RSL1PVBU = RSL1AB4BD + RSLZVA1；RSL1PRBU = RSL1AB4BD + RSLZRA1。散件分开买也行，预组装省一次对型号。</p>
+          <div data-page-node-id="KA5YFeLb701547WsECS074" class="code"><!--pnid:cFm6LEIuVaF67cJBAsT1AZ-->RSL1PVBU / RSL1PRBU</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:jF9qmzssNk373YYGMNfvAU--><!-- ============ 继电器 · ⑤ 编码与接线 ============ -->
+  <section data-page-node-id="wDv6HTybXBbDTRbps6sI9A" class="view" id="view-rlcode">
+    <div data-page-node-id="mv8jh8GQkGyBwWpUkHF8Mq" class="sec">
+      <div data-page-node-id="xBuj8J46O9psUPfGF3FD00" class="sec-h"><h2 data-page-node-id="e2xcqX7kg37nqRVUjCN36S"><!--pnid:PgJHvseGbnOcd1IXlPGvoc-->型号怎么读</h2><span data-page-node-id="ICDXvfjn4l4g8yNQRGdX0S"><!--pnid:eSvUI8AmzBWZMXUxXcAMME-->认码比认图快</span></div>
+      <div data-page-node-id="mOLUa6VMejpjVB5AReWvxM" class="prose">
+        <h3 data-page-node-id="o5tctxtqmy3bI2Sgo7Xqub"><!--pnid:OlLfTokPGiKxADTEOd9Pml-->RXM 小型继电器</h3>
+        <p data-page-node-id="NZns6ZOU0hSYIH9L6oE3ZN"><code data-page-node-id="XdcKO4pp0S3qjDT0rfg1Wa" data-pnid-children="IdMMqwWgVJhypvPxNju4XC">RXM</code><!--pnid:CvhThxPk6uOg787clQOFfW--> + <code data-page-node-id="hpfgVpgMFm0iSCiIkaiutx" data-pnid-children="Kx1dlZhnZYHfJLypBTXifr">2/3/4</code><!--pnid:xZZlDjYMH21TPs0v5m0YXi-->（触点组数）+ <code data-page-node-id="wBIVOH0I5dvjHX5CRzaWqP" data-pnid-children="YLAFSzirnQArMypyR4JpPX">AB</code><!--pnid:NHSRCHxkEYFCYUBDUXd5id-->（设计版本）+ <code data-page-node-id="L03LXPrf9fKmuojYCTVQLe" data-pnid-children="Pq03MpCcKZCDJiKANJsQke">1/2</code><!--pnid:9eN5tqztRUrPN4UIHM0VN8-->（1 = 不带 LED，2 = 带 LED 与可锁定测试按钮）+ 线圈代码</p>
+        <p data-page-node-id="rPm5kRF4ERfBxVRjECbhFB"><!--pnid:iXQ8zpu4aCFVNR2L9BaIaE-->例：<code data-page-node-id="iwGpneZFTztEe5RT1WIPDi" data-pnid-children="cXO21bCQaxJLksj4UVSuoO">RXM2AB2P7</code><!--pnid:gbBDRCuKW7B980EoemSbcA--> = 2 CO / 12 A / 带 LED / AC 230 V 线圈；<code data-page-node-id="clXas06JtGjlT6dT6eNvxT" data-pnid-children="Czdw1tB99FY7VvOy03d9Ko">RXM4AB1BD</code><!--pnid:8OOqgpdo3YySZOjH8Aqwcx--> = 4 CO / 6 A / 不带 LED / DC 24 V 线圈。</p>
+        <h3 data-page-node-id="wOSnMLWnyVMm5xc9l2Vxlf"><!--pnid:7H3jS8BNqragVl0Tzu80Fn-->RSL 超薄继电器</h3>
+        <p data-page-node-id="CXt0yAEcsnqUsQhdaC7S6e"><code data-page-node-id="eCQCHRuuyovue7gJjlflRZ" data-pnid-children="bk0u4XIHGHFzK0Pr32wHUY">RSL1AB4</code><!--pnid:9tBxPOdQSQ6eVPXMNr4ohQ--> + 线圈代码。线圈为直流：<code data-page-node-id="huEKPYmeINiJTKdoFkQYkA" data-pnid-children="WZoq7VlrH9ZWelEJGxJB0a">JD</code><!--pnid:7a9W2cL1rwBXJx7jH8RR9d--> 12 V、<code data-page-node-id="GdZWts9YAtDleeYhyuHpES" data-pnid-children="0ouTl9vKfc558yc4HeqeCW">BD</code><!--pnid:iSH8e1uXzrtTdkz2XlnmET--> 24 V、<code data-page-node-id="Xowt9KLfIxPeJtAsl00jLD" data-pnid-children="u3klhNcGcSmtcy9621z5mq">ED</code><!--pnid:4eH4uUFBJfb0lMXi3aa5qF--> 48 V、<code data-page-node-id="RUzvWDNbowA98gUhNbcG4z" data-pnid-children="MvQtEIxhLOh55GNmPJjpMy">ND</code><!--pnid:ZRlhqUCw2DvyIZnzDOQpJR--> 60 V。要接 24 V AC，配 RSLZVA1 底座。</p>
+        <h3 data-page-node-id="yiIuMalGZZ7siV70M9kauI"><!--pnid:0y35pQn20WPQ7F6ZmUtg5A-->RPM 功率型继电器</h3>
+        <p data-page-node-id="0zZwXx4wcsjIhFKKnBfQax"><code data-page-node-id="2aQD0e6mpVYBq26JwTdM4Q" data-pnid-children="YfeB1LuWpvB9VEWgZztSB7">RPM</code><!--pnid:FSy9I1U6RsZbqKBe87cSv8--> + 触点组数 + <code data-page-node-id="KNnX3uXjOrJbJ9Zo4QvlAN" data-pnid-children="1cYWxdBElC43xcZ4vqJ8Fz">2</code><!--pnid:b5jVTLVTiqnGtktN2VMb7p--> + 线圈代码。例：<code data-page-node-id="wChtUyISsevAZhzj1LpbbJ" data-pnid-children="RBAFmRwESp7CoPYmBqePx8">RPM22B7</code><!--pnid:nNSLWGUyQez6Gv3Ezb98Za--> = 2 CO / 15 A / AC 24 V。</p>
+        <h3 data-page-node-id="vwMYlb2nA0kHv2w631zk9g"><!--pnid:FAh43X7tupoYLiAC77yQ3K-->RPF 大功率继电器</h3>
+        <p data-page-node-id="iEDPS5iYeGgCldzRT8y6S1"><code data-page-node-id="t5DWpvUS5FY7OIsXEQTssI" data-pnid-children="u9CQM489MfOjc9TEKFxwhw">RPF</code><!--pnid:XndvaZxQ0OglrLo3ASOzlV--> + 极数 + <code data-page-node-id="FG4uVyaHIkAqMf9dGaKvXw" data-pnid-children="THUaFTILyaWLWdKhV0Wl94">A</code><!--pnid:0RCo7hahxbI0R1HNRJXvzc-->（仅 NO）/ <code data-page-node-id="7ECYf1c30qAHMvXOJzk35j" data-pnid-children="7g4v2YtfXVBzqsKfxyPPl3">B</code><!--pnid:neD03GSSU0UIufg8YmTYGj-->（CO）+ 线圈代码。例：<code data-page-node-id="TJHoM6KIP0eIB5vazE4vzg" data-pnid-children="m0decbtkPQovMrwTDosZZR">RPF2AB7</code><!--pnid:5IhgUkopCrx2aV84uFhKs9--> = 2 NO / 30 A / AC 24 V；<code data-page-node-id="WhPTrRag9Y7au1z1npxsx8" data-pnid-children="dGx87shhmSDAiZptuQjpZi">RPF2BB7</code><!--pnid:TEdxWlVWyOvv1XkACObzxF--> = 2 CO / 30 A / AC 24 V。</p>
+      </div>
+    </div>
+
+    <div data-page-node-id="3HTrlJ8GMM4uIhMn02anAI" class="sec">
+      <div data-page-node-id="Oi2eKLSjYdTW5lq8UgCFDn" class="sec-h"><h2 data-page-node-id="weZruRLQkLHVDznYfCp3dw"><!--pnid:wrhhxyZdAYgLFGGZODVALy-->线圈电压代码表</h2><span data-page-node-id="qLu7aGAUH5ChDA0lC3B3Gc"><!--pnid:JR3RE8BK3rvd8vpycISzqj-->AC 与 DC 代码不通用，认错就是烧线圈</span></div>
+      <div data-page-node-id="9MsreaZaA5kPULv4eXO2md" class="panel">
+        <div data-page-node-id="dThkfqUIgK90y7Ra1vRg85" class="mx-wrap" style="padding:12px 14px 16px">
+          <table data-page-node-id="woPKKZ7IyuIUBRoHeIyckP" class="mx" style="min-width:640px">
+            <thead data-page-node-id="Jv43Fft0CnB4TLKBksiXiM"><tr data-page-node-id="iHCBjeKPn3m241BwbvcqWl"><th data-page-node-id="tj2McGZpCEMzr8GOHn5Lc0" class="rowh"><!--pnid:TbscTfp6p3idWg9l8Jrkmw-->代码</th><th data-page-node-id="SbVGtVpq8ftKKjNwbqYKem"><!--pnid:xEvdYWcbQ3CMUgjUfVhPDH-->JD</th><th data-page-node-id="cvhkXlXYH3ihGlSHeh4NIu"><!--pnid:0y5jGmtnfdqs91A3h30JTx-->BD</th><th data-page-node-id="cCESZW5M7PMTcgy8tVs4we"><!--pnid:sdudHbCmQSRyKaEEmTXL89-->ED</th><th data-page-node-id="XTH7bqVHwkd4bds9nXPWOo"><!--pnid:YYrneeKEY8MxyQcb1418RT-->FD</th><th data-page-node-id="z9bV3BFkoK0qVRcfNJuzJ1"><!--pnid:kpVRVxrTdxtCISVOtabscd-->MD</th><th data-page-node-id="ScQ0yaF81AHkRQlxuCBp30"><!--pnid:AZo05Peb7XE5d0pIZGs7A2-->B7</th><th data-page-node-id="wDmSHq7hxVM0CxAGAQAFfU"><!--pnid:67bzIFSjG8zcTNUcLRMHD2-->E7</th><th data-page-node-id="14LhBCp2u5Pk1ms5kglFwe"><!--pnid:Du9r3saImXk3IxK9SShUB5-->F7</th><th data-page-node-id="y7P8fyAjlHH6t4m8VtaMGr"><!--pnid:NKVlaehMUwBRcHHJ3dZY4Q-->M7</th><th data-page-node-id="vpThjy2ZEpwXfkhX2A51T2"><!--pnid:yxnbvGqEdxC5NKpogO9SlG-->P7</th><th data-page-node-id="IOjXybKUlCPcaoFf5D0mgk"><!--pnid:zJhC9I0X7I0zfgX13ehWeW-->U7</th></tr></thead>
+            <tbody data-page-node-id="7KnwkQYhXQDqmvCZuwlbLh">
+              <tr data-page-node-id="nzhPUp1b4CGlmy9fG22pL6"><td data-page-node-id="e3rMrOSE91po6z1hHsB5d5" class="rowh"><!--pnid:h3EUmRx8n3T7Thf34q68cO-->电压</td><td data-page-node-id="5FjEQwv1SbIlqT1jrrX1X9"><!--pnid:uOgb0bFgYzWdEmpwHeBpB3-->DC 12</td><td data-page-node-id="YXkZSEncxwL7o2Ulh4VCa9"><!--pnid:ZguZjABoFKq9NGtyOtsizs-->DC 24</td><td data-page-node-id="uC3Th09SOHo6YLwOPefeko"><!--pnid:7BMKf00RyRMvtcIdL3kL9t-->DC 48</td><td data-page-node-id="crjzQLWGYKOqvJWTHcu9FA"><!--pnid:VSgQLGGEHsX9WPsLDbBLNv-->DC 110</td><td data-page-node-id="m9iyH3pPHiNcrLFjquyZVB"><!--pnid:O7bEvhHaN6ITWxhyvc9RNr-->DC 220</td><td data-page-node-id="65B0nQTxpCwXV1y1ZYyEmz"><!--pnid:J3lvyXspLxC5feHJxDsQTz-->AC 24</td><td data-page-node-id="eTM4htDU1ZQKqiztByR13G"><!--pnid:2vDPCog6dqG7e8MBSWo1ch-->AC 48</td><td data-page-node-id="usJ0Wqp4rYKu9jvCjxK78Y"><!--pnid:1t1UbNY46SLHKuLFITchUW-->AC 110</td><td data-page-node-id="f5Z6NmwwSDeS0tC4N4oCX0"><!--pnid:Qu8Jju71uGZrcCsZaepEsB-->AC 220</td><td data-page-node-id="fS51FXAvmlxgbvETJjc90A"><!--pnid:ru1I7zk10KEOmIXWwIb6bX-->AC 230</td><td data-page-node-id="nE2eOClbzM7mIAvbogF1BC"><!--pnid:g7Dfak1RS6aw6cQj1Qylbz-->AC 240</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div data-page-node-id="lDK5tbR4HuaaPL8h4E5yaj" class="prose" style="margin-top:12px">
+        <p data-page-node-id="N6l0L070Q6tiVk9OpYeFZs"><!--pnid:8J2TPdCDt73dHMf9Qk4J2r-->线圈允许电压范围一般为 0.85–1.1 Uc。380 V 系统不要找 380 V 线圈，用相电压 220 / 230 V 线圈，控制电源取自相线与中性线。</p>
+      </div>
+    </div>
+
+    <div data-page-node-id="kz0tyZCk0sah50hh9zG2wA" class="sec">
+      <div data-page-node-id="t2uHYT9aYCxzXrFDSW2kO3" class="sec-h"><h2 data-page-node-id="gI1OA1mCP9pA60YJthEeAc"><!--pnid:vfaidY3mew9LG5ylHzov3G-->接线端子号</h2><span data-page-node-id="dJmncYf27hymAEWDt6hNdT"><!--pnid:eRn2yXB3ELa3LjLU4MJYHA-->符合 IEC 61810-1</span></div>
+      <div data-page-node-id="JD3Mh3OeRVJpxkjAiByg0A" class="cards">
+        <div data-page-node-id="kzlwlPy0irA1luI02wxwZe" class="card">
+          <h4 data-page-node-id="t0dEgnr2LnuY8BVskxQvEU"><!--pnid:GyE3O6gvxYAma2vEn6qRM0-->1 CO / 5 脚（RSL）</h4>
+          <div data-page-node-id="TL1ek77O4dnUAyGf4hAoSd" class="pin"><span data-page-node-id="RqXAFGmIib82JF3uM5lO40"><!--pnid:d9DbOCIKYfxtdKfc3tXs2M-->11 COM</span><span data-page-node-id="37fCUyN2qrNGKZfWAlU04l"><!--pnid:ihXiywOim9RCaWVHZvD3Ol-->12 NC</span><span data-page-node-id="uqFMzxZk7tHjJ6EDFJ5u9A"><!--pnid:VbXl04aUaeXN5z9ZHDi8Zr-->14 NO</span><span data-page-node-id="pU0dPvv1kzKojFJn3lnRco"><!--pnid:LhdiZCiDLt6hJYF1r2bpw7-->A1</span><span data-page-node-id="2O65qVZvfIWXqVtkW7nLXx"><!--pnid:Wuz9MzmpjwQ0npKc3rUen5-->A2</span></div>
+        </div>
+        <div data-page-node-id="tToBWbxLh5eudOD6ljtt0I" class="card">
+          <h4 data-page-node-id="tpV92bi29OqVNHNn0y6hpm"><!--pnid:xb2qEz0TQq6xveCKuIeyGQ-->2 CO / 8 脚（RXM2、RPM2）</h4>
+          <div data-page-node-id="W6Z5ZSDcCzj1wEmeHVxLa0" class="pin"><span data-page-node-id="z1qnk5ORDqmc9MOgiiIpIx"><!--pnid:V4O3x9cx13eCUBAGXNsxXU-->11-12-14</span><span data-page-node-id="JZYUKUnrAz2z9QsORSeHY7"><!--pnid:XupWDnCH56XrczkFkAV1WE-->21-22-24</span><span data-page-node-id="9HgbkThChZDAcqQaUG1CRv"><!--pnid:Cep9e45DbFzpdQRrIgGhKB-->A1</span><span data-page-node-id="QWFlzTmbxnTwOQ2rcLMvWw"><!--pnid:vTjHGveJiM2tKD4XD1sNqt-->A2</span></div>
+        </div>
+        <div data-page-node-id="QVJCi0bsaklJsLxEFdyaiT" class="card">
+          <h4 data-page-node-id="U42XNz407M9f6PAcjqqr5r"><!--pnid:DrH5jkZs620yw44RLtSW13-->3 CO / 11 脚（RXM3、RPM3）</h4>
+          <div data-page-node-id="vcIBr5Ectkkq9NSKmuWRQU" class="pin"><span data-page-node-id="OSCXZSc9LSCwEb0GKSdkeq"><!--pnid:mn1U9yWwyiABrVjEQ0qoJd-->11-12-14</span><span data-page-node-id="GeNOox38DC8P1Zr1ny50gL"><!--pnid:8qW3Hm6XwvtwJ4mwNnVADh-->21-22-24</span><span data-page-node-id="cXfXJPEvnlXrrsUZMITg4G"><!--pnid:eZtBBPPb82pOUFa24QTU2j-->31-32-34</span><span data-page-node-id="9cXZtukEXfMPWn6hoB6rSX"><!--pnid:SjeKWRkFZ02dUEvrbKWE1x-->A1</span><span data-page-node-id="ENsWvSFePyHqGmm5QmjPBL"><!--pnid:NutJzOVxUmG4XcKaF4kaxi-->A2</span></div>
+        </div>
+        <div data-page-node-id="jgf24XGA5SeffjpdzEatMv" class="card">
+          <h4 data-page-node-id="2Mh0hihHqdVjzhRtaFgGWm"><!--pnid:hIBUi7Ay7AqwmnG3rNRYrS-->4 CO / 14 脚（RXM4、RPM4）</h4>
+          <div data-page-node-id="RjvmR1e20D8d7HNhxBowjY" class="pin"><span data-page-node-id="HtfAh8aDN5UUA0MqKd1QPF"><!--pnid:bxsn080g0KOeBQs703MF91-->11-12-14</span><span data-page-node-id="mv2X9DnBQmC8qNcua1jfSz"><!--pnid:BN9NaneAqdADJffGGAqZ22-->21-22-24</span><span data-page-node-id="1R0ks6PoSupTdsYU3D60eo"><!--pnid:Gb5KyaNPU317Ekw9kiHJNH-->31-32-34</span><span data-page-node-id="1CDaUk7jLcADp6Ou1oyYeg"><!--pnid:T1dytHvqHilmuIgYnVGM9i-->41-42-44</span><span data-page-node-id="QMXh4YHAeiqGI5zgtZhEBT"><!--pnid:LZNoOH6LHwLhzbfqqHvxOd-->A1</span><span data-page-node-id="29KePDR1UbPi7jwPkglpX6"><!--pnid:v42L1tufM0BxxKdfmxP481-->A2</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-page-node-id="H1FsnLxVNhpg2J1YZSGlCN" class="sec">
+      <div data-page-node-id="DvlwOAXlKZlFXOo0Lr87Er" class="sec-h"><h2 data-page-node-id="R65VUHWJVHVZpZe6Y6zYIm"><!--pnid:X5U817bgKcin2s0cKYKlWj-->七个常见错误</h2><span data-page-node-id="LGKRoMzXWmZcFD1LqoWtdC"><!--pnid:hzjjZMSnP9uSpQN2DfPtSM-->每一条都见过现场返工</span></div>
+      <div data-page-node-id="QckltxUbf4Sso8uOJlZrQz" class="prose">
+        <ul data-page-node-id="5mbmGwD3Bj9zt9qCsGWlPa">
+          <li data-page-node-id="A1GZfAtcJMz8yZesQATd9L"><b data-page-node-id="PxP2FAmlkecbjMipgTzq66"><!--pnid:k6mmB7S5kZKwVY77AB11Zr-->AC 线圈接 DC、DC 线圈接 AC。</b><!--pnid:Fdbjxc0FbTtPIAMghkOMz5-->AC 线圈接 DC 不吸合或抖动；DC 线圈接 AC 直接烧。收货先看线圈代码。</li>
+          <li data-page-node-id="sesKKcZrcBhndbS8Y6iWvF"><b data-page-node-id="DYtacZROawGylwXSiNlwRb"><!--pnid:Nx0vJeJkra7KLU53F7zcdk-->底座只按针数配，不看电流。</b><!--pnid:qSD5Z4ScnTX1Rfy7GTkIR1-->RXZE1M2C 只有 7 A，配 12 A 的 RXM2 时，实际回路能力被底座卡在 7 A。</li>
+          <li data-page-node-id="MUx4OC7QtaN4fYTqxhzhDe"><b data-page-node-id="euWpti4F27AD6pq75Ly7vi"><!--pnid:IfOYJWrOBi7K1mrr9SYRN2-->3 CO 用 2 CO 或 4 CO 底座。</b><!--pnid:GRJckQP3y0jq3hMSJfKrnL-->11 脚是独立规格，只有 RXZE2S111M 对得上。</li>
+          <li data-page-node-id="7dH48vcjgeYPQ7aUG0dt7d"><b data-page-node-id="P1hJBSCqO4JTqG8H6eeFlb"><!--pnid:5cISeNmQ9glE7AVOwYVBYJ-->感性负载不降额、不加抑制。</b><!--pnid:AdoZXot8ZQFTTjxgX2CIBg-->电磁阀断开反峰几百伏，触点粘连和干扰 PLC 都从这里来。</li>
+          <li data-page-node-id="SXNiqeLiIqcHGwuKEqhNY2"><b data-page-node-id="qAxnpgbZxbhIDqwiyrRZdx"><!--pnid:EPedeBVtthav6UPZZFjWyB-->低电平信号用普通银触点。</b><!--pnid:TNkd586xQy37LsvczBo8yD-->24 V / 几毫安的通信用 RXM4GB 镀金型，否则几个月后接触电阻升高。</li>
+          <li data-page-node-id="8a2Ae1K4vYbjUzj8PWpiUx"><b data-page-node-id="qsSAGp3ng2X3g5Mnul6aii"><!--pnid:eDYNFqZVJOzTNiCMiTTt0C-->柜内 55 ℃ 仍按铭牌电流用。</b><!--pnid:r9mIojJJqnPmqj5LbDxDHY-->降容约 15 %，长期满载触点发黑。</li>
+          <li data-page-node-id="CYpiMb0hf4vl1cKzXae6hW"><b data-page-node-id="QZJR6Tmq4U42tTOnwl0ufB"><!--pnid:AVPPLfg0vZO89IiaalMgbB-->把 RPF 的 30 A 当触点电流。</b><!--pnid:LvxkoDIrLeKBHTMmXlgRQf-->30 A 是约定发热电流 Ithe，触点额定 25 A，且必须用 6.3 mm 快接端子可靠压接。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!--pnid:K0Xmj47OCi3LbQxVLuyw7O--><!-- ============ 浮动选型清单 ============ -->
+<button data-page-node-id="LT8qwBkLJvXUBj0dwzihgy" class="bom-fab" id="bomFab" title="展开选型清单">
+  <span data-page-node-id="28uBF1UVCps5Jdw9p2TotR" class="bom-fab-badge zero" id="bomFabBadge"><!--pnid:d3XzLmNuUuJCVlj9hXlpAh-->0</span>
+  <span data-page-node-id="mHVs4AqkU3nPPWfnrAkxSQ" class="bom-fab-txt"><!--pnid:TtebsrWxvPhhOvWRiXf083-->选型清单</span>
+</button>
+<aside data-page-node-id="thCyG2NQf5HwjGY6UbSzrJ" aria-label="选型清单" class="bom-drawer" id="bomDrawer">
+  <div data-page-node-id="JrLXedKdXW75DWCpFoyj7L" class="bd-head">
+    <div data-page-node-id="LDlWtHcC8DGvglAymqMNkC">
+      <h2 data-page-node-id="EP3HMStBVRhvvhKRKYfjvl"><!--pnid:ukobtg0fyZwSlLzpvLgdTp-->选型清单</h2>
+      <span data-page-node-id="fy6q9uSIK4873ZVkcxYV71" class="sub" id="bomSub"><!--pnid:E4YLj4jhlrl6IQg9Epcy8g-->小型断路器 · OSMC32N / OSMC65H</span>
+    </div>
+    <button data-page-node-id="SqOvpFdBozaat0KBgBq8ke" class="bd-x" id="bomClose" title="收起（Esc）"><!--pnid:17q4qpFzAqyC2sNusB6eCz-->&times;</button>
+  </div>
+  <div data-page-node-id="7rkjtcKNN5dkKxFPLYsvIL" class="bd-seg" id="bomSeg">
+    <button data-page-node-id="3cEungUr8FPxxtfopiUnhi" data-c="breaker"><!--pnid:NUaPABAt2iOifgxLU4736T-->断路器<i data-page-node-id="KyIHMgCSPlHHT1xS1fnXfq" id="segB"><!--pnid:hPwj3uEzYoCmckQ8VWTEi1-->0</i></button>
+    <button data-page-node-id="LDlN3YK7JwgWwmvKCvD04E" data-c="xb2"><!--pnid:e1JkxQShhbSKFzTunszNBx-->按钮<i data-page-node-id="xeRRoZibYwyzYvBq60U9cC" id="segX"><!--pnid:PW4r4xVk1U0pxbVa9S1CFr-->0</i></button>
+    <button data-page-node-id="rl-seg" data-c="relay"><!--pnid:lAs71bth169pHAFWdHQhf7-->继电器<i data-page-node-id="uI9vItfK8zkeFd5w8xSp8R" id="segR"><!--pnid:YmK02x7rwSwgAPuEyi7LZm-->0</i></button>
+  </div>
+  <div data-page-node-id="7WNyDgFQ9BzTXqixS8ZYCL" class="bd-body" id="bomBox"></div>
+  <div data-page-node-id="2JvKB7idpDOpdq04SMzBW8" class="bd-foot" id="bomFoot"></div>
+  <div data-page-node-id="QkoV03Q0yFsrZEw6snnQ55" class="bd-acts">
+    <button data-page-node-id="w9kvz9Gw9xFItdy91z4Pgw" class="btn primary" id="btnCsv"><!--pnid:GKRuZQmqtgakae4jPxLBHY-->导出 CSV</button>
+    <button data-page-node-id="SqxWEkYA6z3z7c9Fipnlt8" class="btn ghost" id="btnClear"><!--pnid:MNl2KMUIcpLZ9JmWknGLIX-->清空</button>
+  </div>
+</aside>
+<div data-page-node-id="Tlqe9sVkd26ZNDTJeLna4n" class="foot"><!--pnid:cGLgCeNQeeCm6ZElX40XZ6-->施耐德选型助手 · 本地单文件运行，数据不上传 · 型号与参数以施耐德电气最新样本为最终依据</div>
+<div data-page-node-id="LooQbu39X7xEnySuGH3gkP" class="toast" id="toast"></div>
+
+<script data-page-node-id="6sOaHQsBHpPOoB1f7SnExo" data-pnid-children="oXvSDfXVOiS9AmS967DpI2">
+/* ================= 数据层 ================= */
+const SERIES = {
+  OSMC32N: {
+    key:'OSMC32N', name:'OSMC32N', kA:6, refT:30,
+    std:'IEC 60898-1 / GB 10963.1',
+    volt:{1:'230V AC',2:'400V AC',3:'400V AC',4:'400V AC'},
+    uimp:'6 kV', torque:'2 N·m（M5）', life:'20 000 次',
+    term:{low:'≤25 mm²',high:'≤35 mm²'},
+    cert:'CCC / CE / CCS / RoHS',
+    pitch:'6kA · 家用及类似场所标准'
+  },
+  OSMC65H: {
+    key:'OSMC65H', name:'OSMC65H', kA:10, refT:40,
+    std:'IEC 60947-2 / GB 14048.2',
+    volt:{1:'240V AC',2:'415V AC',3:'415V AC',4:'415V AC'},
+    uimp:'4 kV', torque:'2.5 N·m（M5）/ 40–63A：M6', life:'20 000 次',
+    term:{low:'≤25 mm²',high:'≤35 mm²'},
+    cert:'CCC / CE / UL / TÜV',
+    pitch:'10kA · 工业断路器标准'
+  }
+};
+const CURRENTS = [1,2,3,4,6,10,16,20,25,32,40,50,63];
+
+const LOADS = [
+  {id:'light',  n:'照明 / 阻性负载',            cos:1.00, eta:1,    curve:'C', k:1.10},
+  {id:'socket', n:'插座回路',                    cos:1.00, eta:1,    curve:'C', k:1.25},
+  {id:'heat',   n:'电阻炉 / 加热器',             cos:1.00, eta:1,    curve:'B', k:1.10},
+  {id:'dist',   n:'一般配电（混合负载）',        cos:0.85, eta:1,    curve:'C', k:1.25},
+  {id:'motor',  n:'电动机 · 直接启动',           cos:0.85, eta:0.88, curve:'D', k:1.10, ist:6.5, motor:true},
+  {id:'motorS', n:'电动机 · 星三角启动',         cos:0.85, eta:0.88, curve:'D', k:1.05, ist:2.3, motor:true},
+  {id:'pump',   n:'风机 / 水泵（高冲击）',       cos:0.85, eta:0.88, curve:'D', k:1.15, ist:7.0, motor:true},
+  {id:'vfd',    n:'变频器进线侧',                cos:0.95, eta:1,    curve:'C', k:1.30, ist:1.2},
+  {id:'xfmr',   n:'变压器一次侧',                cos:0.90, eta:1,    curve:'D', k:1.50, ist:12},
+  {id:'weld',   n:'电焊机',                      cos:0.50, eta:1,    curve:'D', k:1.40, ist:3},
+  {id:'cap',    n:'电容补偿',                    cos:1.00, eta:1,    curve:'D', k:1.50, cap:true},
+  {id:'other',  n:'其他 / 未分类',               cos:1.00, eta:1,    curve:'C', k:1.25}
+];
+
+const TEMP_FACTOR = {
+  30: [[20,1.05],[25,1.03],[30,1.00],[35,0.96],[40,0.92],[45,0.88],[50,0.83],[55,0.78],[60,0.73],[65,0.68],[70,0.63]],
+  40: [[20,1.14],[25,1.12],[30,1.08],[35,1.04],[40,1.00],[45,0.95],[50,0.90],[55,0.85],[60,0.80],[65,0.75],[70,0.70]]
+};
+
+const ACCESSORIES = [
+  {g:'elec', n:'OF 状态指示触点', f:'远程指示断路器合 / 分位置', code:'26924', note:'OF / SD 通用辅助触点，型式订货时确认'},
+  {g:'elec', n:'SD 报警触点', f:'过载或短路故障脱扣时输出信号', code:'26924', note:'同上'},
+  {g:'elec', n:'OF + SD 双重切换', f:'一个附件同时给出状态与故障信号，右侧旋转开关选择功能', code:'—', note:'按样本选型'},
+  {g:'elec', n:'MX 分励脱扣单元', f:'外部信号（急停、联锁、消防）触发远程跳闸', code:'—', note:'订货号随控制电压变化'},
+  {g:'elec', n:'MX + OF 组合', f:'分励脱扣并带 ON/OFF 位置反馈', code:'—', note:'有源接点，禁止当干接点用'},
+  {g:'elec', n:'MN 欠压脱扣单元', f:'电压降至 35%–70%Un 跳闸，防止失压后自启动', code:'—', note:'恢复至 85%Un 以上才可合闸'},
+  {g:'elec', n:'MNs 欠压延时脱扣', f:'0.2s 延时，躲过电压暂降造成的误跳', code:'—', note:'电压波动大的现场必选'},
+  {g:'elec', n:'MV 过压脱扣单元', f:'中性线断裂等过压（≈280V）时跳闸', code:'—', note:'三相四线制推荐'},
+  {g:'elec', n:'漏电保护附件', f:'拼装式 Vigi 漏电模块，实现 30/100/300mA 保护', code:'—', note:'仅 2P / 3P 可选（官方 FAQ）'},
+  {g:'mech', n:'旋转手柄', f:'柜门外部操作，带 IP 防护与位置指示', code:'—', note:'需按柜门厚度选加长杆'},
+  {g:'mech', n:'挂锁附件', f:'检修时机械锁定在分闸位置', code:'—', note:'LOTO 必备'},
+  {g:'mech', n:'间隔件', f:'多台并装时强制留出散热间隙', code:'—', note:'高温柜内建议配'},
+  {g:'mech', n:'插拔式底座', f:'免拆线整体更换断路器', code:'—', note:'调试频繁的回路适用'}
+];
+
+/* ================= 工具函数 ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const fmt = (n,d=2) => (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);
+const model = (s,p,c,i) => s + p + c + i;
+
+function tempFactor(refT, t){
+  const tb = TEMP_FACTOR[refT];
+  if(t <= tb[0][0]) return tb[0][1];
+  if(t >= tb[tb.length-1][0]) return tb[tb.length-1][1];
+  for(let i=0;i<tb.length-1;i++){
+    if(t >= tb[i][0] && t <= tb[i+1][0]){
+      const [t1,f1] = tb[i], [t2,f2] = tb[i+1];
+      return f1 + (f2-f1)*(t-t1)/(t2-t1);
+    }
+  }
+  return 1;
+}
+function parallelFactor(n){
+  if(n<=1) return 1.00;
+  if(n<=3) return 0.95;
+  if(n<=6) return 0.90;
+  return 0.85;
+}
+function altFactor(a){ return a<=2000?1: a<=3000?0.95:0.90; }
+function pickCurrent(req){
+  for(const c of CURRENTS) if(c >= req - 1e-9) return c;
+  return null;
+}
+function cableSize(inA){
+  if(inA<=10) return '1.5';
+  if(inA<=16) return '2.5';
+  if(inA<=25) return '4';
+  if(inA<=32) return '6';
+  if(inA<=40) return '10';
+  if(inA<=50) return '16';
+  if(inA<=63) return '25';
+  return '35';
+}
+const MAG = {B:3, C:5, D:10};
+
+/* ================= 状态 ================= */
+const S = {
+  phase:'three', mode:'power', poles:3, curve:'C', series:'auto',
+  load:'dist', power:7.5, current:0, cos:0.85, eta:0.88,
+  isc:6, margin:1.25, temp:40, parallel:1, alt:1000, qty:1
+};
+let RESULT = null;
+let BOM = [];
+
+/* ================= 读取输入 ================= */
+function readInputs(){
+  S.phase = $('#cPhase .chip.on').dataset.v;
+  S.mode  = $('#cMode .chip.on').dataset.v;
+  S.poles = +$('#cPoles .chip.on').dataset.v;
+  S.curve = $('#cCurve .chip.on').dataset.v;
+  S.series= $('#cSeries .chip.on').dataset.v;
+  S.load  = $('#loadType').value;
+  S.power = parseFloat($('#power').value)||0;
+  S.cos   = parseFloat($('#cos').value)||1;
+  S.eta   = parseFloat($('#eta').value)||1;
+  S.isc   = parseFloat($('#isc').value)||0;
+  S.margin= parseFloat($('#margin').value)||1.25;
+  S.temp  = parseFloat($('#temp').value)||40;
+  S.parallel = Math.max(1, parseInt($('#parallel').value)||1);
+  S.alt   = parseFloat($('#alt').value)||1000;
+  S.qty   = Math.max(1, parseInt($('#qty').value)||1);
+}
+
+/* ================= 计算核心 ================= */
+function compute(){
+  readInputs();
+  const L = LOADS.find(x=>x.id===S.load);
+  const single = S.phase==='single';
+  const out = {warn:[],info:[],trace:[],model:null,series:null,curve:S.curve,poles:S.poles};
+
+  /* 1. 系列判定 */
+  let sk;
+  if(S.series==='auto'){
+    if(S.isc<=6) sk='OSMC32N';
+    else if(S.isc<=10) sk='OSMC65H';
+    else sk='OSMC65H';
+  } else sk = S.series;
+  const ser = SERIES[sk];
+  out.series = sk;
+
+  /* 2. 计算电流 */
+  let I;
+  if(S.mode==='current'){
+    I = Math.max(0, parseFloat($('#power').value)||0);
+    out.trace.push(['输入电流（直接取值）', fmt(I)+' A']);
+  } else if(L.cap){
+    I = single ? S.power*1000/220 : S.power*1000/(1.732*380);
+    out.trace.push(['电容补偿电流 I = Q/(√3·U)', fmt(I)+' A']);
+  } else {
+    const U = single?220:380;
+    const denom = single ? (U*S.cos*S.eta) : (1.732*U*S.cos*S.eta);
+    I = S.power*1000/denom;
+    out.trace.push(['计算电流 I = P×1000 / ('+(single?'U':'√3·U')+'·cosφ·η)', fmt(I)+' A']);
+  }
+
+  /* 3. 修正系数 */
+  const Kt = tempFactor(ser.refT, S.temp);
+  const Kp = parallelFactor(S.parallel);
+  const Ka = altFactor(S.alt);
+  out.trace.push([`温度系数 Kt（基准 ${ser.refT}℃，实际 ${S.temp}℃）`, '×'+fmt(Kt,3)]);
+  out.trace.push([`并装系数 Kp（相邻 ${S.parallel} 台）`, '×'+fmt(Kp,2)]);
+  out.trace.push([`海拔系数 Ka`, '×'+fmt(Ka,2)]);
+  out.trace.push([`裕量系数 K`, '×'+fmt(S.margin,2)]);
+
+  /* 4. 所需额定电流 */
+  const req = I * S.margin / (Kt*Kp*Ka);
+  out.trace.push(['实际承载要求 In ≥ I·K /(Kt·Kp·Ka)', fmt(req)+' A']);
+
+  /* 5. 选档 */
+  let In = pickCurrent(req);
+  out.reqIn = req;
+  if(!In){
+    out.fatal = true;
+    out.warn.push(['err','超出 OSMC 系列范围','计算电流过大，需要塑壳断路器（NSX / EZD 100 及以上）或拆分回路。']);
+  } else {
+    out.trace.push(['取标准额定电流 In', In+' A']);
+    const m = model(sk, S.poles, S.curve, In);
+    out.model = m;
+    out.In = In;
+  }
+
+  /* 6. 校验 */
+  // 短路能力
+  if(S.isc > ser.kA){
+    out.warn.push(['err', `分断能力不足：预期短路 ${S.isc}kA > ${sk} 的 ${ser.kA}kA`,
+      S.isc<=10 ? '改用 OSMC65H（10kA）。' : '超出 OSM 范围，必须改用塑壳断路器。']);
+  }
+  // 极数与电压
+  if(single && S.poles>2){
+    out.warn.push(['err','单相系统选了 3P/4P','极数与系统不符，请改为 1P / 2P。']);
+  }
+  if(!single && S.poles<3){
+    out.warn.push(['err','三相系统选了 1P/2P','三相 380V 回路应使用 3P 或 4P。']);
+  }
+  if(single && S.poles===1){
+    out.info.push(['info','1P 只断开相线','中性线不断开，检修时零线仍带电；有安全要求时改 2P。']);
+  }
+  // 曲线匹配
+  if(L.curve !== S.curve){
+    const cn={B:'B',C:'C',D:'D'};
+    out.warn.push(['warn', `曲线建议 ${L.curve}，当前 ${S.curve}`,
+      `${L.n} 推荐 ${L.curve} 曲线（瞬时脱扣 ${MAG[L.curve]}–${L.curve==='B'?5:L.curve==='C'?10:14} In）。手选 ${S.curve} 请确认冲击电流与保护配合。`]);
+  }
+  // 电机启动校验
+  if(L.ist && In){
+    const ist = L.ist * I;
+    const magLow = MAG[S.curve] * In * Kt;
+    out.trace.push([`启动电流 Ist = ${L.ist}×I`, fmt(ist)+' A']);
+    out.trace.push([`瞬时脱扣下限 = ${MAG[S.curve]}×In×Kt`, fmt(magLow)+' A']);
+    if(magLow < ist*1.2){
+      out.warn.push(['warn','启动电流可能引起瞬时脱扣',
+        `瞬时脱扣下限 ${fmt(magLow)}A 小于 1.2 倍启动电流 ${fmt(ist*1.2)}A。改用 D 曲线、放大 In，或改为降压启动。`]);
+    }
+  }
+  // 降容提示
+  if(Kt<0.9 || Kp<1){
+    out.info.push(['warn','已按环境降容修正',
+      `实际承载 ≈ ${fmt(In*Kt*Kp*Ka,1)} A（铭牌 ${In}A）。柜内温度或并装数量变化时会继续下降。`]);
+  }
+  if(S.temp > 60){
+    out.warn.push(['warn','环温超过 60℃','已超出常规验证区间，建议加强柜内通风或改选大一档。']);
+  }
+  // 上下级选择性提示
+  out.info.push(['info','导线与端子','建议铜芯截面 ≥ '+cableSize(In||63)+' mm²（'+(In>32?'40–63A 端子':'1–32A 端子')+' '+ser.term[In>32?'high':'low']+'）。']);
+
+  out.load = L;
+  out.I = I;
+  RESULT = out;
+  renderResult();
+}
+
+/* ================= 渲染 ================= */
+function renderResult(){
+  const r = RESULT;
+  const ser = SERIES[r.series];
+  $('#resModel').className = 'model' + (r.model?'':' none');
+  $('#resModel').textContent = r.model || '无匹配型号';
+
+  const tags = [];
+  tags.push(`<span class="tag g">${r.series}</span>`);
+  tags.push(`<span class="tag">${ser.kA} kA</span>`);
+  tags.push(`<span class="tag">${r.poles}P · ${r.curve} 曲线</span>`);
+  if(r.In) tags.push(`<span class="tag">In = ${r.In} A</span>`);
+  if(r.warn.some(w=>w[0]==='err')) tags.push(`<span class="tag r">有冲突</span>`);
+  else if(r.warn.some(w=>w[0]==='warn')) tags.push(`<span class="tag w">需复核</span>`);
+  else tags.push(`<span class="tag g">校验通过</span>`);
+  $('#resTags').innerHTML = tags.join('');
+
+  const In = r.In||0;
+  const specs = [
+    ['额定电流 In', In?In+' A':'—'],
+    ['极数', r.poles+'P'],
+    ['分断能力', ser.kA+' kA'],
+    ['额定电压', ser.volt[r.poles]],
+    ['脱扣曲线', r.curve+'（'+MAG[r.curve]+'–'+(r.curve==='B'?5:r.curve==='C'?10:14)+' In）'],
+    ['标准', ser.std.split(' / ')[0]],
+    ['宽度', (r.poles*18)+' mm（'+(r.poles*2)+' 模数）'],
+    ['接线能力', In>32?ser.term.high:ser.term.low],
+    ['机械寿命', ser.life]
+  ];
+  $('#resSpec').innerHTML = specs.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+  $('#resCalc').innerHTML = '<h3>计算过程</h3><table>' +
+    r.trace.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('') + '</table>';
+
+  const all = [...r.warn, ...r.info];
+  $('#resChecks').innerHTML = '<h3>校验与提示</h3>' + (all.length? all.map(([t,b,d])=>
+    `<div class="ck ${t}"><i>${t==='ok'?'✓':t==='err'?'!':t==='warn'?'!':'i'}</i><span><b>${b}</b>${d?' — '+d:''}</span></div>`
+  ).join('') : '<div class="ck ok"><i>✓</i><span>全部校验通过</span></div>');
+}
+
+/* ================= BOM ================= */
+function bomOf(cat){ return BOM.filter(x=>(x.cat||'breaker')===cat); }
+
+/* 浮动清单状态：cat = 当前查看的品类，userClosed = 用户主动收起后不再自动弹出 */
+const BOMV = { cat:'breaker', opened:false, userClosed:false };
+
+function openBom(cat){
+  if(cat) BOMV.cat = cat;
+  BOMV.opened = true; BOMV.userClosed = false;
+  document.body.classList.add('bom-open');
+  renderBom();
+}
+function closeBom(){
+  BOMV.opened = false; BOMV.userClosed = true;
+  document.body.classList.remove('bom-open');
+}
+function pulseFab(){
+  const f = $('#bomFab'); if(!f) return;
+  f.classList.remove('pulse'); void f.offsetWidth; f.classList.add('pulse');
+}
+
+function renderBom(){
+  const nb = bomOf('breaker').length, nx = bomOf('xb2').length, nr = bomOf('relay').length;
+  const segB = $('#segB'), segX = $('#segX'), segR = $('#segR');
+  if(segB) segB.textContent = nb;
+  if(segX) segX.textContent = nx;
+  if(segR) segR.textContent = nr;
+  $$('#bomSeg button').forEach(b=>b.classList.toggle('on', b.dataset.c===BOMV.cat));
+  const badge = $('#bomFabBadge');
+  if(badge){
+    const total = nb + nx + nr;
+    badge.textContent = total;
+    badge.classList.toggle('zero', total===0);
+  }
+  const sub = $('#bomSub');
+  if(sub) sub.textContent = BOMV.cat==='breaker'
+    ? '小型断路器 · OSMC32N / OSMC65H'
+    : BOMV.cat==='relay'
+      ? '电磁式继电器 · Harmony RSL / RXM / RPM / RPF'
+      : '按钮与指示灯 · Harmony XB2';
+  paintBom(BOMV.cat);
+}
+
+function paintBom(cat){
+  const box = $('#bomBox'); if(!box) return;
+  const list = bomOf(cat);
+  if(!list.length){
+    box.innerHTML = '<div class="empty">清单还是空的<br><span>'+
+      (cat==='breaker' ? '在「智能选型」或「型号矩阵」里点加入'
+       : cat==='relay' ? '在「选型向导」或「型号矩阵」里点型号加入，底座自动带上'
+                       : '在「选型向导」或「型号速查」里点加入')+'</span></div>';
+  } else {
+    box.innerHTML = '<div class="bom-list">' + list.map((it,n)=>{
+      const gi = BOM.indexOf(it);
+      const extra = cat==='breaker'
+        ? (it.w ? (it.w*it.q)+' mm' : '')
+        : cat==='relay'
+          ? (it.k||'')
+          : (holeOf(it) ? 'Ø22.5' : '');
+      return `<div class="bi">
+        <div class="bi-main">
+          <span class="bi-n">${n+1}</span>
+          <span class="bi-m">${it.m}</span>
+          ${extra ? `<span class="bi-x">${extra}</span>` : ''}
+          <input class="bi-q qty-in" type="number" min="1" max="999" value="${it.q}" data-gi="${gi}">
+          <button class="del" data-gi="${gi}" title="删除">×</button>
+        </div>
+        <div class="bi-d">${it.d}</div>
+      </div>`;
+    }).join('') + '</div>';
+    box.querySelectorAll('.qty-in').forEach(el=>{
+      el.addEventListener('change', e=>{
+        const i = +e.target.dataset.gi;
+        if(!BOM[i]) return;
+        BOM[i].q = Math.max(1, parseInt(e.target.value)||1);
+        saveBom(); renderBom();
+      });
+    });
+    box.querySelectorAll('.del').forEach(el=>{
+      el.addEventListener('click', e=>{
+        const i = +e.target.dataset.gi;
+        if(!BOM[i]) return;
+        BOM.splice(i,1); saveBom(); renderBom();
+      });
+    });
+  }
+
+  const foot = $('#bomFoot');
+  if(!foot) return;
+  if(cat==='breaker'){
+    const poles = list.reduce((s,i)=>s+(i.p||0)*i.q,0);
+    const width = list.reduce((s,i)=>s+(i.w||0)*i.q,0);
+    foot.innerHTML = `合计 <b>${list.length}</b> 项 · <b>${poles}</b> 极 · 占用宽度 <b>${width}</b> mm<br>
+      DIN 导轨需求 ≈ <b>${fmt(width/1000*1.08,2)}</b> m <span style="opacity:.75">（35 mm 标准导轨，每米 55 极）</span>`;
+  } else if(cat==='relay'){
+    const qty = list.reduce((s,i)=>s+i.q,0);
+    const rl  = list.filter(i=>/^(RSL|RXM|RPM|RPF)/.test(i.m)).reduce((s,i)=>s+i.q,0);
+    const sk  = list.filter(i=>/^(RXZE|RSLZ|RPZF)/.test(i.m)).reduce((s,i)=>s+i.q,0);
+    foot.innerHTML = `合计 <b>${list.length}</b> 项 · 继电器 <b>${rl}</b> 只 · 底座 <b>${sk}</b> 只<br>
+      <span style="opacity:.75">底座电流等级必须 ≥ 实际回路电流；感性负载另配保护模块（优化型底座不支持）</span>`;
+  } else {
+    const qty  = list.reduce((s,i)=>s+i.q,0);
+    const hole = list.filter(holeOf).reduce((s,i)=>s+i.q,0);
+    foot.innerHTML = `合计 <b>${list.length}</b> 项 · 元件 <b>${qty}</b> 只 · 面板开孔 Ø22.5 × <b>${hole}</b><br>
+      <span style="opacity:.75">触点模块随基座到货，不单独占孔；端子排 / 汇流排另计</span>`;
+  }
+}
+
+function saveBom(){ try{ localStorage.setItem('osmart_bom_v2', JSON.stringify(BOM)); }catch(e){} }
+function loadBom(){
+  try{
+    const s=localStorage.getItem('osmart_bom_v2') || localStorage.getItem('osmart_bom_v1');
+    if(!s){ return; }
+    const raw=(JSON.parse(s)||[]).map(x=>({...x,
+      cat: x.cat || (/^(XB2|ZB2)/i.test(x.m||'') ? 'xb2' : 'breaker')}));
+    // 旧数据里存的是按钮整机号，按新规则就地拆成散件
+    const out=[];
+    raw.forEach(x=>{
+      if((x.cat||'breaker')==='xb2' && /^XB2/i.test(x.m||'')){
+        const cc=xb2CompOf(x.m);
+        cc.forEach(c=>out.push({
+          m:c.m, d:c.d+(cc.length>1?' · 配 '+x.m:''), q:(c.q||1)*x.q, w:0, hole:c.hole?1:0, cat:'xb2'}));
+      } else out.push(x);
+    });
+    // 拆分后可能出现重复零件，合并数量
+    BOM=[];
+    out.forEach(x=>{
+      const ex=BOM.find(b=>b.m===x.m && (b.cat||'breaker')===(x.cat||'breaker'));
+      if(ex) ex.q += x.q; else BOM.push(x);
+    });
+  }catch(e){ BOM=[]; }
+}
+
+function addToBom(item){
+  const cat = item.cat || APP.cat || 'breaker';
+  addManyToBom([item], '已加入'+(cat==='xb2'?'按钮':'断路器')+'清单：'+item.m);
+}
+function addManyToBom(list, label){
+  if(!list || !list.length) return;
+  list.forEach(item=>{
+    const cat = item.cat || APP.cat || 'breaker';
+    const ex = BOM.find(x=>x.m===item.m && (x.cat||'breaker')===cat);
+    if(ex) ex.q += item.q||1;
+    else BOM.push({...item, cat, q:item.q||1});
+  });
+  BOMV.cat = (list[0].cat || APP.cat || 'breaker');
+  saveBom();
+  if(BOMV.userClosed){ renderBom(); pulseFab(); }
+  else openBom(BOMV.cat);
+  toast(label || ('已加入清单 '+list.length+' 项'));
+}
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1600);
+}
+
+/* ================= 型号矩阵 ================= */
+function buildMatrix(el, sk){
+  const ser = SERIES[sk];
+  let h = '<table class="mx"><thead><tr><th class="rowh">极数 / 曲线</th>';
+  CURRENTS.forEach(c=>h+=`<th>${c}A</th>`);
+  h += '</tr></thead><tbody>';
+  [1,2,3,4].forEach(p=>{
+    ['B','C','D'].forEach(cv=>{
+      h += `<tr><th class="rowh">${p}P · ${cv}</th>`;
+      CURRENTS.forEach(c=>{
+        h += `<td><button data-m="${model(sk,p,cv,c)}" data-p="${p}" data-w="${p*18}">${model(sk,p,cv,c).replace(sk,'')}</button></td>`;
+      });
+      h += '</tr>';
+    });
+  });
+  h += '</tbody></table>';
+  el.innerHTML = h;
+  el.querySelectorAll('button[data-m]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const m=b.dataset.m, p=+b.dataset.p, w=+b.dataset.w;
+      addToBom({m, d:`小型断路器 ${p}P · ${ser.kA}kA · ${ser.volt[p]}`, w, p});
+    });
+  });
+}
+
+/* ================= 附件渲染 ================= */
+function renderAcc(){
+  const split = g => ACCESSORIES.filter(a=>a.g===g);
+  const card = a => `<div class="card">
+      <h4>${a.n} <span class="k ${a.g==='elec'?'b':'o'}">${a.g==='elec'?'电气':'机械'}</span></h4>
+      <p>${a.f}</p>
+      <div class="code">订货号：${a.code==='—'?'<span style="color:#8CA096">见最新样本</span>':a.code}</div>
+      ${a.note?`<div class="note">${a.note}</div>`:''}
+    </div>`;
+  $('#accElec').innerHTML = split('elec').map(card).join('');
+  $('#accMech').innerHTML = split('mech').map(card).join('');
+}
+
+/* ================= 温度表 ================= */
+function renderTempTable(){
+  const t30=TEMP_FACTOR[30], t40=TEMP_FACTOR[40];
+  let h = '<tr><th>环境温度 ℃</th>' + t30.map(r=>`<th>${r[0]}</th>`).join('') + '</tr>';
+  h += '<tr><td>OSMC32N（基准 30℃）</td>' + t30.map(r=>`<td>${r[1].toFixed(2)}</td>`).join('') + '</tr>';
+  h += '<tr><td>OSMC65H（基准 40℃）</td>' + t40.map(r=>`<td>${r[1].toFixed(2)}</td>`).join('') + '</tr>';
+  $('#tempTable').innerHTML = h;
+}
+
+/* ================= 联动控制 ================= */
+function syncUi(){
+  const single = S.phase==='single';
+  const L = LOADS.find(x=>x.id===S.load);
+
+  // 极数可用性
+  $$('#cPoles .chip').forEach(c=>{
+    const v=+c.dataset.v;
+    const ok = single ? (v<=2) : (v>=3);
+    c.disabled = !ok;
+    if(!ok) c.classList.remove('on');
+  });
+  let any = $$('#cPoles .chip.on').length;
+  if(!any){
+    const d = single ? '1' : '3';
+    const el = $$('#cPoles .chip').find(c=>c.dataset.v===d);
+    if(el && !el.disabled) el.classList.add('on');
+  }
+
+  // 功率 / 电流 标签
+  const isCur = S.mode==='current';
+  $('#lblPower').innerHTML = isCur ? '电流 <span class="hint">A</span>'
+    : (L.cap ? '容量 <span class="hint">kvar</span>' : '功率 <span class="hint">kW</span>');
+  $('#wrapCos').style.display = (isCur || L.cap) ? 'none' : '';
+  $('#wrapEta').style.display = (L.motor && !isCur) ? '' : 'none';
+}
+
+function applyLoadDefaults(){
+  const L = LOADS.find(x=>x.id===S.load);
+  $('#cos').value = L.cos.toFixed(2);
+  $('#eta').value = L.eta.toFixed(2);
+  $('#margin').value = L.k.toFixed(2);
+  // 曲线跟随（用户仍可手改）
+  $$('#cCurve .chip').forEach(c=>c.classList.toggle('on', c.dataset.v===L.curve));
+}
+
+/* ================= 事件绑定 ================= */
+function bindChips(id, key, after){
+  $$('#'+id+' .chip').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      if(b.disabled) return;
+      $$('#'+id+' .chip').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      S[key] = b.dataset.v;
+      syncUi(); if(after) after(); compute();
+    });
+  });
+}
+
+function init(){
+  // 负载类型选项
+  $('#loadType').innerHTML = LOADS.map(l=>`<option value="${l.id}">${l.n}</option>`).join('');
+  $('#loadType').value = S.load;
+  $('#loadType').addEventListener('change', e=>{
+    S.load = e.target.value;
+    if(S.mode==='current'){ S.current = parseFloat($('#power').value)||0; }
+    applyLoadDefaults(); syncUi(); compute();
+  });
+
+  bindChips('cPhase','phase', ()=>{ S.poles = S.phase==='single'?1:3;
+    $$('#cPoles .chip').forEach(c=>c.classList.toggle('on', +c.dataset.v===S.poles)); });
+  bindChips('cPoles','poles');
+  bindChips('cCurve','curve');
+  bindChips('cSeries','series');
+
+  // 功率 <-> 电流 换算切换
+  $$('#cMode .chip').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const v=b.dataset.v;
+      if(v===S.mode) return;
+      const L = LOADS.find(x=>x.id===S.load);
+      const single = S.phase==='single';
+      const cos = parseFloat($('#cos').value)||1;
+      const eta = parseFloat($('#eta').value)||1;
+      const P0 = parseFloat($('#power').value)||0;
+      let val;
+      if(v==='current'){
+        if(L.cap) val = single ? P0*1000/220 : P0*1000/(1.732*380);
+        else {
+          const d = single ? 220*cos*eta : 1.732*380*cos*eta;
+          val = P0*1000/d;
+        }
+        $('#power').value = val.toFixed(1);
+      } else {
+        if(L.cap) val = single ? P0*220/1000 : P0*1.732*380/1000;
+        else {
+          const d = single ? 220*cos*eta : 1.732*380*cos*eta;
+          val = P0*d/1000;
+        }
+        $('#power').value = val.toFixed(2);
+      }
+      S.mode = v;
+      $$('#cMode .chip').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      syncUi(); compute();
+    });
+  });
+
+  ['power','cos','eta','isc','margin','temp','parallel','alt','qty'].forEach(id=>{
+    $('#'+id).addEventListener('input', ()=>{
+      if(id==='power' && S.mode==='current') S.current = parseFloat($('#power').value)||0;
+      compute();
+    });
+  });
+
+  $('#btnReset').addEventListener('click', ()=>{
+    S.load='dist'; S.phase='three'; S.mode='power'; S.poles=3; S.curve='C'; S.series='auto';
+    S.power=7.5; S.isc=6; S.temp=40; S.parallel=1; S.qty=1;
+    $('#loadType').value='dist'; $('#power').value=7.5; $('#isc').value=6;
+    $('#temp').value=40; $('#parallel').value=1; $('#qty').value=1; $('#alt').value=1000;
+    $$('#cPhase .chip').forEach(c=>c.classList.toggle('on',c.dataset.v==='three'));
+    $$('#cMode .chip').forEach(c=>c.classList.toggle('on',c.dataset.v==='power'));
+    $$('#cPoles .chip').forEach(c=>c.classList.toggle('on',+c.dataset.v===3));
+    $$('#cSeries .chip').forEach(c=>c.classList.toggle('on',c.dataset.v==='auto'));
+    applyLoadDefaults(); syncUi(); compute();
+  });
+
+  $('#btnAdd').addEventListener('click', ()=>{
+    if(!RESULT || !RESULT.model){ toast('没有可加入的型号'); return; }
+    const ser = SERIES[RESULT.series];
+    addToBom({
+      m: RESULT.model, p: RESULT.poles, w: RESULT.poles*18, q: S.qty,
+      d:`小型断路器 ${RESULT.poles}P · ${RESULT.curve} · ${RESULT.In}A · ${ser.kA}kA · ${ser.volt[RESULT.poles]}`
+    });
+  });
+  $('#btnCopy').addEventListener('click', async ()=>{
+    if(!RESULT||!RESULT.model) return;
+    try{ await navigator.clipboard.writeText(RESULT.model); toast('已复制 '+RESULT.model); }
+    catch(e){ toast('复制失败，请手动选中'); }
+  });
+  $('#btnPrint').addEventListener('click', ()=>window.print());
+  // 浮动清单抽屉
+  $('#bomFab').addEventListener('click', ()=>openBom(BOMV.cat));
+  $('#bomClose').addEventListener('click', closeBom);
+  $$('#bomSeg button').forEach(b=>b.addEventListener('click', ()=>{
+    BOMV.cat = b.dataset.c; renderBom();
+  }));
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape' && BOMV.opened) closeBom();
+  });
+  // 点浮窗以外的任何区域即收起（与 × / Esc 同一效果：本会话不再自动弹出）
+  document.addEventListener('click', e=>{
+    if(!BOMV.opened) return;
+    const t = e.target;
+    if(t && t.closest && (t.closest('#bomDrawer') || t.closest('#bomFab'))) return;
+    closeBom();
+  }, true);
+  // 清空：点两次生效（不用 confirm，避免部分内嵌浏览器把对话框吞掉）
+  let clearArm = 0;
+  $('#btnClear').addEventListener('click', ()=>{
+    const btn = $('#btnClear');
+    const n = bomOf(BOMV.cat).length;
+    if(!n){ toast('清单已经是空的'); return; }
+    const name = BOMV.cat==='breaker' ? '断路器' : BOMV.cat==='relay' ? '继电器' : '按钮';
+    if(!clearArm){
+      clearArm = setTimeout(()=>{ clearArm = 0; btn.textContent='清空'; btn.classList.remove('arm'); }, 3000);
+      btn.textContent = '再点一次确认';
+      btn.classList.add('arm');
+      return;
+    }
+    clearTimeout(clearArm); clearArm = 0;
+    btn.textContent='清空'; btn.classList.remove('arm');
+    BOM = BOM.filter(x=>(x.cat||'breaker')!==BOMV.cat);
+    saveBom(); renderBom(); toast(name+'清单已清空（共 '+n+' 项）');
+  });
+  $('#btnCsv').addEventListener('click', ()=>exportCsv(BOMV.cat));
+
+  // 品类路由
+  $('#btnHome').addEventListener('click', goHome);
+  $('#logoHome').addEventListener('click', goHome);
+  $$('.cat-card').forEach(c=>c.addEventListener('click', ()=>openCat(c.dataset.cat)));
+
+  // 初始化
+  buildMatrix($('#mx32'),'OSMC32N');
+  buildMatrix($('#mx65'),'OSMC65H');
+  renderAcc(); renderTempTable(); loadBom(); renderBom();
+  applyLoadDefaults(); syncUi(); compute();
+  initXb2();
+}
+
+/* ================= 品类路由 ================= */
+const CATS = {
+  breaker:{ n:'小型断路器', sub:'OSMC32N · OSMC65H', first:'calc',
+    tabs:[['calc','① 智能选型'],['matrix','② 型号矩阵'],['acc','③ 附件选配'],['help','④ 选型依据']] },
+  xb2:{ n:'按钮与指示灯', sub:'Harmony XB2 · Ø22', first:'xb2',
+    tabs:[['xb2','① 选型向导'],['xbmx','② 型号速查'],['xbhelp','③ 规范参数']] },
+  relay:{ n:'电磁式继电器', sub:'Harmony RSL · RXM · RPM · RPF', first:'rlwiz',
+    tabs:[['rlwiz','① 选型向导'],['rlmx','② 型号矩阵'],['rlcmp','③ 系列对比'],['rlbase','④ 底座附件'],['rlcode','⑤ 编码接线']] }
+};
+const APP = { cat:null };
+
+function showView(id){
+  $$('.view').forEach(v=>v.classList.toggle('on', v.id==='view-'+id));
+}
+function switchTab(v){
+  $$('#tabs .tab').forEach(x=>x.classList.toggle('on', x.dataset.v===v));
+  showView(v);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openCat(cat, tab){
+  const C = CATS[cat]; if(!C) return;
+  APP.cat = cat;
+  document.body.classList.add('incat');
+  document.body.dataset.cat = cat;
+  $('#crumb').innerHTML = `<b>${C.n}</b><span class="sep">·</span><span class="sub">${C.sub}</span>`;
+  $('#tabs').innerHTML = C.tabs.map(([v,l])=>`<button class="tab" data-v="${v}">${l}</button>`).join('');
+  $$('#tabs .tab').forEach(t=>t.addEventListener('click', ()=>switchTab(t.dataset.v)));
+  if(cat==='relay') rlEnsure();
+  switchTab(tab||C.first);
+  BOMV.cat = cat;
+  renderBom();
+}
+function goHome(){
+  APP.cat = null;
+  document.body.classList.remove('incat');
+  delete document.body.dataset.cat;
+  $('#tabs').innerHTML=''; $('#crumb').innerHTML='';
+  showView('home');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= 导出 ================= */
+function exportCsv(cat){
+  cat = cat || APP.cat || 'breaker';
+  const list = bomOf(cat);
+  if(!list.length){ toast('清单为空'); return; }
+  const isB = cat==='breaker', isR = cat==='relay';
+  const rows = [isB ? ['序号','型号','说明','数量','占位(mm)']
+                : isR ? ['序号','型号','说明','数量','类别']
+                      : ['序号','型号','说明','数量','面板开孔']];
+  list.forEach((i,n)=>rows.push([n+1,i.m,i.d,i.q,
+    isB ? (i.w?i.w*i.q:'') : isR ? (i.k||'') : (holeOf(i)?'Ø22.5':'')]));
+  const csv = '\uFEFF' + rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (isB?'断路器':isR?'继电器':'按钮')+'_选型清单_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('CSV 已导出');
+}
+
+/* ================= XB2 按钮模块 ================= */
+const XCOL = {
+  1:{n:'白',hex:'#F7F7F4'}, 2:{n:'黑',hex:'#2C2C2C'}, 3:{n:'绿',hex:'#2BA746'},
+  4:{n:'红',hex:'#D9342B'}, 5:{n:'黄',hex:'#EDB400'}, 6:{n:'蓝',hex:'#1F6FD0'}
+};
+const XFAM = {
+  BA:{n:'平头按钮',       f:['color','contact'],  hint:'最通用，弹簧复位'},
+  BP:{n:'带罩按钮',       f:['color','contact'],  hint:'带防护罩，防误按'},
+  BW:{n:'带灯按钮',       f:['color','contact','vw'], hint:'按钮内嵌 LED，兼作指示'},
+  BV:{n:'指示灯',         f:['color','vv'],       hint:'纯指示，不含触点'},
+  BD:{n:'选择开关 · 短柄', f:['sel'],              hint:'2 / 3 位，自锁或自复位'},
+  BJ:{n:'选择开关 · 长柄', f:['sel'],              hint:'长柄，方便戴手套操作'},
+  BG:{n:'钥匙开关',       f:['key'],              hint:'权限管理，防误操作'},
+  BE:{n:'急停按钮',       f:['estop'],            hint:'Ø30 / 40 / 60 蘑菇头'}
+};
+const XBV = {
+  B :{n:'24V AC/DC',  suf:'LC', cols:[1,3,4,5,6]},
+  E :{n:'48V AC/DC',  suf:'LC', cols:[1,3,4,5]},
+  F :{n:'110V AC',    suf:'LC', cols:[1,3,4,5]},
+  FD:{n:'110V DC',    suf:'LC', cols:[1,3,4,5]},
+  M :{n:'220V AC',    suf:'LC', cols:[3,4]},
+  D :{n:'380V AC',    suf:'C',  cols:[3,4]}
+};
+const XBW = {B:{n:'24V AC/DC', cols:[1,2,3,4,5,6]}, M:{n:'220V AC', cols:[3,4]}};
+const XSEL = {
+  BD:[
+    {c:'XB2BD21C', pos:'2 位', act:'自锁',          ct:'1NO',    parts:'ZB2BZ101C + ZB2BD2C'},
+    {c:'XB2BD25C', pos:'2 位', act:'自锁',          ct:'1NO+1NC',parts:'ZB2BZ105C + ZB2BD2C'},
+    {c:'XB2BD33C', pos:'3 位', act:'自锁',          ct:'2NO',    parts:'ZB2BZ103C + ZB2BD3C'},
+    {c:'XB2BD53C', pos:'3 位', act:'自复位（左右）', ct:'2NO',    parts:'ZB2BZ103C + ZB2BD5C'}
+  ],
+  BJ:[
+    {c:'XB2BJ21C', pos:'2 位', act:'自锁',          ct:'1NO',    parts:'ZB2BZ101C + ZB2BJ2C'},
+    {c:'XB2BJ25C', pos:'2 位', act:'自锁',          ct:'1NO+1NC',parts:'ZB2BZ105C + ZB2BJ2C'},
+    {c:'XB2BJ53C', pos:'3 位', act:'自复位（左右）', ct:'2NO',    parts:'ZB2BZ103C + ZB2BJ5C'}
+  ]
+};
+const XKEY = [
+  {c:'XB2BG21C', d:'2 位 · 左位抽出 · 1NO',    parts:'ZB2BZ101C + ZB2BG2C'},
+  {c:'XB2BG25C', d:'2 位 · 左位抽出 · 1NO+1NC',parts:'ZB2BZ105C + ZB2BG2C'},
+  {c:'XB2BG33C', d:'3 位 · 中间抽出 · 2NO',    parts:'ZB2BZ103C + ZB2BG3C'},
+  {c:'XB2BG03C', d:'3 位 · 三侧可抽 · 2NO',    parts:'ZB2BZ103C + ZB2BG0C'},
+  {c:'XB2BG41C', d:'2 位 · 两侧可抽 · 1NO',    parts:'ZB2BZ101C + ZB2BG4C'}
+];
+const XESTOP = [
+  {c:'XB2BS442C', d:'Ø30 蘑菇头 · 旋转复位 · 1NC', parts:'ZB2BZ102C + ZB2BS44C'},
+  {c:'XB2BS542C', d:'Ø40 蘑菇头 · 旋转复位 · 1NC', parts:'ZB2BZ102C + ZB2BS54C'},
+  {c:'XB2BS642C', d:'Ø60 蘑菇头 · 旋转复位 · 1NC', parts:'ZB2BZ102C + ZB2BS64C'},
+  {c:'XB2BT42C',  d:'Ø40 蘑菇头 · 拉拔复位 · 1NC', parts:'ZB2BZ102C + ZB2BT4C'}
+];
+const XSCENES = [
+  {t:'启动按钮',   s:'BA · 绿 · 1NO',          set:{fam:'BA',color:3,contact:1}},
+  {t:'停止按钮',   s:'BA · 红 · 1NC',          set:{fam:'BA',color:4,contact:2}},
+  {t:'急停按钮',   s:'BS542 · Ø40 · 1NC',      set:{fam:'BE',es:'XB2BS542C'}},
+  {t:'运行指示',   s:'BV · 绿 · 24V',          set:{fam:'BV',color:3,vv:'B'}},
+  {t:'故障指示',   s:'BV · 红 · 220V',         set:{fam:'BV',color:4,vv:'M'}},
+  {t:'带灯启动',   s:'BW · 绿 · 24V · 1NO',    set:{fam:'BW',color:3,contact:1,vw:'B'}},
+  {t:'手动/自动',  s:'BD21 · 2位自锁 · 1NO',   set:{fam:'BD',sel:'XB2BD21C'}},
+  {t:'三模式选择', s:'BD33 · 3位自锁 · 2NO',   set:{fam:'BD',sel:'XB2BD33C'}},
+  {t:'权限钥匙',   s:'BG21 · 2位 · 1NO',       set:{fam:'BG',key:'XB2BG21C'}},
+  {t:'防误按启动', s:'BP · 绿 · 1NO 带罩',     set:{fam:'BP',color:3,contact:1}}
+];
+const X = {fam:'BA', color:3, contact:1, vw:'B', vv:'B', sel:'XB2BD21C', key:'XB2BG21C', es:'XB2BS542C'};
+
+/* ---- 拆分：组合型号 → 散件 ----
+   规则（施耐德 XB2B 国产 C 版）：
+   非带灯：完整型号 = 操作头(ZB2B<fam><色/档>C) + 带触点基座(ZB2BZ1<触点>C)
+   带灯：  完整型号 = 带灯头(ZB2BW3<色>C) + 灯座基座(ZB2BW<B|M><色><触点>C)
+   指示灯：一体件，内置 LED 与 BA9s 灯座，不拆
+   注意：底座与触点是同一个零件（"带触点基座"），不是两件。 */
+const XCB  = {1:'ZB2BZ101C', 2:'ZB2BZ102C', 3:'ZB2BZ103C', 5:'ZB2BZ105C'};
+const XCBD = {1:'带触点基座 1NO', 2:'带触点基座 1NC', 3:'带触点基座 2NO', 5:'带触点基座 1NO+1NC'};
+const XFAMN = {BA:'平头按钮头', BP:'带罩按钮头', BD:'选择开关头 短柄', BJ:'选择开关头 长柄',
+               BG:'钥匙开关头', BS:'急停头', BT:'急停头 拉拔复位'};
+const XESD = {'44':'Ø30', '54':'Ø40', '64':'Ø60'};
+
+function xb2CompOf(code){
+  const s = String(code||'').replace(/^XB2-?/,'');
+  let m;
+  // 平头 / 带罩：BA<色><触点>C → ZB2B + 家族字母 + 色
+  m = s.match(/^(BA|BP)(\d)(\d)C$/);
+  if(m) return [
+    {m:`ZB2B${m[1][1]}${m[2]}C`, d:`${XFAMN[m[1]]} ${XCOL[+m[2]].n}`, hole:1},
+    {m:XCB[m[3]],                d:XCBD[m[3]]}
+  ];
+  // 带灯：BW3<色><B|M><触点>C
+  m = s.match(/^BW3(\d)([BM])(\d)C$/);
+  if(m) return [
+    {m:`ZB2BW3${m[1]}C`,          d:`带灯按钮头 ${XCOL[+m[1]].n}（含 LED）`, hole:1},
+    {m:`ZB2BW${m[2]}${m[1]}${m[3]}C`, d:`灯座基座 ${XBW[m[2]].n} + 触点 ${XCBD[m[3]].replace('带触点基座 ','')}`}
+  ];
+  // 指示灯：整件
+  m = s.match(/^BV([A-Z]{1,2})(\d)(?:LC|C)$/);
+  if(m) return [{m:code, d:`指示灯 ${XCOL[+m[2]].n} ${XBV[m[1]]?XBV[m[1]].n:''} 一体件（内置 LED + BA9s 灯座）`, hole:1}];
+  // 选择开关 / 钥匙开关：B<D|J|G><档/位><触点>C
+  m = s.match(/^B(D|J|G)(\d)(\d)C$/);
+  if(m) return [
+    {m:`ZB2B${m[1]}${m[2]}C`, d:XFAMN['B'+m[1]], hole:1},
+    {m:XCB[m[3]],             d:XCBD[m[3]]}
+  ];
+  // 急停：BS<头径码><触点>C 或 BT<4><触点>C
+  m = s.match(/^(BS)(\d{2})(\d)C$/);
+  if(m) return [
+    {m:`ZB2B${m[1][1]}${m[2]}C`, d:`急停头 ${XESD[m[2]]||''} 蘑菇头 旋转复位`, hole:1},
+    {m:XCB[m[3]],                d:XCBD[m[3]]}
+  ];
+  m = s.match(/^(BT)(\d)(\d)C$/);
+  if(m) return [
+    {m:`ZB2B${m[1][1]}${m[2]}C`, d:`急停头 蘑菇头 拉拔复位`, hole:1},
+    {m:XCB[m[3]],                d:XCBD[m[3]]}
+  ];
+  return [{m:code, d:'（未识别拆分规则）'}];
+}
+
+function xb2Explode(code, desc, q){
+  const comp = xb2CompOf(code);
+  return comp.map(c=>({
+    m: c.m,
+    d: c.d + (comp.length>1 ? ' · 配 ' + code : ''),
+    q: (c.q||1) * (q||1),
+    w: 0,
+    hole: c.hole ? 1 : 0
+  }));
+}
+function holeOf(it){
+  if(it.hole!==undefined) return it.hole;
+  return /^XB2/i.test(it.m||'') ? 1 : 0;
+}
+
+function xb2Resolve(){
+  const fam = X.fam, F = XFAM[fam];
+  const r = {code:'', parts:'', color:'', contact:'', volt:'', checks:[], desc:''};
+
+  if(fam==='BA' || fam==='BP'){
+    r.code = `XB2${fam}${X.color}${X.contact}C`;
+    r.parts = `ZB2B${fam}${X.color}C + ZB2BZ10${X.contact}C`;
+    r.color = XCOL[X.color].n;
+    r.contact = X.contact===1?'1NO':'1NC';
+    r.desc = `${F.n} ${r.color} Ø22 ${r.contact}`;
+    if(X.contact===2) r.checks.push(['info','1NC 用于停止/切断回路','启动回路不要用常闭触点，接线后先手动验证通断。']);
+  }
+  else if(fam==='BW'){
+    const vw = XBW[X.vw];
+    if(!vw.cols.includes(X.color)){
+      X.color = vw.cols[0];
+      r.checks.push(['warn',`带灯按钮 ${vw.n} 规格常规只供绿、红`,'颜色已自动改为 '+XCOL[X.color].n+'。']);
+    }
+    r.code = `XB2BW3${X.color}${X.vw}${X.contact}C`;
+    r.parts = `ZB2BWB${X.color}1C + ZB2BW3${X.color}C`;
+    r.color = XCOL[X.color].n;
+    r.contact = X.contact===1?'1NO':'1NC';
+    r.volt = vw.n;
+    r.desc = `带灯按钮 ${r.color} Ø22 ${r.contact} ${r.volt}`;
+    if(X.vw==='M') r.checks.push(['warn','220V 灯压直接取相电压','若控制回路为 24V，请改选 24V 规格，LED 会直接烧毁。']);
+  }
+  else if(fam==='BV'){
+    const v = XBV[X.vv];
+    if(!v.cols.includes(X.color)){
+      X.color = v.cols[0];
+      r.checks.push(['warn',`${v.n} 规格只提供${v.cols.map(c=>XCOL[c].n).join('、')}两色`,'颜色已自动改为 '+XCOL[X.color].n+'。']);
+    }
+    r.code = `XB2BV${X.vv}${X.color}${v.suf}`;
+    r.parts = '—（指示灯为一体件，无触点模块）';
+    r.color = XCOL[X.color].n;
+    r.contact = '无触点';
+    r.volt = v.n;
+    r.desc = `指示灯 ${r.color} Ø22 ${v.n}`;
+    r.checks.push(['info','指示灯不能用于控制回路','它只是状态显示，串在回路里会直接导致断路。']);
+  }
+  else if(fam==='BD' || fam==='BJ'){
+    let rec = XSEL[fam].find(x=>x.c===X.sel);
+    if(!rec){ rec = XSEL[fam][0]; X.sel = rec.c; }
+    r.code = rec.c; r.parts = rec.parts;
+    r.color = '黑'; r.contact = rec.ct;
+    r.pos = rec.pos + ' · ' + rec.act;
+    r.desc = `${F.n} ${rec.pos} ${rec.act} ${rec.ct}`;
+  }
+  else if(fam==='BG'){
+    const rec = XKEY.find(x=>x.c===X.key) || XKEY[0];
+    X.key = rec.c;
+    r.code = rec.c; r.parts = rec.parts;
+    r.color = '黑'; r.contact = rec.d.split('·').pop().trim();
+    r.pos = rec.d;
+    r.desc = `钥匙开关 ${rec.d}`;
+  }
+  else if(fam==='BE'){
+    const rec = XESTOP.find(x=>x.c===X.es) || XESTOP[0];
+    X.es = rec.c;
+    r.code = rec.c; r.parts = rec.parts;
+    r.color = '红'; r.contact = '1NC';
+    r.pos = rec.d.split('·')[0].trim() + ' · ' + rec.d.split('·')[1].trim();
+    r.desc = `急停按钮 ${rec.d}`;
+    r.checks.push(['warn','急停必须硬线切断','1NC 直接串进接触器线圈/安全继电器回路，不能只送 PLC。按 ISO 13850 需自锁复位，确认旋转复位方式符合现场习惯。']);
+  }
+  r.comp = xb2CompOf(r.code);
+  r.F = F;
+  return r;
+}
+
+function xb2Render(){
+  // 家族 chips 状态
+  $$('#xFamily .chip').forEach(b=>b.classList.toggle('on', b.dataset.v===X.fam));
+  const F = XFAM[X.fam];
+  const f = F.f, r0 = null;
+
+  let h = `<div class="gr"><div class="gr-t">2 · 具体规格</div>`;
+  h += `<div class="f"><span class="lbl" style="color:var(--muted);font-size:11.5px">${F.hint}</span></div>`;
+
+  if(f.includes('color')){
+    const avail = (X.fam==='BV') ? XBV[X.vv].cols
+                : (X.fam==='BW' && X.vw==='M') ? XBW.M.cols
+                : [1,2,3,4,5,6];
+    h += `<div class="f"><span class="lbl">操作头颜色</span><div class="chips">` +
+      Object.keys(XCOL).map(k=>{
+        const c=+k, off=!avail.includes(c);
+        return `<button class="chip sw ${X.color===c?'on':''}" data-c="${c}" ${off?'disabled':''}>
+          <i style="background:${XCOL[c].hex}"></i>${XCOL[c].n}</button>`;
+      }).join('') + `</div></div>`;
+  }
+  if(f.includes('contact')){
+    h += `<div class="f"><span class="lbl">触点组合</span><div class="chips">
+      <button class="chip ${X.contact===1?'on':''}" data-ct="1">1NO 常开</button>
+      <button class="chip ${X.contact===2?'on':''}" data-ct="2">1NC 常闭</button>
+    </div></div>`;
+  }
+  if(f.includes('vw')){
+    h += `<div class="f"><span class="lbl">灯源电压</span><div class="chips">
+      ${Object.entries(XBW).map(([k,v])=>`<button class="chip ${X.vw===k?'on':''}" data-vw="${k}">${v.n}</button>`).join('')}
+    </div></div>`;
+  }
+  if(f.includes('vv')){
+    h += `<div class="f"><span class="lbl">灯源电压</span><div class="chips">
+      ${Object.entries(XBV).map(([k,v])=>`<button class="chip ${X.vv===k?'on':''}" data-vv="${k}">${v.n}</button>`).join('')}
+    </div></div>`;
+  }
+  if(f.includes('sel')){
+    h += `<div class="f"><span class="lbl">档位 / 动作 / 触点</span><div class="chips" style="flex-direction:column;align-items:stretch">
+      ${XSEL[X.fam].map(x=>`<button class="chip ${X.sel===x.c?'on':''}" style="text-align:left" data-sel="${x.c}">
+        ${x.pos} · ${x.act} · ${x.ct}</button>`).join('')}
+    </div></div>`;
+  }
+  if(f.includes('key')){
+    h += `<div class="f"><span class="lbl">档位 / 钥匙型式</span><div class="chips" style="flex-direction:column;align-items:stretch">
+      ${XKEY.map(x=>`<button class="chip ${X.key===x.c?'on':''}" style="text-align:left" data-key="${x.c}">${x.d}</button>`).join('')}
+    </div></div>`;
+  }
+  if(f.includes('estop')){
+    h += `<div class="f"><span class="lbl">头部直径 / 复位方式</span><div class="chips" style="flex-direction:column;align-items:stretch">
+      ${XESTOP.map(x=>`<button class="chip ${X.es===x.c?'on':''}" style="text-align:left" data-es="${x.c}">${x.d}</button>`).join('')}
+    </div></div>`;
+  }
+  h += `<div class="f" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+    <span class="lbl">追加触点模块（选配，可叠加）</span>
+    <div class="chips">
+      <button class="chip mini" data-accm="ZB2BZ101C">ZB2BZ101C · 1NO</button>
+      <button class="chip mini" data-accm="ZB2BZ102C">ZB2BZ102C · 1NC</button>
+      <button class="chip mini" data-accm="ZB2BZ103C">ZB2BZ103C · 2NO</button>
+      <button class="chip mini" data-accm="ZB2BZ105C">ZB2BZ105C · 1NO+1NC</button>
+    </div>
+  </div>`;
+  h += `</div>`;
+  $('#xFields').innerHTML = h;
+
+  // 绑定（事件委托，重绘后依然有效）
+  if(!$('#xFields')._bound){
+    $('#xFields')._bound = 1;
+    $('#xFields').addEventListener('click', ev=>{
+      const b = ev.target.closest('button');
+      if(!b || b.disabled) return;
+      const d = b.dataset;
+      if(d.c !== undefined){ X.color = +d.c; }
+      else if(d.ct !== undefined){ X.contact = +d.ct; }
+      else if(d.vw !== undefined){ X.vw = d.vw; }
+      else if(d.vv !== undefined){ X.vv = d.vv; }
+      else if(d.sel !== undefined){ X.sel = d.sel; }
+      else if(d.key !== undefined){ X.key = d.key; }
+      else if(d.es !== undefined){ X.es = d.es; }
+      else if(d.accm !== undefined){
+        addToBom({m:d.accm, d:'XB2 触点模块 '+b.textContent.split('·')[1].trim(), q:1, p:3, w:0});
+        return;
+      }
+      else return;
+      xb2Render();
+    });
+  }
+
+  // 结果
+  const r = xb2Resolve();
+  $('#xModel').textContent = r.code;
+  const tags = [`<span class="tag g">${r.F.n}</span>`];
+  if(r.color) tags.push(`<span class="tag">${r.color}</span>`);
+  if(r.contact) tags.push(`<span class="tag">${r.contact}</span>`);
+  if(r.volt) tags.push(`<span class="tag">${r.volt}</span>`);
+  tags.push(`<span class="tag">Ø22.5 开孔</span>`);
+  $('#xTags').innerHTML = tags.join('');
+
+  const specs = [
+    ['产品类型', r.F.n],
+    ['操作头', r.color || '—'],
+    ['触点', r.contact || '—'],
+    ['安装孔径', 'Ø22.5 mm'],
+    ['防护等级', X.fam==='BV'?'IP66':'IP65'],
+    ['电气参数', '10A / 600V / A600']
+  ];
+  $('#xSpec').innerHTML = specs.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+  // 组成明细：组合型号 → 实际到货散件
+  const comp = r.comp || [];
+  const one  = comp.length > 1;
+  $('#xParts').innerHTML = `<h3>组成明细 <span style="font-weight:400;color:var(--muted);font-size:11.5px">
+      ${one?'1 套 = '+comp.length+' 个零件，清单按零件下单':'整体件，无需拆分'}</span></h3>
+    <table class="comp-t">
+      <thead><tr><th>零件号</th><th>名称</th><th style="width:52px">数量</th></tr></thead>
+      <tbody>${comp.map(c=>`<tr>
+        <td class="mono" style="font-size:12.5px">${c.m}</td>
+        <td>${c.d}</td>
+        <td>${c.q||1}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="3" style="color:var(--muted);font-size:11.5px;padding-top:8px">
+        组合型号 <b class="mono">${r.code}</b> 是订货用的整机号；来料为散件时按下表分项采购。</td></tr></tfoot>
+    </table>`;
+
+  const cks = r.checks.length ? r.checks : [['ok','配置有效','可直接下单；如需更多触点另配 ZB2BZ 模块。']];
+  $('#xChecks').innerHTML = '<h3>选型提示</h3>' + cks.map(([t,b,d])=>
+    `<div class="ck ${t}"><i>${t==='ok'?'✓':t==='err'?'!':t==='warn'?'!':'i'}</i><span><b>${b}</b>${d?' — '+d:''}</span></div>`
+  ).join('');
+
+  window.__xres = r;
+}
+
+function xb2Matrix(el, head, rows, cellFn){
+  let h = '<table class="mx narrow"><thead><tr><th class="rowh">' + head[0] + '</th>' +
+    head.slice(1).map(x=>`<th>${x}</th>`).join('') + '</tr></thead><tbody>';
+  rows.forEach(row=>{
+    h += `<tr><th class="rowh">${row.label}</th>`;
+    row.cells.forEach(c=>{
+      h += c ? `<td><button data-x="${c.code}" data-d="${c.desc}">${c.code.replace('XB2','')}</button></td>` : `<td><span class="dash">—</span></td>`;
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table>';
+  el.innerHTML = h;
+  el.querySelectorAll('button[data-x]').forEach(b=>b.onclick=()=>{
+    addManyToBom(xb2Explode(b.dataset.x, b.dataset.d, 1), `${b.dataset.x} → 已拆件加入按钮清单`);
+  });
+}
+
+function initXb2(){
+  // 场景
+  $('#xScenes').innerHTML = XSCENES.map((s,i)=>
+    `<button class="scene" data-i="${i}"><b>${s.t}</b><span>${s.s}</span></button>`).join('');
+  $('#xScenes').querySelectorAll('.scene').forEach(b=>b.onclick=()=>{
+    Object.assign(X, XSCENES[+b.dataset.i].set);
+    xb2Render();
+  });
+  // 家族
+  $('#xFamily').innerHTML = Object.entries(XFAM)
+    .map(([k,v])=>`<button class="chip ${X.fam===k?'on':''}" data-v="${k}">${v.n}</button>`).join('');
+  $('#xFamily').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ X.fam=b.dataset.v; xb2Render(); });
+
+  // 速查表 1：平头 / 带罩
+  xb2Matrix($('#xTbl1'), ['颜色','BA 1NO','BA 1NC','BP 1NO','BP 1NC'],
+    Object.keys(XCOL).map(k=>{
+      const c=+k;
+      return {label:`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${XCOL[c].hex};border:1px solid rgba(0,0,0,.25);margin-right:6px"></i>${XCOL[c].n}`,
+        cells:[
+          {code:`XB2BA${c}1C`, desc:`平头按钮 ${XCOL[c].n} 1NO`},
+          {code:`XB2BA${c}2C`, desc:`平头按钮 ${XCOL[c].n} 1NC`},
+          {code:`XB2BP${c}1C`, desc:`带罩按钮 ${XCOL[c].n} 1NO`},
+          {code:`XB2BP${c}2C`, desc:`带罩按钮 ${XCOL[c].n} 1NC`}
+        ]};
+    }));
+
+  // 速查表 2：带灯
+  xb2Matrix($('#xTbl2'), ['颜色','24V 1NO','24V 1NC','220V 1NO','220V 1NC'],
+    Object.keys(XCOL).map(k=>{
+      const c=+k;
+      return {label:`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${XCOL[c].hex};border:1px solid rgba(0,0,0,.25);margin-right:6px"></i>${XCOL[c].n}`,
+        cells:[
+          {code:`XB2BW3${c}B1C`, desc:`带灯按钮 ${XCOL[c].n} 1NO 24V`},
+          {code:`XB2BW3${c}B2C`, desc:`带灯按钮 ${XCOL[c].n} 1NC 24V`},
+          XBW.M.cols.includes(c) ? {code:`XB2BW3${c}M1C`, desc:`带灯按钮 ${XCOL[c].n} 1NO 220V`} : null,
+          XBW.M.cols.includes(c) ? {code:`XB2BW3${c}M2C`, desc:`带灯按钮 ${XCOL[c].n} 1NC 220V`} : null
+        ]};
+    }));
+
+  // 速查表 3：指示灯
+  const bvRows = Object.entries(XBV).map(([k,v])=>({
+    label:`${v.n}`,
+    cells:[1,3,4,5,6].map(c=> v.cols.includes(c)
+      ? {code:`XB2BV${k}${c}${v.suf}`, desc:`指示灯 ${XCOL[c].n} ${v.n}`} : null)
+  }));
+  xb2Matrix($('#xTbl3'), ['灯压','白','绿','红','黄','蓝'], bvRows);
+
+  // 速查表 4：开关 / 急停
+  let h = '<table class="mx narrow" style="border-spacing:0"><thead><tr>' +
+    '<th class="rowh">型号</th><th class="rowh">类型</th><th class="rowh">档位 / 动作 / 触点</th><th class="rowh">分解</th></tr></thead><tbody>';
+  const push = (code, type, desc) => {
+    const bp = xb2CompOf(code).map(c=>c.m).join(' + ');
+    h += `<tr style="cursor:pointer">
+      <td style="padding:6px 4px"><button class="mono" style="width:100%" data-x="${code}" data-d="${type} ${desc}">${code}</button></td>
+      <td style="padding:6px 8px;color:var(--muted);font-size:12px">${type}</td>
+      <td style="padding:6px 8px;font-size:12px">${desc}</td>
+      <td style="padding:6px 8px;font-family:var(--mono);font-size:11.5px;color:var(--muted)">${bp}</td>
+    </tr>`;
+  };
+  XSEL.BD.forEach(x=>push(x.c,'选择开关 短柄',`${x.pos} · ${x.act} · ${x.ct}`));
+  XSEL.BJ.forEach(x=>push(x.c,'选择开关 长柄',`${x.pos} · ${x.act} · ${x.ct}`));
+  XKEY.forEach(x=>push(x.c,'钥匙开关',x.d));
+  XESTOP.forEach(x=>push(x.c,'急停按钮',x.d));
+  h += '</tbody></table>';
+  const el4 = $('#xTbl4');
+  el4.innerHTML = h;
+  el4.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{
+    addManyToBom(xb2Explode(b.dataset.x, b.dataset.d, 1), `${b.dataset.x} → 已拆件加入按钮清单`);
+  });
+
+  // 结果按钮：加入的是散件，不是整机号
+  $('#xAdd').onclick = ()=>{
+    const r = window.__xres;
+    if(!r) return;
+    const q = Math.max(1,parseInt($('#xQty').value)||1);
+    addManyToBom(xb2Explode(r.code, r.desc, q), `${r.code} → 已拆 ${r.comp.length} 项加入按钮清单`);
+  };
+  $('#xCopy').onclick = async ()=>{
+    const r = window.__xres; if(!r) return;
+    try{ await navigator.clipboard.writeText(r.code); toast('已复制 '+r.code); }
+    catch(e){ toast('复制失败，请手动选中'); }
+  };
+
+  xb2Render();
+}
+
+/* ===== 继电器模块 ===== */
+/* ================= 继电器模块（Harmony RSL / RXM / RPM / RPF） ================= */
+const RL_COILS = [
+  {code:'JD', label:'DC 12 V',  kind:'DC', v:12},
+  {code:'BD', label:'DC 24 V',  kind:'DC', v:24},
+  {code:'ED', label:'DC 48 V',  kind:'DC', v:48},
+  {code:'ND', label:'DC 60 V',  kind:'DC', v:60},
+  {code:'FD', label:'DC 110 V', kind:'DC', v:110},
+  {code:'MD', label:'DC 220 V', kind:'DC', v:220},
+  {code:'B7', label:'AC 24 V',  kind:'AC', v:24},
+  {code:'E7', label:'AC 48 V',  kind:'AC', v:48},
+  {code:'F7', label:'AC 110 V', kind:'AC', v:110},
+  {code:'M7', label:'AC 220 V', kind:'AC', v:220},
+  {code:'P7', label:'AC 230 V', kind:'AC', v:230},
+  {code:'U7', label:'AC 240 V', kind:'AC', v:240}
+];
+
+const RL_SERIES = {
+  rsl: {
+    id:'rsl', name:'RSL 超薄接口继电器', short:'RSL',
+    contacts:[{n:1, ith:6, pins:5}],
+    coils:['JD','BD','ED','ND'],
+    width:'6 mm',
+    life:'机械 10×10⁶ / 电气 6×10⁴ 次',
+    time:'吸合 5 ms / 释放 12 ms',
+    code:(n,coil,led)=> 'RSL1AB4'+coil,
+    note:'线圈为直流；需 24 V AC 时配 RSLZVA1 底座（内置整流与 LED）'
+  },
+  rxm: {
+    id:'rxm', name:'RXM 小型中间继电器', short:'RXM',
+    contacts:[{n:2, ith:12, pins:8},{n:3, ith:10, pins:11},{n:4, ith:6, pins:14},{n:4, ith:3, pins:14, gold:true}],
+    coils:['JD','BD','ED','FD','MD','B7','E7','F7','M7','P7','U7'],
+    width:'8 / 11 / 14 脚插拔式',
+    life:'机械 10×10⁶ / 电气 10×10⁵ 次（AC-1）',
+    time:'吸合 ≈20 ms',
+    code:(n,coil,led,form,gold)=> 'RXM'+n+(gold?'G':'A')+'B'+(led?2:1)+coil,
+    note:'4 CO 3 A 镀金低电平型编码为 RXM4GB 系列'
+  },
+  rpm: {
+    id:'rpm', name:'RPM 功率型继电器', short:'RPM',
+    contacts:[{n:2, ith:15, pins:8},{n:3, ith:15, pins:11},{n:4, ith:15, pins:14}],
+    coils:['JD','BD','ED','FD','B7','E7','F7','P7'],
+    width:'8 / 11 / 14 脚插拔式',
+    life:'机械 10×10⁶ / 电气 1×10⁵ 次',
+    time:'吸合 ≈20 ms',
+    code:(n,coil,led)=> 'RPM'+n+'2'+coil,
+    note:'NO 15 A / NC 7.5 A（250 V AC），NC 端不能按 15 A 用'
+  },
+  rpf: {
+    id:'rpf', name:'RPF 大功率继电器', short:'RPF',
+    contacts:[{n:1, form:'NO', ith:30, ic:25, pins:'快接'},{n:2, form:'NO', ith:30, ic:25, pins:'快接'},{n:2, form:'CO', ith:30, ic:25, pins:'快接'}],
+    coils:['JD','BD','B7','F7','P7'],
+    width:'6.3 mm 快接端子',
+    life:'电气寿命见样本曲线（30 A 阻性）',
+    time:'吸合 ≈25 ms',
+    code:(n,coil,led,form)=> 'RPF'+n+(form==='CO'?'B':'A')+coil,
+    note:'30 A 为约定发热电流 Ithe，触点额定 25 A'
+  }
+};
+
+const RL_SOCKS = {
+  rxm:{
+    2:[{m:'RXZE1M2C',d:'优化型 · 螺钉 · 7 A',a:7},{m:'RXZE2M114',d:'混合式 · 螺钉 · 10 A',a:10},{m:'RXZE2S108M',d:'分离式 · 螺钉 · 12 A',a:12}],
+    3:[{m:'RXZE2S111M',d:'分离式 · 螺钉 · 12 A',a:12}],
+    4:[{m:'RXZE1M4C',d:'优化型 · 螺钉 · 7 A',a:7},{m:'RXZE2M114',d:'混合式 · 螺钉 · 10 A',a:10},{m:'RXZE2S114M',d:'分离式 · 螺钉 · 12 A',a:12}]
+  },
+  rsl:{1:[{m:'RSLZVA1',d:'螺钉 · 带 LED · 12–24 V AC/DC',a:6},{m:'RSLZRA1',d:'弹簧（推入式）· 6 A',a:6}]},
+  rpm:{2:[{m:'RPZF2',d:'混合式 · 螺钉 · 16 A',a:16}],3:[{m:'RPZF3',d:'混合式 · 螺钉 · 16 A',a:16}],4:[{m:'RPZF4',d:'混合式 · 螺钉 · 16 A',a:16}]},
+  rpf:{}
+};
+
+const RL_CLIP = {rxm:{2:'RXZ410',4:'RXZ420'}};
+
+const RL_LOADS = {
+  res:{k:1.00, name:'阻性 AC-1'},
+  ind:{k:0.75, name:'感性 AC-15'},
+  motor:{k:0.40, name:'电机 AC-3'},
+  dc:{k:0.60, name:'直流电磁 DC-13'},
+  low:{k:1.00, name:'低电平信号'}
+};
+
+const RL_SCENES = [
+  {id:'plc',   b:'PLC 输出隔离', s:'DC24 线圈 · 2 CO', set:{contacts:2, load:'res', amps:2, coil:'BD', space:'std', temp:40, led:1}},
+  {id:'valve', b:'电磁阀驱动',   s:'AC220 线圈 · 4 CO', set:{contacts:4, load:'ind', amps:1.5, coil:'M7', space:'std', temp:40, led:1}},
+  {id:'motor', b:'电机启动回路', s:'AC220 · 3 CO',      set:{contacts:3, load:'motor', amps:2.2, coil:'M7', space:'std', temp:40, led:1}},
+  {id:'heat',  b:'加热器 / 大电流', s:'30 A 级',        set:{contacts:2, load:'res', amps:20, coil:'P7', space:'std', temp:40, led:1}},
+  {id:'slim',  b:'柜内空间极限', s:'6 mm 超薄',         set:{contacts:1, load:'res', amps:1, coil:'BD', space:'slim', temp:40, led:1}},
+  {id:'signal',b:'弱信号多路分配', s:'低电平镀金',      set:{contacts:4, load:'low', amps:0.1, coil:'BD', space:'std', temp:40, led:1}}
+];
+
+const RL_S = {contacts:2, load:'res', amps:2, lv:'AC 220 V', coil:'P7', space:'std', temp:40, led:1, scene:null};
+let RL_RESULT = null;
+let RL_MXLED = 1;
+let RL_READY = false;
+
+const rlCoilOf = c => RL_COILS.find(x=>x.code===c);
+const rlNum = (n,d=1) => (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);
+function rlTempK(t){ return t<=40 ? 1 : Math.max(0.85, 1 - 0.01*(t-40)); }
+
+function rlSockFor(seriesId, n, needA, modular){
+  const list = (RL_SOCKS[seriesId]||{})[n] || [];
+  if(!list.length) return null;
+  let fit = list.filter(s=>s.a>=needA);
+  if(!fit.length) fit = [list[list.length-1]];
+  if(modular){
+    const m = fit.filter(s=>s.m.indexOf('RXZE1M')!==0);
+    if(m.length) return m[0];
+  }
+  return fit[0];
+}
+
+function rlBuildCandidates(){
+  const out = [];
+  const alt = {M7:'P7', U7:'P7'};
+  for(const key of ['rxm','rsl','rpm','rpf']){
+    const ser = RL_SERIES[key];
+    let coil = null;
+    if(ser.coils.includes(RL_S.coil)) coil = RL_S.coil;
+    else if(alt[RL_S.coil] && ser.coils.includes(alt[RL_S.coil])) coil = alt[RL_S.coil];
+    if(!coil) continue;
+    ser.contacts.forEach(c=>{
+      if(c.n < RL_S.contacts) return;
+      if(c.form==='CO' && RL_S.contacts===1) return;
+      if(c.gold && RL_S.load!=='low') return;
+      out.push({key, ser, c, coil});
+    });
+  }
+  return out;
+}
+
+function rlCompute(){
+  const L = RL_LOADS[RL_S.load];
+  const Kt = rlTempK(RL_S.temp);
+  const low = RL_S.load==='low';
+  const I = Math.max(0.01, RL_S.amps);
+  const Ireq = low ? 0.1 : I / (L.k * Kt);
+
+  let list = rlBuildCandidates().filter(o => o.c.ith >= Ireq);
+  if(low){
+    const g = list.filter(o=>o.c.gold);
+    if(g.length) list = g;
+  }
+  list.forEach(o=>{
+    const base = o.key==='rsl' ? (RL_S.space==='slim' ? 5 : 250)
+               : o.key==='rxm' ? 100
+               : o.key==='rpm' ? 300 : 500;
+    o.score = base + (o.c.n - RL_S.contacts)*100 + o.c.ith;
+    if(o.c.form==='NO') o.score += 40;   // 要 CO 时优先转换触点，NO 型只作兜底
+  });
+  list.sort((a,b)=> a.score - b.score);
+
+  const best = list[0] || null;
+  const r = {I, Ireq, Kt, L, low, best, alts:list.slice(1,4), list};
+  if(best){
+    const ser = best.ser, c = best.c;
+    r.model  = ser.code(c.n, best.coil, RL_S.led, c.form, c.gold);
+    r.coil   = best.coil;
+    r.pins   = c.pins;
+    r.sock   = rlSockFor(best.key, c.n, Math.min(Ireq, c.ith), RL_S.load!=='res');
+    r.ith    = c.ith;
+    r.form   = c.form || null;
+    r.series = ser;
+  }
+  RL_RESULT = r;
+  rlRender();
+}
+
+function rlCover(t,b,d){
+  return '<div class="ck '+t+'"><i>'+(t==='err'?'!':'i')+'</i><span><b>'+b+'</b> — '+d+'</span></div>';
+}
+
+function rlRender(){
+  const r = RL_RESULT;
+  const el = $('#rlModel');
+  if(!r || !r.best){
+    el.textContent = '无匹配方案';
+    el.classList.add('none');
+    $('#rlName').textContent = RL_S.contacts+' CO · '+rlNum(RL_S.amps,2)+' A · '+rlCoilOf(RL_S.coil).label;
+    $('#rlTags').innerHTML = '';
+    $('#rlSpec').innerHTML = '';
+    $('#rlCalc').innerHTML = '';
+    const cands = rlBuildCandidates();
+    let hint;
+    if(!cands.length) hint = '当前线圈电压在这些系列里没有对应型号（RSL 只做直流线圈）。换线圈电压，或改选 RXM / RPM。';
+    else if(cands.every(o=>o.c.ith < r.Ireq)) hint = '所需触点容量 '+rlNum(r.Ireq,2)+' A 超过所有可选型号：单只继电器最大 30 A（RPF 触点 25 A）。超过就上接触器，或用多只分路。';
+    else hint = '要 '+RL_S.contacts+' 组触点，但能覆盖 '+rlNum(r.Ireq,2)+' A 的型号最多只有 2 极（RPF）。用 2 只 RPF 分路，或降电流后选 RPM 4 CO。';
+    $('#rlChecks').innerHTML = rlCover('err','没有可行组合',hint);
+    $('#rlAlt').innerHTML = '<div class="empty">—</div>';
+    return;
+  }
+
+  const ser = r.series, c = r.best.c;
+  el.textContent = r.model;
+  el.classList.remove('none');
+  $('#rlName').textContent = ser.name + ' · ' + (c.form ? (c.n+' '+c.form) : (c.n+' CO')) + ' · ' + (r.low ? '低电平信号' : rlNum(r.I,2)+' A '+r.L.name);
+
+  const tags = [];
+  tags.push('<span class="tag g">'+c.ith+' A 触点</span>');
+  tags.push('<span class="tag">'+rlCoilOf(r.coil).label+' 线圈</span>');
+  if(r.coil !== RL_S.coil) tags.push('<span class="tag w">该系列无 '+RL_S.coil+'，用 '+r.coil+' 替代</span>');
+  tags.push('<span class="tag">'+r.pins+' 脚</span>');
+  if(r.sock) tags.push('<span class="tag">底座 '+r.sock.m+'</span>');
+  else tags.push('<span class="tag">免底座</span>');
+  if(r.low) tags.push('<span class="tag g">镀金触点</span>');
+  $('#rlTags').innerHTML = tags.join('');
+
+  $('#rlSpec').innerHTML = [
+    ['触点形式', (c.form ? c.n+' '+c.form : c.n+' CO')],
+    ['额定电流', c.ith+' A'+(c.gold?'（镀金触点）':'')+(c.form==='CO' && r.best.key==='rpf' ? '（Ithe）' : '')],
+    ['线圈电压', rlCoilOf(r.coil).label + (r.coil!==RL_S.coil ? '（'+r.coil+' 替代 '+RL_S.coil+'）' : '')],
+    ['配套底座', r.sock ? r.sock.m : '不需要'],
+    ['安装形式', r.best.key==='rpf' ? '面板 / 导轨 + 快接端子' : '插拔式 + 导轨底座'],
+    ['状态指示', RL_S.led ? 'LED + 可锁定测试按钮' : '无 LED']
+  ].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+
+  const rows = [];
+  rows.push(['负载类型 / 降额系数', r.L.name+' · '+r.L.k.toFixed(2)]);
+  rows.push(['环境温度降容', RL_S.temp+' ℃ · ×'+rlNum(r.Kt,2)]);
+  rows.push(['每路工作电流', rlNum(r.I,2)+' A']);
+  rows.push(['折算所需触点容量', rlNum(r.Ireq,2)+' A']);
+  rows.push(['选定触点额定值', c.ith+' A（需求的 '+(c.ith/r.Ireq).toFixed(1)+' 倍）']);
+  if(r.sock) rows.push(['底座额定电流', r.sock.a+' A']);
+  $('#rlCalc').innerHTML = rows.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('');
+
+  const cks = [];
+  if(r.Ireq <= c.ith) cks.push(['ok','电流校核','所需 '+rlNum(r.Ireq,2)+' A ≤ 触点 '+c.ith+' A，可用']);
+  else cks.push(['err','电流超限','所需电流超过所有可选触点容量']);
+  if(r.sock){
+    if(r.sock.a >= r.Ireq) cks.push(['ok','底座电流','底座 '+r.sock.m+' 为 '+r.sock.a+' A，覆盖工作电流']);
+    else cks.push(['err','底座偏小','底座只有 '+r.sock.a+' A，低于所需 '+rlNum(r.Ireq,2)+' A']);
+    if(r.sock.m.indexOf('RXZE1M')===0) cks.push(['warn','优化型底座','不支持保护模块与横联片，感性负载或 PLC 直驱场合建议换 RXZE2S 系列']);
+  } else {
+    cks.push(['info','免底座','RPF 直接快接端子接线，注意 6.3 mm 端子压接质量']);
+  }
+  if(RL_S.load==='ind') cks.push(['warn','感性负载','触点已按 0.75 降额；线圈两端并联 RC 或压敏，抑制反峰']);
+  if(RL_S.load==='motor') cks.push(['warn','电机负载','继电器只适合不频繁通断的启动回路；频繁启停改用接触器']);
+  if(RL_S.load==='dc') cks.push(['warn','直流负载','直流灭弧差，按 0.6 降额；DC 感性负载务必加续流二极管']);
+  if(RL_S.load==='low' && c.gold) cks.push(['ok','镀金触点','低电平（≤100 mA）用镀金触点，避免银触点氧化造成接触电阻升高']);
+  if(RL_S.load==='low' && !c.gold) cks.push(['err','缺镀金触点','该组合没有镀金型号，低电平信号建议改用 RXM4GB 系列（4 CO · 3 A 镀金）']);
+  if(c.gold) cks.push(['info','编码说明','镀金型把 AB 换成 GB，例如 RXM4GB1P7（4 CO · 3 A · 230 V AC，不带 LED）；下单前按样本核对']);
+  if(RL_S.lv==='AC 380 V') cks.push(['warn','负载电压 380 V','继电器触点最大开关电压 250 V AC，380 V 负载需两副触点串联或改接触器；本方案仅可作控制回路用']);
+  if(RL_S.lv==='DC 110 V') cks.push(['err','直流电压超标','这些系列的直流开关能力一般只到 28 V DC，DC 110 V 直接通断必须外加灭弧或改用直流接触器 / 固态继电器']);
+  if(RL_S.lv==='DC 48 V' && RL_S.load==='dc') cks.push(['warn','直流 48 V','已超出 DC-13 常规使用区，按 0.6 降额后仍需实测温升']);
+  if(RL_S.temp>=55) cks.push(['warn','高温降容','55 ℃ 下载流已按 ×'+rlNum(r.Kt,2)+' 折算，柜内建议留散热间隙']);
+  if(rlCoilOf(r.coil).kind==='AC') cks.push(['info','交流线圈','AC 线圈吸合依赖短路环，电压低于 0.85 Uc 会抖动；长距离控制线注意压降']);
+  else cks.push(['info','直流线圈','DC 线圈需注意极性（部分型号带 LED 与续流二极管）；并接感性负载时加续流']);
+  if(r.best.key==='rsl') cks.push(['info','超薄系列','6 mm 宽，单只仅 1 CO；配 RSLZVA1 可接 12–24 V AC/DC']);
+  if(r.best.key==='rpf') cks.push(['warn','大功率','30 A 是 Ithe，触点额定 25 A；25 A 以上长期满载需外加散热与降容']);
+  $('#rlChecks').innerHTML = cks.map(([t,b,d])=>{
+    const ic = t==='ok'?'✓':(t==='warn'||t==='err')?'!':'i';
+    return '<div class="ck '+t+'"><i>'+ic+'</i><span><b>'+b+'</b> — '+d+'</span></div>';
+  }).join('');
+
+  if(!r.alts.length){
+    $('#rlAlt').innerHTML = '<div class="empty">没有其他可行组合</div>';
+  } else {
+    $('#rlAlt').innerHTML = r.alts.map(o=>{
+      const m = o.ser.code(o.c.n, o.coil, RL_S.led, o.c.form, o.c.gold);
+      const sk = rlSockFor(o.key, o.c.n, Math.min(r.Ireq, o.c.ith), RL_S.load!=='res');
+      return '<div class="alt-row"><div><div class="am">'+m+'</div><div class="ad">'+o.ser.short+' · '+o.c.ith+' A · '+(sk?sk.m:'免底座')+'</div></div>'+
+        '<button class="btn ghost sm" data-alt="'+m+'" data-ser="'+o.key+'" data-n="'+o.c.n+'" data-ith="'+o.c.ith+'" data-form="'+(o.c.form||'')+'">加入</button></div>';
+    }).join('');
+  }
+}
+
+function rlRenderMatrix(){
+  const rxmCols = ['JD','BD','ED','FD','MD','B7','E7','F7','M7','P7','U7'];
+  let h = '<thead><tr><th class="rowh">触点 / 额定</th>' + rxmCols.map(c=>'<th>'+c+'<br><span style="font-weight:400">'+rlCoilOf(c).label.replace(' ','')+'</span></th>').join('') + '</tr></thead><tbody>';
+  RL_SERIES.rxm.contacts.forEach(c=>{
+    h += '<tr><td class="rowh">'+c.n+' CO · '+c.ith+' A'+(c.gold?'（镀金）':'')+'</td>';
+    rxmCols.forEach(code=>{
+      const m = RL_SERIES.rxm.code(c.n, code, RL_MXLED, '', c.gold);
+      h += '<td><button data-m="'+m+'" data-ser="rxm" data-n="'+c.n+'" data-ith="'+c.ith+'" data-form="CO">'+m+'</button></td>';
+    });
+    h += '</tr>';
+  });
+  $('#rlMxRxm').innerHTML = h + '</tbody>';
+
+  const rslCols = ['JD','BD','ED','ND'];
+  let h2 = '<thead><tr><th class="rowh">触点 / 额定</th>' + rslCols.map(c=>'<th>'+c+'<br><span style="font-weight:400">'+rlCoilOf(c).label.replace(' ','')+'</span></th>').join('') + '</tr></thead><tbody>';
+  h2 += '<tr><td class="rowh">1 CO · 6 A</td>' + rslCols.map(c=>'<td><button data-m="RSL1AB4'+c+'" data-ser="rsl" data-n="1" data-ith="6" data-form="CO">RSL1AB4'+c+'</button></td>').join('') + '</tr></tbody>';
+  $('#rlMxRsl').innerHTML = h2;
+
+  const rpmCols = ['JD','BD','ED','FD','B7','E7','F7','P7'];
+  let h3 = '<thead><tr><th class="rowh">触点 / 额定</th>' + rpmCols.map(c=>'<th>'+c+'<br><span style="font-weight:400">'+rlCoilOf(c).label.replace(' ','')+'</span></th>').join('') + '</tr></thead><tbody>';
+  RL_SERIES.rpm.contacts.forEach(c=>{
+    h3 += '<tr><td class="rowh">'+c.n+' CO · 15 A</td>' + rpmCols.map(code=>'<td><button data-m="RPM'+c.n+'2'+code+'" data-ser="rpm" data-n="'+c.n+'" data-ith="15" data-form="CO">RPM'+c.n+'2'+code+'</button></td>').join('') + '</tr>';
+  });
+  $('#rlMxRpm').innerHTML = h3 + '</tbody>';
+
+  const rpfCols = ['B7','F7','P7','JD','BD'];
+  let h4 = '<thead><tr><th class="rowh">触点 / 额定</th>' + rpfCols.map(c=>'<th>'+c+'<br><span style="font-weight:400">'+rlCoilOf(c).label.replace(' ','')+'</span></th>').join('') + '</tr></thead><tbody>';
+  [['1','NO'],['2','NO'],['2','CO']].forEach(([n,form])=>{
+    h4 += '<tr><td class="rowh">'+n+' '+form+' · 30 A</td>' + rpfCols.map(code=>{
+      const m = 'RPF'+n+(form==='CO'?'B':'A')+code;
+      return '<td><button data-m="'+m+'" data-ser="rpf" data-n="'+n+'" data-ith="30" data-form="'+form+'">'+m+'</button></td>';
+    }).join('') + '</tr>';
+  });
+  $('#rlMxRpf').innerHTML = h4 + '</tbody>';
+}
+
+function rlSyncUi(){
+  $$('#rlPoles .chip').forEach(c=>c.classList.toggle('on', +c.dataset.v === RL_S.contacts));
+  $$('#rlSpace .chip').forEach(c=>c.classList.toggle('on', c.dataset.v === RL_S.space));
+  $$('#rlTemp .chip').forEach(c=>c.classList.toggle('on', +c.dataset.v === RL_S.temp));
+  $$('#rlLed .chip').forEach(c=>c.classList.toggle('on', +c.dataset.v === RL_S.led));
+  $('#rlLoad').value = RL_S.load;
+  $('#rlAmps').value = RL_S.amps;
+  $('#rlCoil').value = RL_S.coil;
+  $('#rlLv').value = RL_S.lv;
+}
+
+/* 加入清单：继电器 + 底座 + 保护夹一起进，cat = relay */
+function rlAddSet(model, serKey, n, ith, form, needA){
+  const ser = RL_SERIES[serKey];
+  const need = Math.min(needA || ith, ith);
+  const items = [{
+    m: model, cat:'relay', q:1, k: n+' '+(form||'CO'),
+    d: (ser?ser.name+' · ':'')+ n+' '+(form||'CO')+' · '+ith+' A'
+  }];
+  const sk = rlSockFor(serKey, n, need, RL_S.load!=='res');
+  if(sk) items.push({m: sk.m, cat:'relay', q:1, k:'底座', d:'底座 · '+sk.d});
+  if(RL_CLIP[serKey] && RL_CLIP[serKey][n]) items.push({m:RL_CLIP[serKey][n], cat:'relay', q:1, k:'附件', d:'金属保护夹（防振）'});
+  addManyToBom(items, model + (sk ? ' + ' + sk.m : '') + ' 已加入继电器清单');
+}
+
+function rlEnsure(){
+  if(RL_READY) return;
+  RL_READY = true;
+
+  $('#rlCoil').innerHTML = RL_COILS.map(c=>'<option value="'+c.code+'">'+(c.kind==='AC'?'AC':'DC')+' '+c.v+' V（'+c.code+'）</option>').join('');
+  $('#rlCoil').value = RL_S.coil;
+  $('#rlScenes').innerHTML = RL_SCENES.map(s=>'<button class="scene" data-sc="'+s.id+'"><b>'+s.b+'</b><span>'+s.s+'</span></button>').join('');
+
+  $('#rlScenes').addEventListener('click', e=>{
+    const b = e.target.closest('[data-sc]'); if(!b) return;
+    const sc = RL_SCENES.find(x=>x.id===b.dataset.sc);
+    RL_S.scene = sc.id;
+    Object.assign(RL_S, sc.set);
+    rlSyncUi(); rlCompute();
+  });
+  $('#rlPoles').addEventListener('click', e=>{
+    const b = e.target.closest('.chip'); if(!b) return;
+    RL_S.contacts = +b.dataset.v; rlSyncUi(); rlCompute();
+  });
+  $('#rlSpace').addEventListener('click', e=>{
+    const b = e.target.closest('.chip'); if(!b) return;
+    RL_S.space = b.dataset.v; rlSyncUi(); rlCompute();
+  });
+  $('#rlTemp').addEventListener('click', e=>{
+    const b = e.target.closest('.chip'); if(!b) return;
+    RL_S.temp = +b.dataset.v; rlSyncUi(); rlCompute();
+  });
+  $('#rlLed').addEventListener('click', e=>{
+    const b = e.target.closest('.chip'); if(!b) return;
+    RL_S.led = +b.dataset.v; rlSyncUi(); rlCompute();
+  });
+  $('#rlLoad').addEventListener('change', e=>{
+    RL_S.load = e.target.value;
+    if(RL_S.load==='low'){ RL_S.amps = 0.1; $('#rlAmps').value = 0.1; }
+    rlCompute();
+  });
+  $('#rlAmps').addEventListener('input', e=>{ RL_S.amps = parseFloat(e.target.value)||0.01; rlCompute(); });
+  $('#rlLv').addEventListener('change', e=>{ RL_S.lv = e.target.value; rlCompute(); });
+  $('#rlCoil').addEventListener('change', e=>{ RL_S.coil = e.target.value; rlCompute(); });
+
+  $('#rlReset').addEventListener('click', ()=>{
+    Object.assign(RL_S, {contacts:2, load:'res', amps:2, lv:'AC 220 V', coil:'P7', space:'std', temp:40, led:1, scene:null});
+    rlSyncUi(); rlCompute(); toast('继电器条件已重置');
+  });
+
+  $('#rlAdd').addEventListener('click', ()=>{
+    if(!RL_RESULT || !RL_RESULT.best){ toast('没有可加入的方案'); return; }
+    const b = RL_RESULT.best;
+    rlAddSet(RL_RESULT.model, b.key, b.c.n, b.c.ith, b.c.form, Math.min(RL_RESULT.Ireq, b.c.ith));
+  });
+  $('#rlCopy').addEventListener('click', async ()=>{
+    if(!RL_RESULT || !RL_RESULT.model) return;
+    try{ await navigator.clipboard.writeText(RL_RESULT.model); toast('已复制 '+RL_RESULT.model); }
+    catch(e){ toast('复制失败，请手动选中'); }
+  });
+  $('#rlAlt').addEventListener('click', e=>{
+    const b = e.target.closest('[data-alt]'); if(!b) return;
+    const need = RL_RESULT ? Math.min(RL_RESULT.Ireq, +b.dataset.ith) : +b.dataset.ith;
+    rlAddSet(b.dataset.alt, b.dataset.ser, +b.dataset.n, +b.dataset.ith, b.dataset.form, need);
+  });
+
+  ['#rlMxLed1','#rlMxLed0'].forEach(sel=>{
+    $(sel).addEventListener('click', ()=>{
+      RL_MXLED = +$(sel).dataset.led;
+      $('#rlMxLed1').classList.toggle('on', RL_MXLED===1);
+      $('#rlMxLed0').classList.toggle('on', RL_MXLED===0);
+      rlRenderMatrix();
+    });
+  });
+  // 矩阵点型号 → 加入清单（自动带底座）
+  document.addEventListener('click', e=>{
+    const b = e.target.closest('table.mx button[data-ser]');
+    if(!b || !b.closest('#view-rlmx')) return;
+    rlAddSet(b.dataset.m, b.dataset.ser, +b.dataset.n, +b.dataset.ith, b.dataset.form);
+  });
+
+  rlRenderMatrix();
+  rlSyncUi();
+  rlCompute();
+}
+
+
+// 页眉滚动收缩（同 NIDE 官网行为）
+(function(){
+  const tb = document.getElementById('topbar');
+  if(!tb) return;
+  const fn = () => tb.classList.toggle('shrink', (window.scrollY||document.documentElement.scrollTop||0) > 10);
+  window.addEventListener('scroll', fn, {passive:true});
+  fn();
+})();
+
+// 首页顶部导航 → 进入品类
+document.getElementById('homeNav').addEventListener('click', e=>{
+  const a = e.target.closest('[data-cat]');
+  if(a) openCat(a.dataset.cat);
+});
+
+init();
+</script>
+</body>
+</html>

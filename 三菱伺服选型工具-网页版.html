@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html data-page-node-id="rXDHbFer7f1yPJDQHM9Zd2" lang="zh-CN">
+<head data-page-node-id="R7UOdVGCdbljZsPZDCIHnR">
+<meta data-page-node-id="zkI5GvXCpt52Ojcb0sEGSG" charset="UTF-8">
+<meta data-page-node-id="2fWc2jW6UM0EJhhVZWSF5A" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="IB3osEe51griD80S60riUI" data-pnid-children="CqMEGwo3Pz2wwLDUhDNdis">三菱 MELSERVO 伺服选型助手 · MR-JE / J4 / JET / J5</title>
+<style data-page-node-id="2G5nuzpWsITgGH46mgNUOQ" data-pnid-children="YpVmLDLy7q5yKUJC9FgXkz">
+  :root{
+    --bg:#f4f5f7; --panel:#ffffff; --ink:#16181d; --ink2:#4b5563; --ink3:#8b95a1;
+    --line:#e4e7ec; --line2:#eef0f4;
+    --brand:#e60012; --brand-d:#bd000f; --brand-l:#fdecec;
+    --warn:#b45309; --warn-bg:#fff7e6; --warn-line:#fbd38d;
+    --ok:#0f6f5c; --ok-bg:#eaf7f3;
+    --err:#b42318;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px -12px rgba(16,24,40,.12);
+    --r:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+    font-size:13.5px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1380px;margin:0 auto;padding:20px 20px 60px}
+
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:46px;height:42px;border-radius:10px;background:linear-gradient(135deg,#f01b2a,#c0000f);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:11px;letter-spacing:.5px;line-height:1.1;text-align:center}
+  h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.2px}
+  .sub{color:var(--ink3);font-size:12px;margin-top:2px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;color:var(--ink2)}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 424px;gap:16px;align-items:start}
+  @media (max-width:1080px){ .grid{grid-template-columns:1fr} }
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .card+.card{margin-top:14px}
+  .card-h{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line2)}
+  .card-h .dot{width:22px;height:22px;border-radius:7px;background:var(--brand-l);color:var(--brand-d);
+    display:grid;place-items:center;font-size:12px;font-weight:700}
+  .card-h h2{font-size:14px;margin:0;font-weight:650}
+  .card-h .hint{color:var(--ink3);font-size:11.5px;margin-left:auto}
+  .card-b{padding:10px 16px 14px}
+
+  .field{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;align-items:start}
+  .field+.field{border-top:1px dashed var(--line2)}
+  .fl{font-size:12.5px;color:var(--ink2);padding-top:6px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .fc{min-width:0}
+  .field.locked .fl{color:var(--ink3)}
+
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{
+    font:inherit;font-size:12.5px;cursor:pointer;border:1px solid var(--line);
+    background:#fff;color:var(--ink2);border-radius:8px;padding:5px 10px;transition:.13s;
+  }
+  .seg button:hover:not(:disabled){border-color:#c8d2dc;background:#fafbfc;color:var(--ink)}
+  .seg button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .seg button.on:hover:not(:disabled){background:var(--brand-d);border-color:var(--brand-d);color:#fff}
+  .seg button:disabled{opacity:.35;cursor:not-allowed;background:#f7f9fa;text-decoration:line-through}
+  .seg button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .seg.wide button{padding:6px 12px}
+
+  .tag{font-size:10.5px;padding:1px 6px;border-radius:5px;background:var(--brand-l);color:var(--brand-d);font-weight:600}
+  .tag.lock{background:#f1f3f5;color:var(--ink3)}
+  .note{font-size:11px;color:var(--ink3);margin-top:5px}
+  .chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);cursor:pointer;
+       border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:#fff;user-select:none}
+  .chk input{accent-color:var(--brand);margin:0}
+  .chk.dis{opacity:.4;cursor:not-allowed;background:#f7f9fa}
+  .chk.on{border-color:var(--brand);background:var(--brand-l);color:var(--brand-d);font-weight:600}
+
+  .btn{font:inherit;font-size:12.5px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink2);
+    border-radius:8px;padding:7px 13px;transition:.13s;display:inline-flex;align-items:center;gap:6px}
+  .btn:hover{border-color:#c8d2dc;background:#fafbfc}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .btn.primary:hover{background:var(--brand-d);border-color:var(--brand-d)}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--ink3)}
+  .btn.ghost:hover{background:#f4f5f7;color:var(--ink2)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .actions .btn{flex:1;justify-content:center}
+
+  .prow{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line2);align-items:baseline}
+  .prow:last-of-type{border-bottom:0}
+  .prow .k{color:var(--ink3);width:38px;flex:none;font-size:11.5px}
+  .prow .v{font-family:ui-monospace,Consolas,"Courier New",monospace;font-weight:600;letter-spacing:.2px;
+    word-break:break-all;font-size:12.5px;flex:1}
+  .prow .v.none{color:var(--err);font-weight:500;font-family:inherit}
+  .prow .d{color:var(--ink3);font-size:10.5px;width:100%;margin-top:1px}
+
+  .specs{background:#fafbfc;border:1px solid var(--line2);border-radius:8px;padding:9px 11px;margin-top:10px;
+    font-size:11.5px;color:var(--ink2);line-height:1.7}
+  .specs b{color:var(--ink);font-weight:600}
+  .specs .kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #e7eaef;padding:2px 0}
+  .specs .kv:last-child{border-bottom:0}
+  .specs .kv span:last-child{color:var(--ink);font-weight:600;font-family:ui-monospace,Consolas,monospace;font-size:11px}
+
+  .tblwrap{overflow:auto;max-height:420px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-weight:600;color:var(--ink3);font-size:11.5px;padding:8px;border-bottom:1px solid var(--line);
+     position:sticky;top:0;background:#fff;white-space:nowrap;z-index:1}
+  td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-weight:600;white-space:nowrap;font-size:12px}
+  td.desc{color:var(--ink2);font-size:11px;line-height:1.45}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .qty button{border:0;background:#fff;width:20px;height:23px;cursor:pointer;color:var(--ink3);font-size:13px;line-height:1}
+  .qty button:hover{background:#f4f5f7;color:var(--ink)}
+  .qty input{width:30px;border:0;text-align:center;font:inherit;font-size:11.5px;padding:3px 0;color:var(--ink)}
+  .qty input:focus{outline:none;background:var(--brand-l)}
+  .del{border:0;background:transparent;color:var(--ink3);cursor:pointer;font-size:15px;padding:1px 4px;border-radius:6px}
+  .del:hover{background:#fdecea;color:var(--err)}
+  .empty{text-align:center;color:var(--ink3);padding:26px 10px;font-size:12.5px}
+
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn);border-radius:8px;
+        padding:8px 11px;font-size:11.5px;line-height:1.55;margin-top:10px}
+  .warn b{font-weight:650}
+  .info{background:var(--ok-bg);border:1px solid #cbe9e0;color:var(--ok);border-radius:8px;
+        padding:8px 11px;font-size:11.5px;line-height:1.55;margin-top:10px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);background:#16181d;color:#fff;
+    padding:9px 16px;border-radius:9px;font-size:12.5px;opacity:0;pointer-events:none;transition:.22s;z-index:99}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .foot{margin-top:18px;color:var(--ink3);font-size:11px;line-height:1.85;background:#fff;border:1px solid var(--line);
+    border-radius:var(--r);padding:12px 16px}
+  .foot b{color:var(--ink2)}
+  .foot ol{margin:6px 0 0;padding-left:18px}
+</style>
+</head>
+<body data-page-node-id="IdutDIzmij4L2i4LFtVaTN">
+<div data-page-node-id="M0EvkWitVvW48MMD5u2BoX" class="wrap">
+  <header data-page-node-id="odO7UChRf4C9Y5AZBaBkMt">
+    <div data-page-node-id="JQZvAjg4a0TPAm6LKJhepR" class="brand">
+      <div data-page-node-id="wYiP2UMWWMWI4FzWTq3Eki" class="logo"><!--pnid:tJe6K5TFQtxQMnqOwc4Ih1-->MEL<br data-page-node-id="oPyD0uJhAtbMA88qzHB5Nq"><!--pnid:v4uih5I32vlglfOb58nIoK-->SERVO</div>
+      <div data-page-node-id="3Smcx95NHksIwhC47dKmVX">
+        <h1 data-page-node-id="pjXcZsB4hKlI9nyZkGqZ6o"><!--pnid:v45VHY5cBzBBY0BCn9L2EW-->三菱 MELSERVO 伺服选型助手</h1>
+        <div data-page-node-id="QinfA01ReQ4XKlyVgxGW21" class="sub"><!--pnid:pznChqeVRwL131DuW2p8uM-->放大器 · 电机 · 电缆一站式选型，按命名规则生成订货型号</div>
+      </div>
+    </div>
+    <div data-page-node-id="HSsMOOaE73L21kwhQdlf9d" class="meta">
+      <span data-page-node-id="HRDt10vlOF9uOLJQTjqBcr" class="pill"><!--pnid:dzJKqLUJiYOegxrZq4OnaR-->覆盖：MR-JE / MR-J4 / MR-JET / MR-J5</span>
+      <span data-page-node-id="K3RJhvl9F0M8gKpnz2vjGt" class="pill"><!--pnid:5D8A2X7yNpht4mC76l2r9X-->功率范围 100W – 7kW</span>
+    </div>
+  </header>
+
+  <div data-page-node-id="inpBbpX35jATToDmRAHuS9" class="grid">
+    <div data-page-node-id="y1YCTD0pTGaMLnnaKC9Edm">
+      <div data-page-node-id="5ytCuwU0iY9gyqGy6gORom" class="card">
+        <div data-page-node-id="AagTFvUDksoSXsPSQCWXBK" class="card-h"><div data-page-node-id="msuCIsTJk3sML7zVBA0YEZ" class="dot"><!--pnid:ixy5GMPIbGJO3IoAerohfv-->1</div><h2 data-page-node-id="Caxjq2o9kN4cMQDq7LDeR7"><!--pnid:MaPdDKwaiLuFTXppdKsiyF-->系列与控制方式</h2><span data-page-node-id="Dt4kht8AZcURGCQuqzubMN" class="hint"><!--pnid:ql1YX2yJxKN8odrGkDjZ2T-->系列 → 电压 → 接口</span></div>
+        <div data-page-node-id="yzwwtRQmeRP7RsusbTQYnd" class="card-b" id="sec-drive"></div>
+      </div>
+      <div data-page-node-id="pnQzvnXDYAR0WozFnTfS3X" class="card">
+        <div data-page-node-id="TAxmlFt9Gz26245FyeWUGB" class="card-h"><div data-page-node-id="PsdhSV1wKPl0iHcf5Yvz3U" class="dot"><!--pnid:o0vNNUVu3MBk9SzCPzGGGg-->2</div><h2 data-page-node-id="MEjJqd3HUt1AyzEPLa766C"><!--pnid:9WEzn7zuAcFwETAOAN4tgO-->伺服电机</h2><span data-page-node-id="EtKGgaP3cYVkeQ15Fak6vT" class="hint"><!--pnid:5Orc0VB2HYKPLkw6CyHkNB-->惯量 → 功率 → 抱闸 → 轴端</span></div>
+        <div data-page-node-id="VK1SXvHykmJlSNvYena8vB" class="card-b" id="sec-motor"></div>
+      </div>
+      <div data-page-node-id="CjCtYcYZuFJy3qDH3grnRQ" class="card">
+        <div data-page-node-id="ImM03KYHK6fna5tJl15LDN" class="card-h"><div data-page-node-id="Sg2bzsbplwxLwU17rbobVV" class="dot"><!--pnid:gigA5mUXOx9LJsp26hrr8u-->3</div><h2 data-page-node-id="4USJYWpeq4BoCCYNAJga87"><!--pnid:NS63PgcpmcqHzf884FM7wX-->电缆与附件</h2><span data-page-node-id="xsu4hk6l7m8i7HWKcObXQS" class="hint"><!--pnid:unxU5nFtRR3F7U0wXWXDjL-->按功率段自动匹配电缆型号</span></div>
+        <div data-page-node-id="c1NhIwrwp0Cp1bcnasSN3g" class="card-b" id="sec-cable"></div>
+      </div>
+    </div>
+
+    <div data-page-node-id="BQzyvZYJXA70kZiY2w1PfP">
+      <div data-page-node-id="v9u6ZToMY9rMLNyJgKyxgZ" class="card">
+        <div data-page-node-id="u5dXU9CVQxpm5tOAeLR9IB" class="card-h"><div data-page-node-id="OvT3JtqPYeWsNatSjGrRNP" class="dot"><!--pnid:VzEAEc5k0WdhhigMvR4036-->→</div><h2 data-page-node-id="gMADtjEWXJOpv83P3bkwdI"><!--pnid:hnsed9Eemj4oEvIKrKi7s2-->本套订货型号</h2>
+          <span data-page-node-id="Y5gLuMpjtnY4nS4SLCFO1j" class="hint"><label data-page-node-id="vADPslFqD3ddrC70kK3z6E" style="cursor:pointer; display:flex; align-items:center; gap:5px">
+            <input data-page-node-id="rG086xW0Jk6tn865iQnUTD" id="noCable" type="checkbox" style="accent-color:var(--brand)"><!--pnid:GfykmMPCxhLr5yzj25ASqW--> 不含电缆</label></span>
+        </div>
+        <div data-page-node-id="k7uwBL5w1FHhTGBiQ2lgoX" class="card-b" style="padding:8px 16px 14px">
+          <div data-page-node-id="A7jPhruM1S9WwEDY1uSsYk" id="preview"></div>
+          <div data-page-node-id="GASKLcjXOIlA8zZkRrY5pb" class="specs" id="specs"></div>
+          <div data-page-node-id="0qnFDunjHMeusD01hRXEgb" id="warnbox"></div>
+          <div data-page-node-id="sWIQxSIkJ4GFrjR70Kx7i3" class="actions">
+            <button data-page-node-id="5YCPdpIVMavkadFUqiIVwj" class="btn primary" id="addBtn"><!--pnid:O1YSPbk2ZFDpDgS55ZhJXd-->添加到清单</button>
+            <button data-page-node-id="CSOwh3eHj2SnbY5gk7aDEM" class="btn" id="resetBtn"><!--pnid:A5X7rBF5dfkNxtPOcdDHPI-->重置</button>
+          </div>
+        </div>
+      </div>
+
+      <div data-page-node-id="1cgRVqEL7s4hgxuQXFt4Lt" class="card">
+        <div data-page-node-id="iavDpNAc8ZYZpyBrdpGv8v" class="card-h"><div data-page-node-id="2G8RtqpxyuTHGc8atF5sqe" class="dot"><!--pnid:BsIjpUcqnF7IKSkBgliMVQ-->≡</div><h2 data-page-node-id="Zrhy3XBdZlTgcKcXWvAzOP"><!--pnid:kqZGKoVSAXXCHOexpT6OGO-->订货清单</h2><span data-page-node-id="yd9KHR9pRGOYwnUL9BQTS6" class="hint" id="cnt"><!--pnid:Y2Nc5qKKeSO2aMvXOjTdQt-->0 项</span></div>
+        <div data-page-node-id="sV1JqWc9huTroRiurSH4QZ" class="card-b" style="padding:8px 12px 14px">
+          <div data-page-node-id="xRZ2vk9MyGziTKJNHw5N08" class="tblwrap"><table data-page-node-id="2Tmasl7waQQnzhzA0W5JZu"><thead data-page-node-id="TRvIeay282MG8Kb2X1vlOo">
+            <tr data-page-node-id="8MAywBmcbCNTQ2KvOWb4Gl"><th data-page-node-id="dlGuN0v7JaheDGMqQDYc9A" style="width:22px"><!--pnid:ve74tS9Zn4HzTkxkBWXBoa-->#</th><th data-page-node-id="msrKu3s6mBhpRvKzIhN00Z"><!--pnid:KMd5BZujCnJA2E6wFoUsVh-->型号</th><th data-page-node-id="4AdWCZ2lEfZGqlBKrm8qPL"><!--pnid:l31g9CZ8Oi1ytmr2R16aLA-->产品信息</th><th data-page-node-id="7eyNn6BFYtPDLBhFYenkch" style="width:68px"><!--pnid:XbENlL3qrI77FWZ25obzWm-->数量</th><th data-page-node-id="JgOjLd5K1LjmbW6MddRcey" style="width:22px"></th></tr>
+          </thead><tbody data-page-node-id="zdAbQlYT0lc0VBgQAuFa3N" id="bomBody"></tbody></table></div>
+          <div data-page-node-id="GhDnWP80M4zCINM6v0eMqt" class="empty" id="bomEmpty"><!--pnid:rr2bZg2ZyU4FOhw1vEZQxL-->还没有添加任何型号</div>
+          <div data-page-node-id="MqvBLzodtw2cEAJca9c2bf" class="actions">
+            <button data-page-node-id="YFTMhnY6MqaJehPjK0gSg7" class="btn" id="copyBtn"><!--pnid:4YtQ6f9UuK2Q3MsY2J8dpt-->复制清单</button>
+            <button data-page-node-id="c6cEjhFMNVqNrDSSbn4j5T" class="btn" id="csvBtn"><!--pnid:7OYIf1ExW4fQPPqLuexcM4-->导出 CSV</button>
+            <button data-page-node-id="OTdLlbSbJW7lwDinlDpBL8" class="btn ghost" id="clearBtn"><!--pnid:MAxcO3Pe2VL9XkpXiS0Fj2-->清空</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div data-page-node-id="IfsrdNplJiEPnpxFNq2ff9" class="foot" id="foot"></div>
+</div>
+<div data-page-node-id="Vs5JyzJsdt1aei9Kx2krGB" class="toast" id="toast"></div>
+
+<script data-page-node-id="HpDAxaGWDnAnZXBOsxKyDG" data-pnid-children="F2O3qzozMkrW0OzOCdDFhM">
+/* ============================================================
+   1. 产品目录（型号命名规则源自三菱电机 MELSERVO 样本）
+   p    : 功率 kW
+   base : 电机基本型号（不含电压 4 / 抱闸 B / 键槽 K）
+   sfx  : 型号后缀（MR-JE 系列为 J-S100，JET 为 J）
+   amp  : 标准配套放大器容量代码
+   v400 : 是否有 400V 机型
+   ============================================================ */
+const FAM = {
+  JE: {
+    id:'JE', label:'MR-JE', tag:'经济型',
+    volts:['200V'], ctrls:['A','B'],
+    enc:'17bit（131072 p/rev）',
+    tip:'200V 经济型，脉冲/总线双版本，成本优先',
+    motors:{
+      '低惯量':[
+        {p:0.1, base:'HG-KN13',  sfx:'J-S100', amp:'10',  T:0.32, n:3000, v400:false},
+        {p:0.2, base:'HG-KN23',  sfx:'J-S100', amp:'20',  T:0.64, n:3000, v400:false},
+        {p:0.4, base:'HG-KN43',  sfx:'J-S100', amp:'40',  T:1.30, n:3000, v400:false},
+        {p:0.75,base:'HG-KN73',  sfx:'J-S100', amp:'70',  T:2.40, n:3000, v400:false}
+      ],
+      '中惯量':[
+        {p:0.5, base:'HG-SN52',  sfx:'J-S100', amp:'70',  T:2.39, n:2000, v400:false},
+        {p:1,   base:'HG-SN102', sfx:'J-S100', amp:'100', T:4.77, n:2000, v400:false},
+        {p:1.5, base:'HG-SN152', sfx:'J-S100', amp:'200', T:7.16, n:2000, v400:false},
+        {p:2,   base:'HG-SN202', sfx:'J-S100', amp:'200', T:9.55, n:2000, v400:false},
+        {p:3,   base:'HG-SN302', sfx:'J-S100', amp:'300', T:14.3, n:2000, v400:false}
+      ]
+    }
+  },
+  J4: {
+    id:'J4', label:'MR-J4', tag:'通用主力',
+    volts:['200V','400V'], ctrls:['A','B'],
+    enc:'22bit（4194304 p/rev）',
+    tip:'通用主力机型，支持 400V，22bit 高分辨率编码器',
+    motors:{
+      '低惯量':[
+        {p:0.1, base:'HG-KR13', sfx:'', amp:'10', T:0.32, n:3000, v400:false},
+        {p:0.2, base:'HG-KR23', sfx:'', amp:'20', T:0.64, n:3000, v400:false},
+        {p:0.4, base:'HG-KR43', sfx:'', amp:'40', T:1.30, n:3000, v400:false},
+        {p:0.75,base:'HG-KR73', sfx:'', amp:'70', T:2.40, n:3000, v400:false}
+      ],
+      '中惯量':[
+        {p:0.5, base:'HG-SR52',  sfx:'', amp:'60',  T:2.39, n:2000, v400:true},
+        {p:1,   base:'HG-SR102', sfx:'', amp:'100', T:4.77, n:2000, v400:true},
+        {p:1.5, base:'HG-SR152', sfx:'', amp:'200', T:7.16, n:2000, v400:true},
+        {p:2,   base:'HG-SR202', sfx:'', amp:'200', T:9.55, n:2000, v400:true},
+        {p:3.5, base:'HG-SR352', sfx:'', amp:'350', T:16.7, n:2000, v400:true},
+        {p:5,   base:'HG-SR502', sfx:'', amp:'500', T:23.9, n:2000, v400:true},
+        {p:7,   base:'HG-SR702', sfx:'', amp:'700', T:33.4, n:2000, v400:true}
+      ]
+    }
+  },
+  JET: {
+    id:'JET', label:'MR-JET', tag:'紧凑网络型',
+    volts:['200V'], ctrls:['G','N'],
+    enc:'22bit（4194304 p/rev）',
+    tip:'紧凑型网络伺服，仅 200V，CC-Link IE TSN / EtherCAT',
+    motors:{
+      '低惯量':[
+        {p:0.1, base:'HG-KNS13', sfx:'J', amp:'10', T:0.32, n:3000, v400:false},
+        {p:0.2, base:'HG-KNS23', sfx:'J', amp:'20', T:0.64, n:3000, v400:false},
+        {p:0.4, base:'HG-KNS43', sfx:'J', amp:'40', T:1.30, n:3000, v400:false},
+        {p:0.75,base:'HG-KNS73', sfx:'J', amp:'70', T:2.40, n:3000, v400:false}
+      ],
+      '中惯量':[
+        {p:0.5, base:'HG-SNS52',  sfx:'J', amp:'70',  T:2.39, n:2000, v400:false},
+        {p:1,   base:'HG-SNS102', sfx:'J', amp:'100', T:4.77, n:2000, v400:false},
+        {p:1.5, base:'HG-SNS152', sfx:'J', amp:'200', T:7.16, n:2000, v400:false},
+        {p:2,   base:'HG-SNS202', sfx:'J', amp:'200', T:9.55, n:2000, v400:false},
+        {p:3,   base:'HG-SNS302', sfx:'J', amp:'300', T:14.3, n:2000, v400:false}
+      ]
+    }
+  },
+  J5: {
+    id:'J5', label:'MR-J5', tag:'高端旗舰',
+    volts:['200V','400V'], ctrls:['G','N','A','B'],
+    enc:'22bit（4194304 p/rev）',
+    tip:'旗舰机型，3.5kHz 响应，支持 HG 系列电机（需 C0 以上固件）',
+    motors:{
+      '低惯量':[
+        {p:0.1, base:'HG-KR13', sfx:'', amp:'10', T:0.32, n:3000, v400:false},
+        {p:0.2, base:'HG-KR23', sfx:'', amp:'20', T:0.64, n:3000, v400:false},
+        {p:0.4, base:'HG-KR43', sfx:'', amp:'40', T:1.30, n:3000, v400:false},
+        {p:0.75,base:'HG-KR73', sfx:'', amp:'70', T:2.40, n:3000, v400:false}
+      ],
+      '中惯量':[
+        {p:0.5, base:'HG-SR52',  sfx:'', amp:'60',  T:2.39, n:2000, v400:true},
+        {p:1,   base:'HG-SR102', sfx:'', amp:'100', T:4.77, n:2000, v400:true},
+        {p:1.5, base:'HG-SR152', sfx:'', amp:'200', T:7.16, n:2000, v400:true},
+        {p:2,   base:'HG-SR202', sfx:'', amp:'200', T:9.55, n:2000, v400:true},
+        {p:3.5, base:'HG-SR352', sfx:'', amp:'350', T:16.7, n:2000, v400:true},
+        {p:5,   base:'HG-SR502', sfx:'', amp:'500', T:23.9, n:2000, v400:true},
+        {p:7,   base:'HG-SR702', sfx:'', amp:'700', T:33.4, n:2000, v400:true}
+      ]
+    }
+  }
+};
+
+const CTRL = {
+  A:{id:'A', letter:'A', extra:'',     label:'A · 脉冲/模拟',    short:'脉冲/模拟',  tip:'脉冲串 + 模拟量指令，内置定位功能，配 MR-J3CN1 端子'},
+  B:{id:'B', letter:'B', extra:'',     label:'B · SSCNET III/H', short:'SSCNET III/H', tip:'光纤总线，配 Q/R 系列定位模块或运动 CPU'},
+  G:{id:'G', letter:'G', extra:'',     label:'G · CC-Link IE TSN', short:'CC-Link IE TSN', tip:'1Gbps 实时以太网，配 iQ-R / iQ-F 系列'},
+  N:{id:'N', letter:'G', extra:'-N1',  label:'G-N1 · EtherCAT',  short:'EtherCAT',   tip:'EtherCAT 接口，可配第三方 EtherCAT 主站'}
+};
+
+const LENS = [2,3,5,10,15,20];
+const BUSLENS = [0.5,1,3,5,10];
+
+/* ============================================================
+   2. 工具函数
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const pw  = p => p < 1 ? Math.round(p*1000) + 'W' : p + 'kW';
+
+/* ============================================================
+   3. 状态
+   ============================================================ */
+const DEFAULT = () => ({
+  fam:'J4', volt:'200V', ctrl:'B',
+  iner:'中惯量', p:0.5, brake:false, key:false,
+  len:5, flex:'L',
+  cPower:true, cEnc:true, cBrake:true,
+  cn1:false, bus:false, busLen:1,
+  noCable:false
+});
+let S = DEFAULT(), BOM = [];
+
+/* ============================================================
+   4. 可用性推导
+   ============================================================ */
+const fam = () => FAM[S.fam];
+const ctrlOf = () => CTRL[S.ctrl];
+
+const motorsOf = (iner) => (fam().motors[iner] || []).filter(m => S.volt !== '400V' || m.v400);
+
+const availPowers = () => motorsOf(S.iner).map(m => m.p);
+const motorSel = () => motorsOf(S.iner).find(m => m.p === S.p) || motorsOf(S.iner)[0] || null;
+const closestP = (list, target) => list.length
+  ? list.reduce((a,b) => Math.abs(b-target) < Math.abs(a-target) ? b : a, list[0]) : target;
+
+/* 键槽（K）后缀仅在 J4/J5 中惯量机型上确认过，其余系列不展开 */
+const canKey = () => (S.fam === 'J4' || S.fam === 'J5') && S.iner === '中惯量';
+function axisNote(){
+  if (S.fam === 'JE') return {label:'标准直轴（-S100 含油封）',
+    tip:'MR-JE 电机以 -S100 标准规格供货，键槽 / 特殊轴端请联系三菱确认订货后缀'};
+  if (S.iner === '低惯量') return {label:'标准直轴',
+    tip:'低惯量电机为直轴标准规格，键槽属特殊规格，需单独确认后缀'};
+  return {label:'标准直轴',
+    tip:'MR-JET 轴端选项（键槽 / 油封）后缀请按该系列样本确认'};
+}
+
+/* 型号生成 */
+const v4 = () => S.volt === '400V' ? '4' : '';
+function ampModel(m){
+  const c = ctrlOf();
+  return `MR-${fam().id}-${m.amp}${c.letter}${v4()}${c.extra}`;
+}
+function motorModel(m){
+  return m.base + v4() + (S.brake ? 'B' : '') + (S.key ? 'K' : '') + m.sfx;
+}
+
+/* 电缆规则：小功率接头 ≤0.75kW；大功率 0.5–1.5kW / 2–5kW / 7kW 分档 */
+function cableSet(m){
+  if (!m) return null;
+  const L = S.len;
+  if (S.iner === '低惯量'){
+    const f = S.flex;
+    return {
+      seg:'≤0.75kW 小功率接头',
+      power:`MR-PWS1CBL${L}M-A1-${f}`,
+      enc:  `MR-J3ENCBL${L}M-A1-${f}`,
+      brake:`MR-BKS1CBL${L}M-A1-${f}`
+    };
+  }
+  if (m.p <= 1.5) return {seg:'0.5–1.5kW 大功率接头', power:`MR-PWCNS4-${L}M`, enc:`MR-J3ENSCBL${L}M-L`, brake:`MR-BKCNS1-${L}M`};
+  if (m.p <= 5)   return {seg:'2–5kW 大功率接头',    power:`MR-PWCNS5-${L}M`, enc:`MR-J3ENSCBL${L}M-L`, brake:`MR-BKCNS1-${L}M`};
+  return            {seg:'7kW 大功率接头',          power:`MR-PWCNS3-${L}M`, enc:`MR-J3ENSCBL${L}M-L`, brake:`MR-BKCNS1-${L}M`};
+}
+
+/* ============================================================
+   5. 归一化
+   ============================================================ */
+function ensure(){
+  const f = fam();
+  if (!f.volts.includes(S.volt)) S.volt = f.volts[0];
+  if (!f.ctrls.includes(S.ctrl)) S.ctrl = f.ctrls[0];
+
+  // 惯量：该电压下无电机则回退
+  if (!motorsOf(S.iner).length){
+    S.iner = ['低惯量','中惯量'].find(i => motorsOf(i).length) || '中惯量';
+  }
+  const ps = availPowers();
+  if (ps.length && !ps.includes(S.p)) S.p = closestP(ps, S.p);
+
+  // 轴端键槽：仅 J4/J5 中惯量机型有确认的 K 后缀
+  if (!canKey()) S.key = false;
+
+  // 附件互斥
+  S.bus = S.bus && S.ctrl === 'B';
+  S.cn1 = S.cn1 && S.ctrl === 'A' && (S.fam === 'JE' || S.fam === 'J4');
+  if (!S.bus) S.busLen = BUSLENS[1];
+  // 大功率电缆为固定规格，柔性等级不生效
+  if (S.iner === '中惯量') S.flex = 'L';
+}
+
+/* ============================================================
+   6. 渲染
+   ============================================================ */
+function segHTML(key, opts, cur, cfg={}){
+  const {locked=[], labels={}, tip={}} = cfg;
+  return `<div class="seg" data-seg="${key}">` + opts.map(o=>{
+    const dis = locked.includes(o);
+    return `<button data-v="${o}" class="${o===cur?'on':''}" ${dis?'disabled':''} title="${tip[o]||''}">${labels[o]||o}</button>`;
+  }).join('') + `</div>`;
+}
+function bindSegs(root, handlers){
+  root.querySelectorAll('[data-seg]').forEach(g=>{
+    const fn = handlers[g.dataset.seg];
+    if (!fn) return;
+    g.querySelectorAll('button').forEach(b=>{
+      b.onclick = ()=>{ if (b.disabled) return; fn(b.dataset.v); };
+    });
+  });
+}
+const chk = (k,label,on,dis,tip) => `
+  <label class="chk ${dis?'dis':''} ${on&&!dis?'on':''}" title="${tip||''}">
+    <input type="checkbox" data-k="${k}" ${on?'checked':''} ${dis?'disabled':''}> ${label}</label>`;
+
+function renderDrive(){
+  const f = fam(), el = $('sec-drive');
+  const voltLock = ['200V','400V'].filter(v => !f.volts.includes(v));
+  const ctrlIds = Object.keys(CTRL);
+  const ctrlLock = ctrlIds.filter(c => !f.ctrls.includes(c));
+
+  el.innerHTML = `
+    <div class="field"><div class="fl">系列</div><div class="fc">
+      <div class="seg wide" data-seg="fam">
+        ${Object.values(FAM).map(x=>`<button data-v="${x.id}" class="${x.id===S.fam?'on':''}" title="${x.tip}">${x.label}</button>`).join('')}
+      </div>
+      <div class="note">${f.tip}</div>
+    </div></div>
+
+    <div class="field ${f.volts.length===1?'locked':''}">
+      <div class="fl">电压等级 ${f.volts.length===1?'<span class="tag lock">锁定</span>':''}</div>
+      <div class="fc">${segHTML('volt', ['200V','400V'], S.volt, {locked:voltLock,
+        tip:Object.fromEntries(voltLock.map(v=>[v, f.id==='JET' ? 'MR-JET 仅提供 200V' : 'MR-JE 仅提供 200V']))})}
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="fl">控制接口</div>
+      <div class="fc">${segHTML('ctrl', ctrlIds, S.ctrl, {
+        locked:ctrlLock,
+        labels:Object.fromEntries(ctrlIds.map(c=>[c, CTRL[c].label])),
+        tip:Object.fromEntries(ctrlIds.map(c=>[c, CTRL[c].tip]))
+      })}
+      <div class="note">${ctrlOf().tip}</div></div>
+    </div>
+
+    <div class="field locked"><div class="fl">放大器容量 <span class="tag lock">自动</span></div><div class="fc">
+      <b style="font-size:13px">${motorSel() ? pw(motorSel().p) + ' · ' + ampModel(motorSel()) : '—'}</b>
+      <div class="note">按电机的标准配套容量自动匹配，可在下方电机卡片调整功率</div>
+    </div></div>`;
+
+  bindSegs(el, {
+    fam:  v => { S.fam = v; ensure(); render(); },
+    volt: v => { S.volt = v; ensure(); render(); },
+    ctrl: v => { S.ctrl = v; ensure(); render(); }
+  });
+}
+
+function renderMotor(){
+  const el = $('sec-motor');
+  const iners = ['低惯量','中惯量'];
+  const inerLock = iners.filter(i => !motorsOf(i).length);
+  const ps = availPowers();
+  const m = motorSel();
+
+  el.innerHTML = `
+    <div class="field"><div class="fl">惯量类型</div><div class="fc">
+      ${segHTML('iner', iners, S.iner, {locked:inerLock,
+        labels:{'低惯量':'低惯量','中惯量':'中惯量'},
+        tip:Object.fromEntries(inerLock.map(i=>[i, S.volt==='400V' ? '400V 仅有中惯量电机（HG-SR / HG-JR）' : '该系列无此惯量电机']))})}
+      <div class="note">${S.iner==='低惯量' ? '低惯量：高速、小负载、响应快（HG-KR / HG-KN / HG-KNS）' : '中惯量：大负载、皮带/丝杠、稳定性好（HG-SR / HG-SN / HG-SNS）'}</div>
+    </div></div>
+
+    <div class="field"><div class="fl">额定功率</div><div class="fc">
+      ${segHTML('p', ps, S.p, {labels:Object.fromEntries(ps.map(x=>[x, pw(x)]))})}
+      <div class="note">${m ? `标准配套放大器：${ampModel(m)}` : ''}</div>
+    </div></div>
+
+    <div class="field"><div class="fl">抱闸</div><div class="fc">
+      ${segHTML('brake', ['无抱闸','带抱闸'], S.brake?'带抱闸':'无抱闸',
+        {labels:{'无抱闸':'无抱闸','带抱闸':'带抱闸（B）'},
+         tip:{'无抱闸':'垂直轴请勿使用无抱闸电机，断电会下坠','带抱闸':'型号追加 B，需额外选配抱闸电缆'}})}
+    </div></div>
+
+    <div class="field ${canKey()?'':'locked'}">
+      <div class="fl">轴端 ${canKey()?'':'<span class="tag lock">按样本</span>'}</div>
+      <div class="fc">${canKey()
+        ? segHTML('key', ['标准直轴','带键槽'], S.key?'带键槽':'标准直轴',
+            {labels:{'标准直轴':'标准直轴','带键槽':'带键槽（K）'},
+             tip:{'带键槽':'型号追加 K 后缀，如 HG-SR1524K'}})
+        : `<b style="font-size:12.5px">${axisNote().label}</b><div class="note">${axisNote().tip}</div>`}
+      </div>
+    </div>
+
+    <div class="field"><div class="fl">编码器</div><div class="fc">
+      <b style="font-size:12.5px">${fam().enc}</b>
+      <div class="note">${S.fam==='JE' ? '17bit 增量/绝对共用，分辨率低于 J4/J5' : '22bit 绝对值编码器，需装电池保持多圈位置'}</div>
+    </div></div>`;
+
+  bindSegs(el, {
+    iner:  v => { S.iner = v; ensure(); render(); },
+    p:     v => { S.p = Number(v); ensure(); render(); },
+    brake: v => { S.brake = v === '带抱闸'; ensure(); render(); },
+    key:   v => { S.key = v === '带键槽'; ensure(); render(); }
+  });
+}
+
+function renderCable(){
+  const el = $('sec-cable');
+  const m = motorSel();
+  const c = cableSet(m);
+  const large = S.iner === '中惯量';
+  const isA = S.ctrl === 'A' && (S.fam === 'JE' || S.fam === 'J4');
+  const isB = S.ctrl === 'B';
+
+  el.innerHTML = `
+    <div class="field"><div class="fl">电缆类型</div><div class="fc">
+      <div class="seg" style="gap:8px">
+        ${chk('cPower','动力电缆',S.cPower,false)}
+        ${chk('cEnc','编码器电缆',S.cEnc,false)}
+        ${chk('cBrake','抱闸电缆',S.cBrake&&S.brake,!S.brake,'无抱闸电机不需要抱闸电缆')}
+      </div>
+      <div class="note">接头规格：${c?c.seg:'—'}${large?'；大功率电缆为固定规格':'；柔性等级可选 L 标准 / H 高柔'}</div>
+    </div></div>
+
+    <div class="field"><div class="fl">电缆长度</div><div class="fc">
+      ${segHTML('len', LENS.map(String), String(S.len), {labels:Object.fromEntries(LENS.map(l=>[String(l), l+'m']))})}
+    </div></div>
+
+    <div class="field ${large?'locked':''}">
+      <div class="fl">柔性等级 ${large?'<span class="tag lock">固定</span>':''}</div>
+      <div class="fc">${large
+        ? '<b style="font-size:12.5px">标准（-L）</b><div class="note">大功率电缆（MR-PWCNS / MR-J3ENSCBL）不区分 L/H，拖链场合请选用高柔定制线</div>'
+        : segHTML('flex', ['L','H'], S.flex, {labels:{'L':'L · 标准柔性','H':'H · 高柔（拖链）'}})}
+      </div>
+    </div>
+
+    <div class="field"><div class="fl">附件</div><div class="fc">
+      <div class="seg" style="gap:8px">
+        ${chk('cn1','CN1 端子（MR-J3CN1）',S.cn1,!isA, isA?'脉冲/模拟接口需要 CN1 端子接线':'仅 A 型（脉冲/模拟）需要')}
+        ${chk('bus','SSCNET III/H 电缆',S.bus,!isB, isB?'B 型需光纤总线电缆':'仅 B 型需要')}
+      </div>
+      ${S.bus?`<div class="note" style="margin-top:8px">总线长度：</div>
+      ${segHTML('busLen', BUSLENS.map(String), String(S.busLen), {labels:Object.fromEntries(BUSLENS.map(l=>[String(l), l+'m']))})}`:''}
+    </div></div>`;
+
+  el.querySelectorAll('.chk input').forEach(inp=>{
+    inp.onchange = ()=>{
+      const k = inp.dataset.k;
+      S[k] = inp.checked;
+      ensure(); render();
+    };
+  });
+  bindSegs(el, {
+    len:    v => { S.len = Number(v); render(); },
+    flex:   v => { S.flex = v; render(); },
+    busLen: v => { S.busLen = Number(v); render(); }
+  });
+}
+
+/* ---- 订货清单生成 ---- */
+function buildBOM(){
+  const m = motorSel(); if (!m) return [];
+  const out = [];
+  out.push({role:'放大器', code:ampModel(m),
+    desc:`${fam().label} · ${pw(m.p)} · ${ctrlOf().short} · ${S.volt}${S.volt==='400V'?'（型号尾数 4）':''}`});
+  out.push({role:'电机',   code:motorModel(m),
+    desc:`${S.iner} ${pw(m.p)} · ${m.n}rpm · ${m.T}N·m${S.brake?' · 带抱闸':''}${S.key?' · 带键槽':''} · ${fam().enc.split('（')[0]}`});
+
+  if (S.noCable) return out;
+
+  const c = cableSet(m);
+  if (c){
+    if (S.cPower) out.push({role:'动力', code:c.power, desc:`动力电缆 ${S.len}m · ${c.seg}`});
+    if (S.cEnc)   out.push({role:'编码', code:c.enc,   desc:`编码器电缆 ${S.len}m${S.iner==='中惯量'?' · 大功率接头':''}`});
+    if (S.cBrake && S.brake) out.push({role:'抱闸', code:c.brake, desc:`抱闸电缆 ${S.len}m`});
+  }
+  if (S.cn1) out.push({role:'附件', code:'MR-J3CN1', desc:'CN1 接口端子（A 型脉冲/模拟接线用）'});
+  if (S.bus) out.push({role:'附件', code:`MR-J3BUS${S.busLen}M`, desc:`SSCNET III/H 光纤总线电缆 ${S.busLen}m`});
+  return out;
+}
+
+function renderPreview(){
+  const items = buildBOM();
+  $('preview').innerHTML = items.map(it=>`
+    <div class="prow">
+      <div class="k">${it.role}</div>
+      <div class="v">${it.code}</div>
+    </div>
+    <div class="prow" style="border:0;padding:0 0 6px 46px">
+      <div class="d">${it.desc}</div>
+    </div>`).join('') || '<div class="empty">请完成上方选择</div>';
+
+  const m = motorSel(), sp = $('specs');
+  if (m){
+    sp.style.display = '';
+    sp.innerHTML = `
+      <b>电机参数</b>（${motorModel(m)}）
+      <div class="kv"><span>额定功率 / 额定转速</span><span>${pw(m.p)} / ${m.n} rpm</span></div>
+      <div class="kv"><span>额定转矩（短时最大 ≈3×）</span><span>${m.T} N·m</span></div>
+      <div class="kv"><span>编码器</span><span>${fam().enc.split('（')[0]}</span></div>
+      <div class="kv"><span>电缆接头</span><span>${cableSet(m).seg}</span></div>
+      <div class="kv"><span>配套放大器</span><span>${ampModel(m)}</span></div>`;
+  } else sp.style.display = 'none';
+
+  let w = '';
+  if (S.volt === '400V') w += `<div class="info"><b>400V 机型：</b>放大器与电机型号末尾均为 <b>4</b>（如 MR-J4-70A4 / HG-SR524B），不可与 200V 电机混配。</div>`;
+  if (S.ctrl === 'N') w += `<div class="info"><b>EtherCAT 版本：</b>型号后缀 <b>-N1</b>，需 EtherCAT 主站支持，不能用 CC-Link IE TSN 的参数直接套用。</div>`;
+  if (S.p > 5 && S.iner === '中惯量') w += `<div class="warn"><b>7kW 机型注意：</b>电缆为 MR-PWCNS3 系列，接头与 5kW 以下不同，务必核对电机侧插座型号。</div>`;
+  if (S.key) w += `<div class="info"><b>带键槽（K）：</b>键槽轴配齿轮/联轴器时使用，注意同步选配键。</div>`;
+  $('warnbox').innerHTML = w;
+  $('addBtn').disabled = !items.length;
+}
+
+function renderBOM(){
+  $('bomBody').innerHTML = BOM.map((r,i)=>`
+    <tr>
+      <td style="color:var(--ink3)">${i+1}</td>
+      <td class="code">${r.code}</td>
+      <td class="desc">${r.desc}</td>
+      <td><span class="qty"><button data-q="-1" data-i="${i}">−</button>
+        <input type="text" value="${r.qty}" data-i="${i}">
+        <button data-q="1" data-i="${i}">+</button></span></td>
+      <td><button class="del" data-i="${i}" title="删除">×</button></td>
+    </tr>`).join('');
+  $('bomEmpty').style.display = BOM.length ? 'none' : 'block';
+  $('cnt').textContent = BOM.length + ' 项 · ' + BOM.reduce((s,r)=>s+r.qty,0) + ' 件';
+
+  $('bomBody').querySelectorAll('button[data-q]').forEach(b=>{
+    b.onclick = ()=>{ const i=+b.dataset.i; BOM[i].qty = Math.max(1, BOM[i].qty + (+b.dataset.q)); renderBOM(); };
+  });
+  $('bomBody').querySelectorAll('button.del').forEach(b=>{
+    b.onclick = ()=>{ BOM.splice(+b.dataset.i,1); renderBOM(); };
+  });
+  $('bomBody').querySelectorAll('input[data-i]').forEach(inp=>{
+    inp.onchange = ()=>{ const i=+inp.dataset.i; const v=parseInt(inp.value,10); BOM[i].qty = (isFinite(v)&&v>0)?v:1; renderBOM(); };
+  });
+}
+
+function render(){ renderDrive(); renderMotor(); renderCable(); renderPreview(); }
+
+/* ============================================================
+   7. 交互
+   ============================================================ */
+$('addBtn').onclick = ()=>{
+  const items = buildBOM();
+  if (!items.length) return;
+  items.forEach(it=>{
+    const ex = BOM.find(r=>r.code===it.code);
+    if (ex) ex.qty += 1; else BOM.push({code:it.code, desc:it.desc, qty:1});
+  });
+  renderBOM();
+  toast('已添加 ' + items.length + ' 项到清单');
+};
+$('resetBtn').onclick = ()=>{ S = DEFAULT(); ensure(); render(); };
+$('clearBtn').onclick = ()=>{ if (BOM.length && !confirm('确定清空订货清单？')) return; BOM = []; renderBOM(); };
+$('noCable').onchange = e => { S.noCable = e.target.checked; render(); };
+
+$('copyBtn').onclick = async ()=>{
+  if (!BOM.length) return toast('清单为空');
+  const txt = BOM.map((r,i)=>`${i+1}\t${r.code}\t${r.qty}\t${r.desc}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); toast('已复制到剪贴板'); }
+  catch(e){ toast('复制失败，请手动选择'); }
+};
+$('csvBtn').onclick = ()=>{
+  if (!BOM.length) return toast('清单为空');
+  const rows = [['序号','型号','产品信息','数量']].concat(BOM.map((r,i)=>[i+1,r.code,r.desc,r.qty]));
+  const csv = '\ufeff' + rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download = '三菱伺服订货清单.csv';
+  a.click();
+  toast('已导出 CSV');
+};
+
+let tid;
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(tid); tid = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ============================================================
+   8. 启动
+   ============================================================ */
+$('foot').innerHTML = `<b>选型说明</b>
+<ol>
+<li><b>型号命名：</b>放大器 <code>MR-系列-容量+接口+电压位</code>，电机 <code>HG-系列+容量+电压位+抱闸B+键槽K+后缀</code>。400V 机型在容量后加 <b>4</b>（MR-J4-70A4 / HG-SR524B）；带抱闸加 <b>B</b>；带键槽加 <b>K</b>。</li>
+<li><b>接口：</b>A 型为脉冲/模拟（需 MR-J3CN1 端子）；B 型为 SSCNET III/H 光纤总线；JET/J5 的 G 型为 CC-Link IE TSN，G-N1 为 EtherCAT。</li>
+<li><b>功率范围：</b>本工具覆盖 100W–7kW 的旋转电机（低惯量 HG-KR/KN/KNS、中惯量 HG-SR/SN/SNS）。11kW 以上需配 HG-JR 高惯量电机，请查样本。</li>
+<li><b>电缆规则：</b>≤0.75kW 用 MR-PWS1CBL / MR-J3ENCBL / MR-BKS1CBL（A1 接头，L 标准 H 高柔）；0.5–1.5kW 用 MR-PWCNS4、2–5kW 用 MR-PWCNS5、7kW 用 MR-PWCNS3，编码器统一 MR-J3ENSCBL，抱闸 MR-BKCNS1。</li>
+<li><b>编码器：</b>MR-JE 为 17bit（131072 p/rev），J4 / JET / J5 为 22bit（4194304 p/rev）。绝对值系统需另配电池（如 MR-BAT6V1SET），本工具未计入。</li>
+<li><b>免责：</b>型号由命名规则推导，容量按标准组合匹配；实际下单前请以最新样本、经销商库存型号核对，尤其 JET / J5 若配新型 HK 系列电机，电机侧连接器与 HG 系列不同。</li>
+</ol>`;
+
+S = DEFAULT(); ensure(); render(); renderBOM();
+</script>
+</body>
+</html>

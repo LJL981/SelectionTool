@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html data-page-node-id="dDb0ByTTf6waMTZQovy3Je" lang="zh-CN">
+<head data-page-node-id="zXN55qvuGfcgMtra1SxEjc">
+<meta data-page-node-id="kyduU3yia3ukD2ur5djFxy" charset="UTF-8">
+<meta data-page-node-id="Q1KpPTnikBAuD22UGCbOtN" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="KAArn4eCYHqq4EkDMk1FkI" data-pnid-children="yjWhsE4BmiK8K0WIYkIl2J">汇川 MS1 伺服选型助手 · 电机 / 驱动器 / 线缆</title>
+<style data-page-node-id="mcBLW5PQl1XKQpTBexEPpt" data-pnid-children="NVG88Y9cHOcLlsyeMbrSGH">
+  :root{
+    --bg:#f4f5f7; --panel:#ffffff; --ink:#14181f; --ink2:#4b5563; --ink3:#8b95a1;
+    --line:#e4e7ec; --line2:#eef0f4;
+    --brand:#c8102e; --brand-d:#a30c25; --brand-l:#fdeef0;
+    --navy:#12283f;
+    --warn:#b45309; --warn-bg:#fff7e6; --warn-line:#fbd38d;
+    --ok:#0f6f5c; --ok-bg:#eaf7f3;
+    --err:#b42318;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px -12px rgba(16,24,40,.12);
+    --r:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+    font-size:13.5px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1380px;margin:0 auto;padding:20px 20px 60px}
+
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:46px;height:42px;border-radius:10px;background:linear-gradient(135deg,#c8102e,#8d0a1f);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:10px;letter-spacing:.4px;line-height:1.15;text-align:center}
+  h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.2px}
+  .sub{color:var(--ink3);font-size:12px;margin-top:2px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;color:var(--ink2)}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:16px;align-items:start}
+  @media (max-width:1080px){ .grid{grid-template-columns:1fr} }
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .card+.card{margin-top:14px}
+  .card-h{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line2)}
+  .card-h .dot{width:22px;height:22px;border-radius:7px;background:var(--brand-l);color:var(--brand-d);
+    display:grid;place-items:center;font-size:12px;font-weight:700}
+  .card-h h2{font-size:14px;margin:0;font-weight:650}
+  .card-h .hint{color:var(--ink3);font-size:11.5px;margin-left:auto}
+  .card-b{padding:10px 16px 14px}
+
+  .field{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;align-items:start}
+  .field+.field{border-top:1px dashed var(--line2)}
+  .fl{font-size:12.5px;color:var(--ink2);padding-top:6px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .fc{min-width:0}
+  .field.locked .fl{color:var(--ink3)}
+
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{
+    font:inherit;font-size:12.5px;cursor:pointer;border:1px solid var(--line);
+    background:#fff;color:var(--ink2);border-radius:8px;padding:5px 10px;transition:.13s;
+  }
+  .seg button:hover:not(:disabled){border-color:#c8d2dc;background:#fafbfc;color:var(--ink)}
+  .seg button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .seg button.on:hover:not(:disabled){background:var(--brand-d);border-color:var(--brand-d);color:#fff}
+  .seg button:disabled{opacity:.35;cursor:not-allowed;background:#f7f9fa;text-decoration:line-through}
+  .seg button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+
+  .tag{font-size:10.5px;padding:1px 6px;border-radius:5px;background:var(--brand-l);color:var(--brand-d);font-weight:600}
+  .tag.lock{background:#f1f3f5;color:var(--ink3)}
+  .note{font-size:11px;color:var(--ink3);margin-top:5px}
+  .chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);cursor:pointer;
+       border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:#fff;user-select:none}
+  .chk input{accent-color:var(--brand);margin:0}
+  .chk.dis{opacity:.4;cursor:not-allowed;background:#f7f9fa}
+  .chk.on{border-color:var(--brand);background:var(--brand-l);color:var(--brand-d);font-weight:600}
+
+  .btn{font:inherit;font-size:12.5px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink2);
+    border-radius:8px;padding:7px 13px;transition:.13s;display:inline-flex;align-items:center;gap:6px}
+  .btn:hover{border-color:#c8d2dc;background:#fafbfc}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .btn.primary:hover{background:var(--brand-d);border-color:var(--brand-d)}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--ink3)}
+  .btn.ghost:hover{background:#f4f5f7;color:var(--ink2)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .actions .btn{flex:1;justify-content:center}
+
+  .prow{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line2);align-items:baseline}
+  .prow .k{color:var(--ink3);width:52px;flex:none;font-size:11.5px}
+  .prow .v{font-family:ui-monospace,Consolas,"Courier New",monospace;font-weight:600;letter-spacing:.2px;
+    word-break:break-all;font-size:12.5px;flex:1}
+  .prow .v.none{color:var(--err);font-weight:500;font-family:inherit}
+  .prow .d{color:var(--ink3);font-size:10.5px;width:100%;margin-top:1px}
+
+  .specs{background:#fafbfc;border:1px solid var(--line2);border-radius:8px;padding:9px 11px;margin-top:10px;
+    font-size:11.5px;color:var(--ink2);line-height:1.7}
+  .specs b{color:var(--ink);font-weight:600}
+  .specs .kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #e7eaef;padding:2px 0}
+  .specs .kv:last-child{border-bottom:0}
+  .specs .kv span:last-child{color:var(--ink);font-weight:600;font-family:ui-monospace,Consolas,monospace;font-size:11px}
+
+  .tblwrap{overflow:auto;max-height:420px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-weight:600;color:var(--ink3);font-size:11.5px;padding:8px;border-bottom:1px solid var(--line);
+     position:sticky;top:0;background:#fff;white-space:nowrap;z-index:1}
+  td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-weight:600;white-space:nowrap;font-size:12px}
+  td.desc{color:var(--ink2);font-size:11px;line-height:1.45}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .qty button{border:0;background:#fff;width:20px;height:23px;cursor:pointer;color:var(--ink3);font-size:13px;line-height:1}
+  .qty button:hover{background:#f4f5f7;color:var(--ink)}
+  .qty input{width:30px;border:0;text-align:center;font:inherit;font-size:11.5px;padding:3px 0;color:var(--ink)}
+  .qty input:focus{outline:none;background:var(--brand-l)}
+  .del{border:0;background:transparent;color:var(--ink3);cursor:pointer;font-size:15px;padding:1px 4px;border-radius:6px}
+  .del:hover{background:#fdecea;color:var(--err)}
+  .empty{text-align:center;color:var(--ink3);padding:26px 10px;font-size:12.5px}
+
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn);border-radius:8px;
+        padding:8px 11px;font-size:11.5px;line-height:1.55;margin-top:10px}
+  .info{background:var(--ok-bg);border:1px solid #cbe9e0;color:var(--ok);border-radius:8px;
+        padding:8px 11px;font-size:11.5px;line-height:1.55;margin-top:10px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);background:#14181f;color:#fff;
+    padding:9px 16px;border-radius:9px;font-size:12.5px;opacity:0;pointer-events:none;transition:.22s;z-index:99}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .foot{margin-top:18px;color:var(--ink3);font-size:11px;line-height:1.85;background:#fff;border:1px solid var(--line);
+    border-radius:var(--r);padding:12px 16px}
+  .foot b{color:var(--ink2)}
+  .foot ol{margin:6px 0 0;padding-left:18px}
+  code{font-family:ui-monospace,Consolas,monospace;background:#f4f5f7;padding:0 3px;border-radius:3px;font-size:11px}
+</style>
+</head>
+<body data-page-node-id="Ioc3sMqK7y9EwaP4kAsqyK">
+<div data-page-node-id="b4rQG50PCxQPRZSYvzvxZo" class="wrap">
+  <header data-page-node-id="N4Szy242o6ozbEX4l61b5g">
+    <div data-page-node-id="cPSLJbCC9DoNffofjoHStr" class="brand">
+      <div data-page-node-id="B81mXjyKDsN3BnsgjJ1d36" class="logo" style="background:linear-gradient(135deg,#c8102e,#8d0a1f)"><!--pnid:Q5G6wQ2AsbWDqVJyWEComM-->MS1<br data-page-node-id="CHEOXPD8qGy4jMbm3vcMc3"><!--pnid:EYvWnehoIr2WrsXeTGJ1Vb-->SELECT</div>
+      <div data-page-node-id="959glPFBIb3NHajtnPegi9">
+        <h1 data-page-node-id="Z6ymGlbt8NDfPWV9TEDYrs"><!--pnid:2XHMJDEVmHNHGy06LIapBq-->汇川 MS1 伺服选型助手</h1>
+        <div data-page-node-id="VeMa281O8aK4Nc91Fl8UTz" class="sub"><!--pnid:2A3Ha2WKdpIHdzJ94tvWKc-->惯量 → 编码器 → 抱闸 → 驱动器 → 线缆，型号一次到位</div>
+      </div>
+    </div>
+    <div data-page-node-id="dM6hNjpysqW2rO2fQg955K" class="meta">
+      <span data-page-node-id="CjWM9ZaUD1QP3kalu12rYw" class="pill"><!--pnid:sBIe8BtfDJryyDwxCLjA0x-->数据源：inovance.com/selector 选型库</span>
+      <span data-page-node-id="gVxm21qKc4boH92PCKd689" class="pill"><!--pnid:lDn6qiBqtpbB13zFQQq1jW-->272 个电机型号</span>
+    </div>
+  </header>
+
+  <div data-page-node-id="7Gdlbhm4lcX82jHyTPE1Vh" class="grid">
+    <div data-page-node-id="Dz0fMXhMgxRezUCWFvdVTj">
+      <div data-page-node-id="M09Qc4hqNp5zHpxjigLGce" class="card">
+        <div data-page-node-id="GrpfwykteEHAL42VmprOUa" class="card-h"><div data-page-node-id="4n0TLvQ4qJmpu7UvTvulab" class="dot"><!--pnid:fmodrdfnEh4giw6zKap2ZX-->1</div><h2 data-page-node-id="iw69Nw6fg5kWISaNDtHz2F"><!--pnid:x3f1VDthFOtFqiVxL3p0dh-->电机类别</h2><span data-page-node-id="3LkhSDsFEpfVNjmx8pg53p" class="hint"><!--pnid:Fz1uULRxKgkjbC6ADyoMCk-->惯量类型 → 电压</span></div>
+        <div data-page-node-id="uCmW7036Hk2mlTh1gvFQNN" class="card-b" id="sec-cat"></div>
+      </div>
+      <div data-page-node-id="CFmw89CvZEfGoA9KNr9Fs2" class="card">
+        <div data-page-node-id="SVuuZGAX1aULSp0ANVaUEZ" class="card-h"><div data-page-node-id="73hTamHJEXgmeXq6TqSzfu" class="dot"><!--pnid:370ZWESjIDBc1ts7POlSOh-->2</div><h2 data-page-node-id="I7nhWvnTNTg7y1jxaOxYQY"><!--pnid:YlUvDFVDCgvtVA5w5lzGBy-->电机规格</h2><span data-page-node-id="QyaPJCBSklSo24BOmsLeaD" class="hint"><!--pnid:ySK0xd1wPPJg9cKby4sATf-->框号 → 功率 → 编码器 → 抱闸</span></div>
+        <div data-page-node-id="k6bdiIeVLLqZqzffE2QwFP" class="card-b" id="sec-motor"></div>
+      </div>
+      <div data-page-node-id="0ki1E13whhlo2R8YEKWWfI" class="card">
+        <div data-page-node-id="dh19VpndnLgedoPzDlvGOy" class="card-h"><div data-page-node-id="Ck8ZVCHBQLjl844c0H4bvf" class="dot"><!--pnid:IEa1b6ehMOADdLF0Arf5Yg-->3</div><h2 data-page-node-id="O29WAQnWEfGkVaAwcpTBXy"><!--pnid:YSAdUBcId4WjzeB3TYcMDp-->伺服驱动器</h2><span data-page-node-id="ExelqNTkH8vUlHxJcQIrVH" class="hint"><!--pnid:TRhq7980ql0i26MtEIKxXu-->系列 → 通讯 → 功能安全</span></div>
+        <div data-page-node-id="XGNTRUvyWldTLe7N2Q1xUE" class="card-b" id="sec-drive"></div>
+      </div>
+      <div data-page-node-id="WVTazBzWUbub3wIR8P5Gs1" class="card">
+        <div data-page-node-id="xCZYhsMSQpFsW1GKFhQ2Gl" class="card-h"><div data-page-node-id="H6pccDvw9uUGJ7niInT2er" class="dot"><!--pnid:pox8fAkeFrTVGNUxm9RXCK-->4</div><h2 data-page-node-id="ZD85q18hKhBPlkqpUg3Yjg"><!--pnid:pIb97ojEu4bcpD3zZFR4RS-->线缆</h2><span data-page-node-id="q9Eu07TufPKnWUpgWeAzpY" class="hint"><!--pnid:M3IqOm3l9YQ4uJCn3VdC6R-->按机座与出线方向匹配</span></div>
+        <div data-page-node-id="kEFMxifKC9RFmDG4G7aMs9" class="card-b" id="sec-cable"></div>
+      </div>
+    </div>
+
+    <div data-page-node-id="qrvogOvpFhWYJopVQ5RuqW">
+      <div data-page-node-id="wUTsRh1ltqlQUyS9MeP0EI" class="card">
+        <div data-page-node-id="MoLFMTE7ZLl9ObJX932Dck" class="card-h"><div data-page-node-id="sZlmMS0DM7QczUik0VG9To" class="dot"><!--pnid:czZ24gHCwOAwhqLhCrzfsq-->→</div><h2 data-page-node-id="jzIHQTZodiSML0lNkfnc3O"><!--pnid:HpVyVPigPodhGkyjcTvz1q-->本套型号</h2>
+          <span data-page-node-id="i6XNB5uxJxliZfVauwy7SS" class="hint"><label data-page-node-id="RwoxhEsLtA3Vpnadnr3QwW" style="cursor:pointer; display:flex; align-items:center; gap:5px">
+            <input data-page-node-id="MmqiRYajJg4c7XVJgqyVKX" id="noCable" type="checkbox" style="accent-color:var(--brand)"><!--pnid:CNT6Y4jaz3nZcSafNLlCMS--> 不含线缆</label></span>
+        </div>
+        <div data-page-node-id="KWDiGrBLT0NTz3fXRz1N6p" class="card-b" style="padding:8px 16px 14px">
+          <div data-page-node-id="cSwNiy7mkN0PSvdDjzhCHx" id="preview"></div>
+          <div data-page-node-id="nDJ3BaTyXGof7naC3cEmE7" class="specs" id="specs"></div>
+          <div data-page-node-id="LlpunBQPbuQEffIIcsH2FU" id="warnbox"></div>
+          <div data-page-node-id="JdoYjVe68NTBU8wWl6UalB" class="actions">
+            <button data-page-node-id="OYOz4JgaDIzg35y8rJ7EVW" class="btn primary" id="addBtn"><!--pnid:D7DBzHttqXv8HzmV8B94WC-->添加到清单</button>
+            <button data-page-node-id="zpZhE1JdZpYCx6fyCnSSiZ" class="btn" id="resetBtn"><!--pnid:nRNWphOVSLxsKPcdJqSuDJ-->重置</button>
+          </div>
+        </div>
+      </div>
+
+      <div data-page-node-id="nbSq0wpYvCJonTfOz4fka5" class="card">
+        <div data-page-node-id="J3TCIHCU3gxWRqWgDVBG6C" class="card-h"><div data-page-node-id="ObSOqFgPogJLMGGNORd5Ja" class="dot"><!--pnid:4WR4ChB3t12oVNK4gJIxXn-->≡</div><h2 data-page-node-id="quMDGKO95IVBGcGizdNpia"><!--pnid:wx5dm4pMnR1LWU4AYUOd6I-->选型清单</h2><span data-page-node-id="T7K0EFJILpkVE1kXL5XICx" class="hint" id="cnt"><!--pnid:inJTGS7zCZWPV2bKb7CcXe-->0 项</span></div>
+        <div data-page-node-id="TIHAdG5LCkAEQJ7csGTR7Q" class="card-b" style="padding:8px 12px 14px">
+          <div data-page-node-id="L8eHL9tq3QcYZgp4k3iy7A" class="tblwrap"><table data-page-node-id="qXlnZscq6TbpuGykUE5fes"><thead data-page-node-id="0K9TGJh6UeAag1W4Y6UlHc">
+            <tr data-page-node-id="A1aoqcJYbFVFdTHWJV8i12"><th data-page-node-id="wLFj9TB8aj2KbXRbyuHzC1" style="width:22px"><!--pnid:tH00RsdJostDhZyc91uyub-->#</th><th data-page-node-id="lTQwsUO0IQgmK62zKHWMsF"><!--pnid:a0693XrCf5CQ58CSgxXN7l-->型号</th><th data-page-node-id="rYXUcTU4WVoalWRlp5zb67"><!--pnid:9FD13UO2Fas3wUofOQTvzj-->说明</th><th data-page-node-id="LRZu9q1Q2yepv10Bg2OKLx" style="width:68px"><!--pnid:37aehPPITa8fdt2HsWjJiW-->数量</th><th data-page-node-id="A8ImWQqhV7W4EvyXcQhNjm" style="width:22px"></th></tr>
+          </thead><tbody data-page-node-id="WU5pOEeke1XaX1a6z2vByY" id="bomBody"></tbody></table></div>
+          <div data-page-node-id="dHxMJjIz7U9EIpTvLoig1V" class="empty" id="bomEmpty"><!--pnid:y8zSR9PofZbULVdta1dFs6-->还没有添加任何型号</div>
+          <div data-page-node-id="9fKJ17FuJqmOWF74CahpAS" class="actions">
+            <button data-page-node-id="lMJYSKuyQumCuqbkeQcXIA" class="btn" id="copyBtn"><!--pnid:GCm4tyHMpT2Ud6rXjOifr2-->复制清单</button>
+            <button data-page-node-id="CXiWWNGKG4Z7jGE6O412Yc" class="btn" id="csvBtn"><!--pnid:ObJ0QbiPhbMkEpBbZygcIZ-->导出 CSV</button>
+            <button data-page-node-id="qpl1PFfe4gSBqkkMNgY3gb" class="btn ghost" id="clearBtn"><!--pnid:emkrChRyLrnSz0sXHzeX1w-->清空</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div data-page-node-id="iXVFRKu7346e6uHkIgx1s1" class="foot" id="foot"></div>
+</div>
+<div data-page-node-id="MORbd17rlejsW1VMeLLQ1X" class="toast" id="toast"></div>
+
+<script data-page-node-id="pEuWfaiZvdo9ZOq0ZyLQc4" data-pnid-children="SAhtupBTb7owa6nKZ9foiE">
+/* ============================================================
+   目录：来源 inovance.com/selector-api/front/selectCondition/queryProduct
+   字段：n 型号 / h 惯量类别 / f 法兰框号 / kw 功率 / nr 额定转速 / nm 最大转速
+        tr 额定扭矩 / tm 最大扭矩 / j 转动惯量 / v 电压 / e 编码器代号
+        b 抱闸 1=带 / st 结构代号 / d 配套驱动器
+   ============================================================ */
+const CAT = [{"n":"MS1H1-05B30CB-A330R","h":"H1","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.018,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H1-05B30CB-A332R","h":"H1","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.0208,"v":220,"e":"A3","b":1,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H1-05B30CB-A630R","h":"H1","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.018,"v":220,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS1R6I","k":"SV680"},{"m":"SV680PS1R6I","k":"SV680"}]},{"n":"MS1H1-05B30CB-A632R","h":"H1","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.0208,"v":220,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS1R6I","k":"SV680"},{"m":"SV680PS1R6I","k":"SV680"}]},{"n":"MS1H1-05B30CB-S630R","h":"H1","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.018,"v":220,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS1R6S","k":"SV680"},{"m":"SV680NS1R6S","k":"SV680"}]},{"n":"MS1H1-05B30CB-S632R","h":"H1","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.0208,"v":220,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS1R6S","k":"SV680"},{"m":"SV680NS1R6S","k":"SV680"}]},{"n":"MS1H1-05B30CB-T330R","h":"H1","f":40,"kw":0.05,"nr":3000,"nm":6000.0,"tr":0.16,"tm":0.56,"j":0.018,"v":220,"e":"T3","b":0,"st":"B","d":[{"m":"SV630PS1R6I","k":"SV630"},{"m":"SV630NS1R6I","k":"SV630"}]},{"n":"MS1H1-05B30CB-T332R","h":"H1","f":40,"kw":0.05,"nr":3000,"nm":6000.0,"tr":0.16,"tm":0.56,"j":0.0208,"v":220,"e":"T3","b":1,"st":"B","d":[{"m":"SV630PS1R6I","k":"SV630"},{"m":"SV630NS1R6I","k":"SV630"}]},{"n":"MS1H1-10B30CB-A330R","h":"H1","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.0316,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H1-10B30CB-A332R","h":"H1","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.0345,"v":220,"e":"A3","b":1,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H1-10B30CB-A630R","h":"H1","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.0316,"v":220,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS1R6I","k":"SV680"},{"m":"SV680PS1R6I","k":"SV680"}]},{"n":"MS1H1-10B30CB-A632R","h":"H1","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.0345,"v":220,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS1R6I","k":"SV680"},{"m":"SV680PS1R6I","k":"SV680"}]},{"n":"MS1H1-10B30CB-S630R","h":"H1","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.0316,"v":220,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS1R6S","k":"SV680"},{"m":"SV680NS1R6S","k":"SV680"}]},{"n":"MS1H1-10B30CB-S632R","h":"H1","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.0345,"v":220,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS1R6S","k":"SV680"},{"m":"SV680NS1R6S","k":"SV680"}]},{"n":"MS1H1-10B30CB-T330R","h":"H1","f":40,"kw":0.1,"nr":3000,"nm":6000.0,"tr":0.32,"tm":1.12,"j":0.0316,"v":220,"e":"T3","b":0,"st":"B","d":[{"m":"SV630PS1R6I","k":"SV630"},{"m":"SV630NS1R6I","k":"SV630"}]},{"n":"MS1H1-10B30CB-T332R","h":"H1","f":40,"kw":0.1,"nr":3000,"nm":6000.0,"tr":0.32,"tm":1.12,"j":0.0345,"v":220,"e":"T3","b":1,"st":"B","d":[{"m":"SV630PS1R6I","k":"SV630"},{"m":"SV630NS1R6I","k":"SV630"}]},{"n":"MS1H1-20B30CB-A331R","h":"H1","f":60,"kw":0.2,"nr":3000,"nm":7000.0,"tr":0.64,"tm":2.24,"j":0.094,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H1-20B30CB-A334R","h":"H1","f":60,"kw":0.2,"nr":3000,"nm":7000.0,"tr":0.64,"tm":2.24,"j":0.106,"v":220,"e":"A3","b":1,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H1-40B30CB-A331R","h":"H1","f":60,"kw":0.4,"nr":3000,"nm":7000.0,"tr":1.27,"tm":4.45,"j":0.145,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV660FS2R8I","k":"SV660"},{"m":"SV660CS2R8I","k":"SV660"},{"m":"SV670CS2R8I","k":"SV670"},{"m":"SV660NS2R8I-FS","k":"SV660"},{"m":"SV660NS2R8I","k":"SV660"},{"m":"SV670AS2R8I","k":"SV670"},{"m":"SV660AS2R8I","k":"SV660"},{"m":"SV670NS2R8I","k":"SV670"},{"m":"SV660FS2R8I-FS","k":"SV660"},{"m":"SV670PS2R8I-FS","k":"SV670"},{"m":"SV660PS2R8I","k":"SV660"},{"m":"SV670PS2R8I","k":"SV670"},{"m":"SV670NS2R8I-FS","k":"SV670"},{"m":"SV670CS2R8I-FS","k":"SV670"}]},{"n":"MS1H1-40B30CB-A334R","h":"H1","f":60,"kw":0.4,"nr":3000,"nm":7000.0,"tr":1.27,"tm":4.45,"j":0.157,"v":220,"e":"A3","b":1,"st":"B","d":[{"m":"SV660FS2R8I","k":"SV660"},{"m":"SV660CS2R8I","k":"SV660"},{"m":"SV670CS2R8I","k":"SV670"},{"m":"SV660NS2R8I-FS","k":"SV660"},{"m":"SV660NS2R8I","k":"SV660"},{"m":"SV670AS2R8I","k":"SV670"},{"m":"SV660AS2R8I","k":"SV660"},{"m":"SV670NS2R8I","k":"SV670"},{"m":"SV660FS2R8I-FS","k":"SV660"},{"m":"SV670PS2R8I-FS","k":"SV670"},{"m":"SV660PS2R8I","k":"SV660"},{"m":"SV670PS2R8I","k":"SV670"},{"m":"SV670NS2R8I-FS","k":"SV670"},{"m":"SV670CS2R8I-FS","k":"SV670"}]},{"n":"MS1H1-55B30CB-A331R","h":"H1","f":80,"kw":0.55,"nr":3000,"nm":7000.0,"tr":1.75,"tm":6.13,"j":0.55,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV670CS5R5I","k":"SV670"},{"m":"SV660FS5R5I","k":"SV660"},{"m":"SV660CS5R5I","k":"SV660"},{"m":"SV660FS5R5I-FS","k":"SV660"},{"m":"SV670AS5R5I","k":"SV670"},{"m":"SV670PS5R5I-FS","k":"SV670"},{"m":"SV670NS5R5I","k":"SV670"},{"m":"SV670CS5R5I-FS","k":"SV670"},{"m":"SV660AS5R5I","k":"SV660"},{"m":"SV660NS5R5I","k":"SV660"},{"m":"SV670NS5R5I-FS","k":"SV670"},{"m":"SV670PS5R5I","k":"SV670"},{"m":"SV660PS5R5I","k":"SV660"},{"m":"SV660NS5R5I-FS","k":"SV660"}]},{"n":"MS1H1-75B30CB-A331R","h":"H1","f":80,"kw":0.75,"nr":3000,"nm":7000.0,"tr":2.39,"tm":8.36,"j":0.68,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV670CS5R5I","k":"SV670"},{"m":"SV660FS5R5I","k":"SV660"},{"m":"SV660CS5R5I","k":"SV660"},{"m":"SV660FS5R5I-FS","k":"SV660"},{"m":"SV670AS5R5I","k":"SV670"},{"m":"SV670PS5R5I-FS","k":"SV670"},{"m":"SV670NS5R5I","k":"SV670"},{"m":"SV670CS5R5I-FS","k":"SV670"},{"m":"SV660AS5R5I","k":"SV660"},{"m":"SV660NS5R5I","k":"SV660"},{"m":"SV670NS5R5I-FS","k":"SV670"},{"m":"SV670PS5R5I","k":"SV670"},{"m":"SV660PS5R5I","k":"SV660"},{"m":"SV660NS5R5I-FS","k":"SV660"}]},{"n":"MS1H1-75B30CB-A334R","h":"H1","f":80,"kw":0.75,"nr":3000,"nm":7000.0,"tr":2.39,"tm":8.36,"j":0.71,"v":220,"e":"A3","b":1,"st":"B","d":[{"m":"SV670CS5R5I","k":"SV670"},{"m":"SV660FS5R5I","k":"SV660"},{"m":"SV660CS5R5I","k":"SV660"},{"m":"SV660FS5R5I-FS","k":"SV660"},{"m":"SV670AS5R5I","k":"SV670"},{"m":"SV670PS5R5I-FS","k":"SV670"},{"m":"SV670NS5R5I","k":"SV670"},{"m":"SV670CS5R5I-FS","k":"SV670"},{"m":"SV660AS5R5I","k":"SV660"},{"m":"SV660NS5R5I","k":"SV660"},{"m":"SV670NS5R5I-FS","k":"SV670"},{"m":"SV670PS5R5I","k":"SV670"},{"m":"SV660PS5R5I","k":"SV660"},{"m":"SV660NS5R5I-FS","k":"SV660"}]},{"n":"MS1H1-10C30CB-A331R","h":"H1","f":80,"kw":1.0,"nr":3000,"nm":7000.0,"tr":3.18,"tm":11.13,"j":0.82,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670PS7R6I","k":"SV670"},{"m":"SV660FS7R6I","k":"SV660"},{"m":"SV660PS7R6I","k":"SV660"},{"m":"SV670CS7R6I-FS","k":"SV670"},{"m":"SV670CS7R6I","k":"SV670"},{"m":"SV660CS7R6I","k":"SV660"},{"m":"SV670PS7R6I-FS","k":"SV670"},{"m":"SV670NS7R6I","k":"SV670"},{"m":"SV660FS7R6I-FS","k":"SV660"},{"m":"SV670AS7R6I","k":"SV670"},{"m":"SV660AS7R6I","k":"SV660"},{"m":"SV660NS7R6I","k":"SV660"},{"m":"SV660NS7R6I-FS","k":"SV660"},{"m":"SV670NS7R6I-FS","k":"SV670"}]},{"n":"MS1H1-10C30CB-A334R","h":"H1","f":80,"kw":1.0,"nr":3000,"nm":7000.0,"tr":3.18,"tm":11.13,"j":0.87,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670PS7R6I","k":"SV670"},{"m":"SV660FS7R6I","k":"SV660"},{"m":"SV660PS7R6I","k":"SV660"},{"m":"SV670CS7R6I-FS","k":"SV670"},{"m":"SV670CS7R6I","k":"SV670"},{"m":"SV660CS7R6I","k":"SV660"},{"m":"SV670PS7R6I-FS","k":"SV670"},{"m":"SV670NS7R6I","k":"SV670"},{"m":"SV660FS7R6I-FS","k":"SV660"},{"m":"SV670AS7R6I","k":"SV670"},{"m":"SV660AS7R6I","k":"SV660"},{"m":"SV660NS7R6I","k":"SV660"},{"m":"SV660NS7R6I-FS","k":"SV660"},{"m":"SV670NS7R6I-FS","k":"SV670"}]},{"n":"MS1H2-10C30CB-A331R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":1.78,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670PS7R6I","k":"SV670"},{"m":"SV660FS7R6I","k":"SV660"},{"m":"SV660PS7R6I","k":"SV660"},{"m":"SV670CS7R6I-FS","k":"SV670"},{"m":"SV670CS7R6I","k":"SV670"},{"m":"SV660CS7R6I","k":"SV660"},{"m":"SV670PS7R6I-FS","k":"SV670"},{"m":"SV670NS7R6I","k":"SV670"},{"m":"SV660FS7R6I-FS","k":"SV660"},{"m":"SV670AS7R6I","k":"SV670"},{"m":"SV660AS7R6I","k":"SV660"},{"m":"SV660NS7R6I","k":"SV660"},{"m":"SV660NS7R6I-FS","k":"SV660"},{"m":"SV670NS7R6I-FS","k":"SV670"}]},{"n":"MS1H2-10C30CD-A331R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":1.78,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV670AT3R5I","k":"SV670"},{"m":"SV660PT3R5I","k":"SV660"},{"m":"SV660NT3R5I-FS","k":"SV660"},{"m":"SV670CT3R5I","k":"SV670"},{"m":"SV660CT3R5I","k":"SV660"},{"m":"SV670PT3R5I","k":"SV670"},{"m":"SV670NT3R5I-FS","k":"SV670"},{"m":"SV660FT3R5I-FS","k":"SV660"},{"m":"SV660NT3R5I","k":"SV660"},{"m":"SV660FT3R5I","k":"SV660"},{"m":"SV670NT3R5I","k":"SV670"},{"m":"SV670CT3R5I-FS","k":"SV670"},{"m":"SV660AT3R5I","k":"SV660"},{"m":"SV670PT3R5I-FS","k":"SV670"}]},{"n":"MS1H2-10C30CB-A334R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":2.6,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670PS7R6I","k":"SV670"},{"m":"SV660FS7R6I","k":"SV660"},{"m":"SV660PS7R6I","k":"SV660"},{"m":"SV670CS7R6I-FS","k":"SV670"},{"m":"SV670CS7R6I","k":"SV670"},{"m":"SV660CS7R6I","k":"SV660"},{"m":"SV670PS7R6I-FS","k":"SV670"},{"m":"SV670NS7R6I","k":"SV670"},{"m":"SV660FS7R6I-FS","k":"SV660"},{"m":"SV670AS7R6I","k":"SV670"},{"m":"SV660AS7R6I","k":"SV660"},{"m":"SV660NS7R6I","k":"SV660"},{"m":"SV660NS7R6I-FS","k":"SV660"},{"m":"SV670NS7R6I-FS","k":"SV670"}]},{"n":"MS1H2-10C30CD-A334R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":2.6,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV670AT3R5I","k":"SV670"},{"m":"SV660PT3R5I","k":"SV660"},{"m":"SV660NT3R5I-FS","k":"SV660"},{"m":"SV670CT3R5I","k":"SV670"},{"m":"SV660CT3R5I","k":"SV660"},{"m":"SV670PT3R5I","k":"SV670"},{"m":"SV670NT3R5I-FS","k":"SV670"},{"m":"SV660FT3R5I-FS","k":"SV660"},{"m":"SV660NT3R5I","k":"SV660"},{"m":"SV660FT3R5I","k":"SV660"},{"m":"SV670NT3R5I","k":"SV670"},{"m":"SV670CT3R5I-FS","k":"SV670"},{"m":"SV660AT3R5I","k":"SV660"},{"m":"SV670PT3R5I-FS","k":"SV670"}]},{"n":"MS1H2-10C30CB-A631R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":1.78,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680PS7R6I","k":"SV680"},{"m":"SV680NS7R6I","k":"SV680"}]},{"n":"MS1H2-10C30CD-A631R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":1.78,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680NT3R5I","k":"SV680"},{"m":"SV680PT3R5I","k":"SV680"}]},{"n":"MS1H2-10C30CB-A634R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":2.6,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680PS7R6I","k":"SV680"},{"m":"SV680NS7R6I","k":"SV680"}]},{"n":"MS1H2-10C30CD-A634R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":2.6,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680NT3R5I","k":"SV680"},{"m":"SV680PT3R5I","k":"SV680"}]},{"n":"MS1H2-10C30CB-S631R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":1.78,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS7R6S","k":"SV680"},{"m":"SV680NS7R6S","k":"SV680"}]},{"n":"MS1H2-10C30CD-S631R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":1.78,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT3R5S","k":"SV680"},{"m":"SV680NT3R5S","k":"SV680"}]},{"n":"MS1H2-10C30CB-S634R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":2.6,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS7R6S","k":"SV680"},{"m":"SV680NS7R6S","k":"SV680"}]},{"n":"MS1H2-10C30CD-S634R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":9.54,"j":2.6,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT3R5S","k":"SV680"},{"m":"SV680NT3R5S","k":"SV680"}]},{"n":"MS1H2-10C30CB-T331R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":5000.0,"tr":3.18,"tm":9.54,"j":1.78,"v":380,"e":"T3","b":0,"st":"B","d":[{"m":"SV630PS7R6I","k":"SV630"},{"m":"SV630NS7R6I","k":"SV630"}]},{"n":"MS1H2-10C30CD-T331R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":5000.0,"tr":3.18,"tm":9.54,"j":1.78,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630PT3R5I","k":"SV630"},{"m":"SV630NT3R5I","k":"SV630"}]},{"n":"MS1H2-10C30CB-T334R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":5000.0,"tr":3.18,"tm":9.54,"j":2.6,"v":380,"e":"T3","b":1,"st":"B","d":[{"m":"SV630PS7R6I","k":"SV630"},{"m":"SV630NS7R6I","k":"SV630"}]},{"n":"MS1H2-10C30CD-T334R","h":"H2","f":100,"kw":1.0,"nr":3000,"nm":5000.0,"tr":3.18,"tm":9.54,"j":2.6,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630PT3R5I","k":"SV630"},{"m":"SV630NT3R5I","k":"SV630"}]},{"n":"MS1H2-15C30CB-A331R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":2.35,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670NS012I-FS","k":"SV670"},{"m":"SV660FS012I-FS","k":"SV660"},{"m":"SV670CS012I-FS","k":"SV670"},{"m":"SV660NS012I","k":"SV660"},{"m":"SV670NS012I","k":"SV670"},{"m":"SV660AS012I","k":"SV660"},{"m":"SV670PS012I-FS","k":"SV670"},{"m":"SV660FS012I","k":"SV660"},{"m":"SV670AS012I","k":"SV670"},{"m":"SV670CS012I","k":"SV670"},{"m":"SV660CS012I","k":"SV660"},{"m":"SV660NS012I-FS","k":"SV660"},{"m":"SV670PS012I","k":"SV670"},{"m":"SV660PS012I","k":"SV660"}]},{"n":"MS1H2-15C30CD-A331R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":2.35,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV670AT5R4I","k":"SV670"},{"m":"SV670NT5R4I","k":"SV670"},{"m":"SV670CT5R4I-FS","k":"SV670"},{"m":"SV670NT5R4I-FS","k":"SV670"},{"m":"SV660CT5R4I","k":"SV660"},{"m":"SV670PT5R4I","k":"SV670"},{"m":"SV660PT5R4I","k":"SV660"},{"m":"SV660NT5R4I-FS","k":"SV660"},{"m":"SV670PT5R4I-FS","k":"SV670"},{"m":"SV670CT5R4I","k":"SV670"},{"m":"SV660FT5R4I","k":"SV660"},{"m":"SV660FT5R4I-FS","k":"SV660"},{"m":"SV660NT5R4I","k":"SV660"},{"m":"SV660AT5R4I","k":"SV660"}]},{"n":"MS1H2-15C30CB-A334R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":3.17,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670NS012I-FS","k":"SV670"},{"m":"SV660FS012I-FS","k":"SV660"},{"m":"SV670CS012I-FS","k":"SV670"},{"m":"SV660NS012I","k":"SV660"},{"m":"SV670NS012I","k":"SV670"},{"m":"SV660AS012I","k":"SV660"},{"m":"SV670PS012I-FS","k":"SV670"},{"m":"SV660FS012I","k":"SV660"},{"m":"SV670AS012I","k":"SV670"},{"m":"SV670CS012I","k":"SV670"},{"m":"SV660CS012I","k":"SV660"},{"m":"SV660NS012I-FS","k":"SV660"},{"m":"SV670PS012I","k":"SV670"},{"m":"SV660PS012I","k":"SV660"}]},{"n":"MS1H2-15C30CD-A334R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":3.17,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV670AT5R4I","k":"SV670"},{"m":"SV670NT5R4I","k":"SV670"},{"m":"SV670CT5R4I-FS","k":"SV670"},{"m":"SV670NT5R4I-FS","k":"SV670"},{"m":"SV660CT5R4I","k":"SV660"},{"m":"SV670PT5R4I","k":"SV670"},{"m":"SV660PT5R4I","k":"SV660"},{"m":"SV660NT5R4I-FS","k":"SV660"},{"m":"SV670PT5R4I-FS","k":"SV670"},{"m":"SV670CT5R4I","k":"SV670"},{"m":"SV660FT5R4I","k":"SV660"},{"m":"SV660FT5R4I-FS","k":"SV660"},{"m":"SV660NT5R4I","k":"SV660"},{"m":"SV660AT5R4I","k":"SV660"}]},{"n":"MS1H2-15C30CB-A631R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":2.35,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS012I","k":"SV680"},{"m":"SV680PS012I","k":"SV680"}]},{"n":"MS1H2-15C30CD-A631R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":2.35,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680NT5R4I","k":"SV680"},{"m":"SV680PT5R4I","k":"SV680"}]},{"n":"MS1H2-15C30CB-A634R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":3.17,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS012I","k":"SV680"},{"m":"SV680PS012I","k":"SV680"}]},{"n":"MS1H2-15C30CD-A634R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":3.17,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680NT5R4I","k":"SV680"},{"m":"SV680PT5R4I","k":"SV680"}]},{"n":"MS1H2-15C30CB-S631R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":2.35,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680NS012S","k":"SV680"},{"m":"SV680PS012S","k":"SV680"}]},{"n":"MS1H2-15C30CD-S631R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":2.35,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT5R4S","k":"SV680"},{"m":"SV680NT5R4S","k":"SV680"}]},{"n":"MS1H2-15C30CB-S634R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":3.17,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680NS012S","k":"SV680"},{"m":"SV680PS012S","k":"SV680"}]},{"n":"MS1H2-15C30CD-S634R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":6000.0,"tr":4.9,"tm":14.7,"j":3.17,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT5R4S","k":"SV680"},{"m":"SV680NT5R4S","k":"SV680"}]},{"n":"MS1H2-15C30CB-T331R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":5000.0,"tr":4.9,"tm":14.7,"j":2.35,"v":380,"e":"T3","b":0,"st":"B","d":[{"m":"SV630NS012I","k":"SV630"},{"m":"SV630PS012I","k":"SV630"}]},{"n":"MS1H2-15C30CD-T331R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":5000.0,"tr":4.9,"tm":14.7,"j":2.35,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630PT5R4I","k":"SV630"},{"m":"SV630NT5R4I","k":"SV630"}]},{"n":"MS1H2-15C30CB-T334R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":5000.0,"tr":4.9,"tm":14.7,"j":3.17,"v":380,"e":"T3","b":1,"st":"B","d":[{"m":"SV630NS012I","k":"SV630"},{"m":"SV630PS012I","k":"SV630"}]},{"n":"MS1H2-15C30CD-T334R","h":"H2","f":100,"kw":1.5,"nr":3000,"nm":5000.0,"tr":4.9,"tm":14.7,"j":3.17,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630PT5R4I","k":"SV630"},{"m":"SV630NT5R4I","k":"SV630"}]},{"n":"MS1H2-20C30CB-A331R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":2.92,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670CS018I","k":"SV670"},{"m":"SV660AS012I","k":"SV660"},{"m":"SV670PS018I-FS","k":"SV670"},{"m":"SV670NS018I","k":"SV670"},{"m":"SV670AS018I","k":"SV670"},{"m":"SV670PS018I","k":"SV670"},{"m":"SV670CS018I-FS","k":"SV670"},{"m":"SV660CS012I","k":"SV660"},{"m":"SV670NS018I-FS","k":"SV670"},{"m":"SV660PS012I","k":"SV660"}]},{"n":"MS1H2-20C30CD-A331R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":2.92,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV670PT8R4I-FS","k":"SV670"},{"m":"SV670NT8R4I","k":"SV670"},{"m":"SV660NT8R4I","k":"SV660"},{"m":"SV660PT8R4I","k":"SV660"},{"m":"SV670NT8R4I-FS","k":"SV670"},{"m":"SV670CT8R4I-FS","k":"SV670"},{"m":"SV670CT8R4I","k":"SV670"},{"m":"SV660FT8R4I","k":"SV660"},{"m":"SV670PT8R4I","k":"SV670"},{"m":"SV660NT8R4I-FS","k":"SV660"},{"m":"SV660CT8R4I","k":"SV660"},{"m":"SV660FT8R4I-FS","k":"SV660"},{"m":"SV670AT8R4I","k":"SV670"},{"m":"SV660AT8R4I","k":"SV660"}]},{"n":"MS1H2-20C30CB-A334R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":3.74,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670CS018I","k":"SV670"},{"m":"SV660AS012I","k":"SV660"},{"m":"SV670PS018I-FS","k":"SV670"},{"m":"SV670NS018I","k":"SV670"},{"m":"SV670AS018I","k":"SV670"},{"m":"SV670PS018I","k":"SV670"},{"m":"SV670CS018I-FS","k":"SV670"},{"m":"SV660CS012I","k":"SV660"},{"m":"SV670NS018I-FS","k":"SV670"},{"m":"SV660PS012I","k":"SV660"}]},{"n":"MS1H2-20C30CD-A334R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":3.74,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV670PT8R4I-FS","k":"SV670"},{"m":"SV670NT8R4I","k":"SV670"},{"m":"SV660NT8R4I","k":"SV660"},{"m":"SV660PT8R4I","k":"SV660"},{"m":"SV670NT8R4I-FS","k":"SV670"},{"m":"SV670CT8R4I-FS","k":"SV670"},{"m":"SV670CT8R4I","k":"SV670"},{"m":"SV660FT8R4I","k":"SV660"},{"m":"SV670PT8R4I","k":"SV670"},{"m":"SV660NT8R4I-FS","k":"SV660"},{"m":"SV660CT8R4I","k":"SV660"},{"m":"SV660FT8R4I-FS","k":"SV660"},{"m":"SV670AT8R4I","k":"SV670"},{"m":"SV660AT8R4I","k":"SV660"}]},{"n":"MS1H2-20C30CB-A631R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":2.92,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS018I","k":"SV680"},{"m":"SV680PS018I","k":"SV680"}]},{"n":"MS1H2-20C30CD-A631R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":2.92,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680PT8R4I","k":"SV680"},{"m":"SV680NT8R4I","k":"SV680"}]},{"n":"MS1H2-20C30CB-A634R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":3.74,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS018I","k":"SV680"},{"m":"SV680PS018I","k":"SV680"}]},{"n":"MS1H2-20C30CD-A634R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":3.74,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680PT8R4I","k":"SV680"},{"m":"SV680NT8R4I","k":"SV680"}]},{"n":"MS1H2-20C30CB-S631R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":2.92,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS018S","k":"SV680"},{"m":"SV680NS018S","k":"SV680"}]},{"n":"MS1H2-20C30CD-S631R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":2.92,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT8R4S","k":"SV680"},{"m":"SV680NT8R4S","k":"SV680"}]},{"n":"MS1H2-20C30CB-S634R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":3.74,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS018S","k":"SV680"},{"m":"SV680NS018S","k":"SV680"}]},{"n":"MS1H2-20C30CD-S634R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":6000.0,"tr":6.36,"tm":19.1,"j":3.74,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT8R4S","k":"SV680"},{"m":"SV680NT8R4S","k":"SV680"}]},{"n":"MS1H2-20C30CB-T331R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":5000.0,"tr":6.36,"tm":19.1,"j":2.92,"v":380,"e":"T3","b":0,"st":"B","d":[{"m":"SV630NS012I","k":"SV630"},{"m":"SV630PS012I","k":"SV630"}]},{"n":"MS1H2-20C30CD-T331R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":5000.0,"tr":6.36,"tm":19.1,"j":2.92,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630PT8R4I","k":"SV630"},{"m":"SV630NT8R4I","k":"SV630"}]},{"n":"MS1H2-20C30CB-T334R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":5000.0,"tr":6.36,"tm":19.1,"j":3.74,"v":380,"e":"T3","b":1,"st":"B","d":[{"m":"SV630NS012I","k":"SV630"},{"m":"SV630PS012I","k":"SV630"}]},{"n":"MS1H2-20C30CD-T334R","h":"H2","f":100,"kw":2.0,"nr":3000,"nm":5000.0,"tr":6.36,"tm":19.1,"j":3.74,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630PT8R4I","k":"SV630"},{"m":"SV630NT8R4I","k":"SV630"}]},{"n":"MS1H2-25C30CB-A331R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":3.49,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670PS022I","k":"SV670"},{"m":"SV670CS022I-FS","k":"SV670"},{"m":"SV670PS022I-FS","k":"SV670"},{"m":"SV670NS022I","k":"SV670"},{"m":"SV670AS022I","k":"SV670"},{"m":"SV670NS022I-FS","k":"SV670"},{"m":"SV670CS022I","k":"SV670"}]},{"n":"MS1H2-25C30CD-A331R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":3.49,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV660NT012I-FS","k":"SV660"},{"m":"SV660CT012I","k":"SV660"},{"m":"SV670NT012I-FS","k":"SV670"},{"m":"SV670CT012I-FS","k":"SV670"},{"m":"SV660FT012I","k":"SV660"},{"m":"SV660FT012I-FS","k":"SV660"},{"m":"SV660PT012I","k":"SV660"},{"m":"SV670CT012I","k":"SV670"},{"m":"SV670PT012I","k":"SV670"},{"m":"SV670PT012I-FS","k":"SV670"},{"m":"SV660AT012I","k":"SV660"},{"m":"SV670NT012I","k":"SV670"},{"m":"SV660NT012I","k":"SV660"},{"m":"SV670AT012I","k":"SV670"}]},{"n":"MS1H2-25C30CB-A334R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":4.3,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670PS022I","k":"SV670"},{"m":"SV670CS022I-FS","k":"SV670"},{"m":"SV670PS022I-FS","k":"SV670"},{"m":"SV670NS022I","k":"SV670"},{"m":"SV670AS022I","k":"SV670"},{"m":"SV670NS022I-FS","k":"SV670"},{"m":"SV670CS022I","k":"SV670"}]},{"n":"MS1H2-25C30CD-A334R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":4.3,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV660NT012I-FS","k":"SV660"},{"m":"SV660CT012I","k":"SV660"},{"m":"SV670NT012I-FS","k":"SV670"},{"m":"SV670CT012I-FS","k":"SV670"},{"m":"SV660FT012I","k":"SV660"},{"m":"SV660FT012I-FS","k":"SV660"},{"m":"SV660PT012I","k":"SV660"},{"m":"SV670CT012I","k":"SV670"},{"m":"SV670PT012I","k":"SV670"},{"m":"SV670PT012I-FS","k":"SV670"},{"m":"SV660AT012I","k":"SV660"},{"m":"SV670NT012I","k":"SV670"},{"m":"SV660NT012I","k":"SV660"},{"m":"SV670AT012I","k":"SV670"}]},{"n":"MS1H2-25C30CB-A631R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":3.49,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS022I","k":"SV680"},{"m":"SV680PS022I","k":"SV680"}]},{"n":"MS1H2-25C30CD-A631R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":3.49,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680NT012I","k":"SV680"},{"m":"SV680PT012I","k":"SV680"}]},{"n":"MS1H2-25C30CB-A634R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":4.3,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS022I","k":"SV680"},{"m":"SV680PS022I","k":"SV680"}]},{"n":"MS1H2-25C30CD-A634R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":4.3,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680NT012I","k":"SV680"},{"m":"SV680PT012I","k":"SV680"}]},{"n":"MS1H2-25C30CB-S631R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":3.49,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680NS022S","k":"SV680"},{"m":"SV680PS022S","k":"SV680"}]},{"n":"MS1H2-25C30CD-S631R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":3.49,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT012S","k":"SV680"},{"m":"SV680NT012S","k":"SV680"}]},{"n":"MS1H2-25C30CB-S634R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":4.3,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680NS022S","k":"SV680"},{"m":"SV680PS022S","k":"SV680"}]},{"n":"MS1H2-25C30CD-S634R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":6000.0,"tr":7.96,"tm":23.9,"j":4.3,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT012S","k":"SV680"},{"m":"SV680NT012S","k":"SV680"}]},{"n":"MS1H2-25C30CD-T331R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":5000.0,"tr":7.96,"tm":23.9,"j":3.49,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630NT012I","k":"SV630"},{"m":"SV630PT012I","k":"SV630"}]},{"n":"MS1H2-25C30CD-T334R","h":"H2","f":100,"kw":2.5,"nr":3000,"nm":5000.0,"tr":7.96,"tm":23.9,"j":4.3,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630NT012I","k":"SV630"},{"m":"SV630PT012I","k":"SV630"}]},{"n":"MS1H2-30C30CB-A331R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":24.5,"j":6.4,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670PS022I","k":"SV670"},{"m":"SV670CS022I-FS","k":"SV670"},{"m":"SV670PS022I-FS","k":"SV670"},{"m":"SV670NS022I","k":"SV670"},{"m":"SV670AS022I","k":"SV670"},{"m":"SV670NS022I-FS","k":"SV670"},{"m":"SV670CS022I","k":"SV670"}]},{"n":"MS1H2-30C30CD-A331R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":29.4,"j":6.4,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV660NT012I-FS","k":"SV660"},{"m":"SV660CT012I","k":"SV660"},{"m":"SV670NT012I-FS","k":"SV670"},{"m":"SV670CT012I-FS","k":"SV670"},{"m":"SV660FT012I","k":"SV660"},{"m":"SV660FT012I-FS","k":"SV660"},{"m":"SV660PT012I","k":"SV660"},{"m":"SV670CT012I","k":"SV670"},{"m":"SV670PT012I","k":"SV670"},{"m":"SV670PT012I-FS","k":"SV670"},{"m":"SV660AT012I","k":"SV660"},{"m":"SV670NT012I","k":"SV670"},{"m":"SV660NT012I","k":"SV660"},{"m":"SV670AT012I","k":"SV670"}]},{"n":"MS1H2-30C30CB-A334R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":24.5,"j":9.38,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670PS022I","k":"SV670"},{"m":"SV670CS022I-FS","k":"SV670"},{"m":"SV670PS022I-FS","k":"SV670"},{"m":"SV670NS022I","k":"SV670"},{"m":"SV670AS022I","k":"SV670"},{"m":"SV670NS022I-FS","k":"SV670"},{"m":"SV670CS022I","k":"SV670"}]},{"n":"MS1H2-30C30CD-A334R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":29.4,"j":9.38,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV660NT012I-FS","k":"SV660"},{"m":"SV660CT012I","k":"SV660"},{"m":"SV670NT012I-FS","k":"SV670"},{"m":"SV670CT012I-FS","k":"SV670"},{"m":"SV660FT012I","k":"SV660"},{"m":"SV660FT012I-FS","k":"SV660"},{"m":"SV660PT012I","k":"SV660"},{"m":"SV670CT012I","k":"SV670"},{"m":"SV670PT012I","k":"SV670"},{"m":"SV670PT012I-FS","k":"SV670"},{"m":"SV660AT012I","k":"SV660"},{"m":"SV670NT012I","k":"SV670"},{"m":"SV660NT012I","k":"SV660"},{"m":"SV670AT012I","k":"SV670"}]},{"n":"MS1H2-30C30CB-A631R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":24.5,"j":6.4,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS022I","k":"SV680"},{"m":"SV680PS022I","k":"SV680"}]},{"n":"MS1H2-30C30CD-A631R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":29.4,"j":6.4,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680NT012I","k":"SV680"},{"m":"SV680PT012I","k":"SV680"}]},{"n":"MS1H2-30C30CB-A634R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":24.5,"j":9.38,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS022I","k":"SV680"},{"m":"SV680PS022I","k":"SV680"}]},{"n":"MS1H2-30C30CD-A634R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":29.4,"j":9.38,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680NT012I","k":"SV680"},{"m":"SV680PT012I","k":"SV680"}]},{"n":"MS1H2-30C30CB-S631R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":24.5,"j":6.4,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680NS022S","k":"SV680"},{"m":"SV680PS022S","k":"SV680"}]},{"n":"MS1H2-30C30CD-S631R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":29.4,"j":6.4,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT012S","k":"SV680"},{"m":"SV680NT012S","k":"SV680"}]},{"n":"MS1H2-30C30CB-S634R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":24.5,"j":9.38,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680NS022S","k":"SV680"},{"m":"SV680PS022S","k":"SV680"}]},{"n":"MS1H2-30C30CD-S634R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":6000.0,"tr":9.8,"tm":29.4,"j":9.38,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT012S","k":"SV680"},{"m":"SV680NT012S","k":"SV680"}]},{"n":"MS1H2-30C30CD-T331R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":5000.0,"tr":9.8,"tm":29.4,"j":6.4,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630NT012I","k":"SV630"},{"m":"SV630PT012I","k":"SV630"}]},{"n":"MS1H2-30C30CD-T334R","h":"H2","f":130,"kw":3.0,"nr":3000,"nm":5000.0,"tr":9.8,"tm":29.4,"j":9.38,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630NT012I","k":"SV630"},{"m":"SV630PT012I","k":"SV630"}]},{"n":"MS1H2-40C30CB-A331R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":31.5,"j":9.0,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670PS027I-FS","k":"SV670"},{"m":"SV670AS027I","k":"SV670"},{"m":"SV670CS027I-FS","k":"SV670"},{"m":"SV670PS027I","k":"SV670"},{"m":"SV670NS027I","k":"SV670"},{"m":"SV670CS027I","k":"SV670"},{"m":"SV670NS027I-FS","k":"SV670"}]},{"n":"MS1H2-40C30CD-A331R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":37.8,"j":9.0,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV670CT017I-FS","k":"SV670"},{"m":"SV660PT017I","k":"SV660"},{"m":"SV660NT017I-FS","k":"SV660"},{"m":"SV670PT017I","k":"SV670"},{"m":"SV660CT017I","k":"SV660"},{"m":"SV670CT017I","k":"SV670"},{"m":"SV670NT017I-FS","k":"SV670"},{"m":"SV670PT017I-FS","k":"SV670"},{"m":"SV670NT017I","k":"SV670"},{"m":"SV660NT017I","k":"SV660"},{"m":"SV660FT017I","k":"SV660"},{"m":"SV670AT017I","k":"SV670"},{"m":"SV660FT017I-FS","k":"SV660"},{"m":"SV660AT017I","k":"SV660"}]},{"n":"MS1H2-40C30CB-A334R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":31.5,"j":11.98,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670PS027I-FS","k":"SV670"},{"m":"SV670AS027I","k":"SV670"},{"m":"SV670CS027I-FS","k":"SV670"},{"m":"SV670PS027I","k":"SV670"},{"m":"SV670NS027I","k":"SV670"},{"m":"SV670CS027I","k":"SV670"},{"m":"SV670NS027I-FS","k":"SV670"}]},{"n":"MS1H2-40C30CD-A334R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":37.8,"j":11.98,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV670CT017I-FS","k":"SV670"},{"m":"SV660PT017I","k":"SV660"},{"m":"SV660NT017I-FS","k":"SV660"},{"m":"SV670PT017I","k":"SV670"},{"m":"SV660CT017I","k":"SV660"},{"m":"SV670CT017I","k":"SV670"},{"m":"SV670NT017I-FS","k":"SV670"},{"m":"SV670PT017I-FS","k":"SV670"},{"m":"SV670NT017I","k":"SV670"},{"m":"SV660NT017I","k":"SV660"},{"m":"SV660FT017I","k":"SV660"},{"m":"SV670AT017I","k":"SV670"},{"m":"SV660FT017I-FS","k":"SV660"},{"m":"SV660AT017I","k":"SV660"}]},{"n":"MS1H2-40C30CB-A631R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":31.5,"j":9.0,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS027I","k":"SV680"},{"m":"SV680PS027I","k":"SV680"}]},{"n":"MS1H2-40C30CD-A631R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":37.8,"j":9.0,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680PT017I","k":"SV680"},{"m":"SV680NT017I","k":"SV680"}]},{"n":"MS1H2-40C30CB-A634R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":31.5,"j":11.98,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS027I","k":"SV680"},{"m":"SV680PS027I","k":"SV680"}]},{"n":"MS1H2-40C30CD-A634R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":37.8,"j":11.98,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680PT017I","k":"SV680"},{"m":"SV680NT017I","k":"SV680"}]},{"n":"MS1H2-40C30CB-S631R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":31.5,"j":9.0,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS027S","k":"SV680"},{"m":"SV680NS027S","k":"SV680"}]},{"n":"MS1H2-40C30CD-S631R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":37.8,"j":9.0,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680NT017S","k":"SV680"},{"m":"SV680PT017S","k":"SV680"}]},{"n":"MS1H2-40C30CB-S634R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":31.5,"j":11.98,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS027S","k":"SV680"},{"m":"SV680NS027S","k":"SV680"}]},{"n":"MS1H2-40C30CD-S634R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":6000.0,"tr":12.6,"tm":37.8,"j":11.98,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680NT017S","k":"SV680"},{"m":"SV680PT017S","k":"SV680"}]},{"n":"MS1H2-40C30CD-T331R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":5000.0,"tr":12.6,"tm":37.8,"j":9.0,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630NT017I","k":"SV630"},{"m":"SV630PT017I","k":"SV630"}]},{"n":"MS1H2-40C30CD-T334R","h":"H2","f":130,"kw":4.0,"nr":3000,"nm":5000.0,"tr":12.6,"tm":37.8,"j":11.98,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630NT017I","k":"SV630"},{"m":"SV630PT017I","k":"SV630"}]},{"n":"MS1H2-50C30CB-A331R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":39.5,"j":11.6,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670PS027I-FS","k":"SV670"},{"m":"SV670AS027I","k":"SV670"},{"m":"SV670CS027I-FS","k":"SV670"},{"m":"SV670PS027I","k":"SV670"},{"m":"SV670NS027I","k":"SV670"},{"m":"SV670CS027I","k":"SV670"},{"m":"SV670NS027I-FS","k":"SV670"}]},{"n":"MS1H2-50C30CD-A331R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":47.4,"j":11.6,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV660FT021I","k":"SV660"},{"m":"SV670CT021I-FS","k":"SV670"},{"m":"SV670PT021I","k":"SV670"},{"m":"SV660PT021I","k":"SV660"},{"m":"SV660CT021I","k":"SV660"},{"m":"SV670CT021I","k":"SV670"},{"m":"SV670NT021I","k":"SV670"},{"m":"SV660NT021I","k":"SV660"},{"m":"SV670PT021I-FS","k":"SV670"},{"m":"SV670NT021I-FS","k":"SV670"},{"m":"SV660FT021I-FS","k":"SV660"},{"m":"SV670AT021I","k":"SV670"},{"m":"SV660AT021I","k":"SV660"},{"m":"SV660NT021I-FS","k":"SV660"}]},{"n":"MS1H2-50C30CB-A334R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":39.5,"j":14.58,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670PS027I-FS","k":"SV670"},{"m":"SV670AS027I","k":"SV670"},{"m":"SV670CS027I-FS","k":"SV670"},{"m":"SV670PS027I","k":"SV670"},{"m":"SV670NS027I","k":"SV670"},{"m":"SV670CS027I","k":"SV670"},{"m":"SV670NS027I-FS","k":"SV670"}]},{"n":"MS1H2-50C30CD-A334R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":47.4,"j":14.58,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV660FT021I","k":"SV660"},{"m":"SV670CT021I-FS","k":"SV670"},{"m":"SV670PT021I","k":"SV670"},{"m":"SV660PT021I","k":"SV660"},{"m":"SV660CT021I","k":"SV660"},{"m":"SV670CT021I","k":"SV670"},{"m":"SV670NT021I","k":"SV670"},{"m":"SV660NT021I","k":"SV660"},{"m":"SV670PT021I-FS","k":"SV670"},{"m":"SV670NT021I-FS","k":"SV670"},{"m":"SV660FT021I-FS","k":"SV660"},{"m":"SV670AT021I","k":"SV670"},{"m":"SV660AT021I","k":"SV660"},{"m":"SV660NT021I-FS","k":"SV660"}]},{"n":"MS1H2-50C30CB-A631R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":39.5,"j":11.6,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS027I","k":"SV680"},{"m":"SV680PS027I","k":"SV680"}]},{"n":"MS1H2-50C30CD-A631R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":47.4,"j":11.6,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680PT021I","k":"SV680"},{"m":"SV680NT021I","k":"SV680"}]},{"n":"MS1H2-50C30CB-A634R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":39.5,"j":14.58,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS027I","k":"SV680"},{"m":"SV680PS027I","k":"SV680"}]},{"n":"MS1H2-50C30CD-A634R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":47.4,"j":14.58,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680PT021I","k":"SV680"},{"m":"SV680NT021I","k":"SV680"}]},{"n":"MS1H2-50C30CB-S631R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":39.5,"j":11.6,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS027S","k":"SV680"},{"m":"SV680NS027S","k":"SV680"}]},{"n":"MS1H2-50C30CD-S631R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":47.4,"j":11.6,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT021S","k":"SV680"},{"m":"SV680NT021S","k":"SV680"}]},{"n":"MS1H2-50C30CB-S634R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":39.5,"j":14.58,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS027S","k":"SV680"},{"m":"SV680NS027S","k":"SV680"}]},{"n":"MS1H2-50C30CD-S634R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":6000.0,"tr":15.8,"tm":47.4,"j":14.58,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT021S","k":"SV680"},{"m":"SV680NT021S","k":"SV680"}]},{"n":"MS1H2-50C30CD-T331R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":5000.0,"tr":15.8,"tm":47.4,"j":11.6,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630NT021I","k":"SV630"},{"m":"SV630PT021I","k":"SV630"}]},{"n":"MS1H2-50C30CD-T334R","h":"H2","f":130,"kw":5.0,"nr":3000,"nm":5000.0,"tr":15.8,"tm":47.4,"j":14.58,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630NT021I","k":"SV630"},{"m":"SV630PT021I","k":"SV630"}]},{"n":"MS1H3-85B15CB-A331R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":13.56,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV670PS7R6I","k":"SV670"},{"m":"SV660FS7R6I","k":"SV660"},{"m":"SV660PS7R6I","k":"SV660"},{"m":"SV670CS7R6I-FS","k":"SV670"},{"m":"SV670CS7R6I","k":"SV670"},{"m":"SV660CS7R6I","k":"SV660"},{"m":"SV670PS7R6I-FS","k":"SV670"},{"m":"SV670NS7R6I","k":"SV670"},{"m":"SV660FS7R6I-FS","k":"SV660"},{"m":"SV670AS7R6I","k":"SV670"},{"m":"SV660AS7R6I","k":"SV660"},{"m":"SV660NS7R6I","k":"SV660"},{"m":"SV660NS7R6I-FS","k":"SV660"},{"m":"SV670NS7R6I-FS","k":"SV670"}]},{"n":"MS1H3-85B15CD-A331R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":13.56,"v":220,"e":"A3","b":0,"st":"D","d":[{"m":"SV670AT3R5I","k":"SV670"},{"m":"SV660PT3R5I","k":"SV660"},{"m":"SV660NT3R5I-FS","k":"SV660"},{"m":"SV670CT3R5I","k":"SV670"},{"m":"SV660CT3R5I","k":"SV660"},{"m":"SV670PT3R5I","k":"SV670"},{"m":"SV670NT3R5I-FS","k":"SV670"},{"m":"SV660FT3R5I-FS","k":"SV660"},{"m":"SV660NT3R5I","k":"SV660"},{"m":"SV660FT3R5I","k":"SV660"},{"m":"SV670NT3R5I","k":"SV670"},{"m":"SV670CT3R5I-FS","k":"SV670"},{"m":"SV660AT3R5I","k":"SV660"},{"m":"SV670PT3R5I-FS","k":"SV670"}]},{"n":"MS1H3-85B15CB-A334R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":15.8,"v":220,"e":"A3","b":1,"st":"B","d":[{"m":"SV670PS7R6I","k":"SV670"},{"m":"SV660FS7R6I","k":"SV660"},{"m":"SV660PS7R6I","k":"SV660"},{"m":"SV670CS7R6I-FS","k":"SV670"},{"m":"SV670CS7R6I","k":"SV670"},{"m":"SV660CS7R6I","k":"SV660"},{"m":"SV670PS7R6I-FS","k":"SV670"},{"m":"SV670NS7R6I","k":"SV670"},{"m":"SV660FS7R6I-FS","k":"SV660"},{"m":"SV670AS7R6I","k":"SV670"},{"m":"SV660AS7R6I","k":"SV660"},{"m":"SV660NS7R6I","k":"SV660"},{"m":"SV660NS7R6I-FS","k":"SV660"},{"m":"SV670NS7R6I-FS","k":"SV670"}]},{"n":"MS1H3-85B15CD-A334R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":15.8,"v":220,"e":"A3","b":1,"st":"D","d":[{"m":"SV670AT3R5I","k":"SV670"},{"m":"SV660PT3R5I","k":"SV660"},{"m":"SV660NT3R5I-FS","k":"SV660"},{"m":"SV670CT3R5I","k":"SV670"},{"m":"SV660CT3R5I","k":"SV660"},{"m":"SV670PT3R5I","k":"SV670"},{"m":"SV670NT3R5I-FS","k":"SV670"},{"m":"SV660FT3R5I-FS","k":"SV660"},{"m":"SV660NT3R5I","k":"SV660"},{"m":"SV660FT3R5I","k":"SV660"},{"m":"SV670NT3R5I","k":"SV670"},{"m":"SV670CT3R5I-FS","k":"SV670"},{"m":"SV660AT3R5I","k":"SV660"},{"m":"SV670PT3R5I-FS","k":"SV670"}]},{"n":"MS1H3-85B15CB-A631R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":13.56,"v":220,"e":"A6","b":0,"st":"B","d":[{"m":"SV680PS7R6I","k":"SV680"},{"m":"SV680NS7R6I","k":"SV680"}]},{"n":"MS1H3-85B15CD-A631R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":13.56,"v":220,"e":"A6","b":0,"st":"D","d":[{"m":"SV680NT3R5I","k":"SV680"},{"m":"SV680PT3R5I","k":"SV680"}]},{"n":"MS1H3-85B15CB-A634R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":15.8,"v":220,"e":"A6","b":1,"st":"B","d":[{"m":"SV680PS7R6I","k":"SV680"},{"m":"SV680NS7R6I","k":"SV680"}]},{"n":"MS1H3-85B15CD-A634R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":15.8,"v":220,"e":"A6","b":1,"st":"D","d":[{"m":"SV680NT3R5I","k":"SV680"},{"m":"SV680PT3R5I","k":"SV680"}]},{"n":"MS1H3-85B15CB-S631R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":13.56,"v":220,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS7R6S","k":"SV680"},{"m":"SV680NS7R6S","k":"SV680"}]},{"n":"MS1H3-85B15CD-S631R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":13.56,"v":220,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT3R5S","k":"SV680"},{"m":"SV680NT3R5S","k":"SV680"}]},{"n":"MS1H3-85B15CB-S634R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":15.8,"v":220,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS7R6S","k":"SV680"},{"m":"SV680NS7R6S","k":"SV680"}]},{"n":"MS1H3-85B15CD-S634R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":4500.0,"tr":5.39,"tm":13.5,"j":15.8,"v":220,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT3R5S","k":"SV680"},{"m":"SV680NT3R5S","k":"SV680"}]},{"n":"MS1H3-85B15CB-T331R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":3000.0,"tr":5.39,"tm":13.5,"j":13.56,"v":220,"e":"T3","b":0,"st":"B","d":[{"m":"SV630PS7R6I","k":"SV630"},{"m":"SV630NS7R6I","k":"SV630"}]},{"n":"MS1H3-85B15CD-T331R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":3000.0,"tr":5.39,"tm":13.5,"j":13.56,"v":220,"e":"T3","b":0,"st":"D","d":[{"m":"SV630PT3R5I","k":"SV630"},{"m":"SV630NT3R5I","k":"SV630"}]},{"n":"MS1H3-85B15CB-T334R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":3000.0,"tr":5.39,"tm":13.5,"j":15.8,"v":220,"e":"T3","b":1,"st":"B","d":[{"m":"SV630PS7R6I","k":"SV630"},{"m":"SV630NS7R6I","k":"SV630"}]},{"n":"MS1H3-85B15CD-T334R","h":"H3","f":130,"kw":0.85,"nr":1500,"nm":3000.0,"tr":5.39,"tm":13.5,"j":15.8,"v":220,"e":"T3","b":1,"st":"D","d":[{"m":"SV630PT3R5I","k":"SV630"},{"m":"SV630NT3R5I","k":"SV630"}]},{"n":"MS1H3-13C15CB-A331R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":19.25,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670NS012I-FS","k":"SV670"},{"m":"SV660FS012I-FS","k":"SV660"},{"m":"SV670CS012I-FS","k":"SV670"},{"m":"SV660NS012I","k":"SV660"},{"m":"SV670NS012I","k":"SV670"},{"m":"SV660AS012I","k":"SV660"},{"m":"SV670PS012I-FS","k":"SV670"},{"m":"SV660FS012I","k":"SV660"},{"m":"SV670AS012I","k":"SV670"},{"m":"SV670CS012I","k":"SV670"},{"m":"SV660CS012I","k":"SV660"},{"m":"SV660NS012I-FS","k":"SV660"},{"m":"SV670PS012I","k":"SV670"},{"m":"SV660PS012I","k":"SV660"}]},{"n":"MS1H3-13C15CD-A331R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":19.25,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV670AT5R4I","k":"SV670"},{"m":"SV670NT5R4I","k":"SV670"},{"m":"SV670CT5R4I-FS","k":"SV670"},{"m":"SV670NT5R4I-FS","k":"SV670"},{"m":"SV660CT5R4I","k":"SV660"},{"m":"SV670PT5R4I","k":"SV670"},{"m":"SV660PT5R4I","k":"SV660"},{"m":"SV660NT5R4I-FS","k":"SV660"},{"m":"SV670PT5R4I-FS","k":"SV670"},{"m":"SV670CT5R4I","k":"SV670"},{"m":"SV660FT5R4I","k":"SV660"},{"m":"SV660FT5R4I-FS","k":"SV660"},{"m":"SV660NT5R4I","k":"SV660"},{"m":"SV660AT5R4I","k":"SV660"}]},{"n":"MS1H3-13C15CB-A334R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":21.5,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670NS012I-FS","k":"SV670"},{"m":"SV660FS012I-FS","k":"SV660"},{"m":"SV670CS012I-FS","k":"SV670"},{"m":"SV660NS012I","k":"SV660"},{"m":"SV670NS012I","k":"SV670"},{"m":"SV660AS012I","k":"SV660"},{"m":"SV670PS012I-FS","k":"SV670"},{"m":"SV660FS012I","k":"SV660"},{"m":"SV670AS012I","k":"SV670"},{"m":"SV670CS012I","k":"SV670"},{"m":"SV660CS012I","k":"SV660"},{"m":"SV660NS012I-FS","k":"SV660"},{"m":"SV670PS012I","k":"SV670"},{"m":"SV660PS012I","k":"SV660"}]},{"n":"MS1H3-13C15CD-A334R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":21.5,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV670AT5R4I","k":"SV670"},{"m":"SV670NT5R4I","k":"SV670"},{"m":"SV670CT5R4I-FS","k":"SV670"},{"m":"SV670NT5R4I-FS","k":"SV670"},{"m":"SV660CT5R4I","k":"SV660"},{"m":"SV670PT5R4I","k":"SV670"},{"m":"SV660PT5R4I","k":"SV660"},{"m":"SV660NT5R4I-FS","k":"SV660"},{"m":"SV670PT5R4I-FS","k":"SV670"},{"m":"SV670CT5R4I","k":"SV670"},{"m":"SV660FT5R4I","k":"SV660"},{"m":"SV660FT5R4I-FS","k":"SV660"},{"m":"SV660NT5R4I","k":"SV660"},{"m":"SV660AT5R4I","k":"SV660"}]},{"n":"MS1H3-13C15CB-A631R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":19.25,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS012I","k":"SV680"},{"m":"SV680PS012I","k":"SV680"}]},{"n":"MS1H3-13C15CD-A631R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":19.25,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680NT5R4I","k":"SV680"},{"m":"SV680PT5R4I","k":"SV680"}]},{"n":"MS1H3-13C15CB-A634R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":21.5,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS012I","k":"SV680"},{"m":"SV680PS012I","k":"SV680"}]},{"n":"MS1H3-13C15CD-A634R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":21.5,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680NT5R4I","k":"SV680"},{"m":"SV680PT5R4I","k":"SV680"}]},{"n":"MS1H3-13C15CB-S631R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":19.25,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680NS012S","k":"SV680"},{"m":"SV680PS012S","k":"SV680"}]},{"n":"MS1H3-13C15CD-S631R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":19.25,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT5R4S","k":"SV680"},{"m":"SV680NT5R4S","k":"SV680"}]},{"n":"MS1H3-13C15CB-S634R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":21.5,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680NS012S","k":"SV680"},{"m":"SV680PS012S","k":"SV680"}]},{"n":"MS1H3-13C15CD-S634R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":4500.0,"tr":8.34,"tm":20.85,"j":21.5,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT5R4S","k":"SV680"},{"m":"SV680NT5R4S","k":"SV680"}]},{"n":"MS1H3-13C15CB-T331R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":3000.0,"tr":8.34,"tm":20.85,"j":19.25,"v":380,"e":"T3","b":0,"st":"B","d":[{"m":"SV630NS012I","k":"SV630"},{"m":"SV630PS012I","k":"SV630"}]},{"n":"MS1H3-13C15CD-T331R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":3000.0,"tr":8.34,"tm":20.85,"j":19.25,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630PT5R4I","k":"SV630"},{"m":"SV630NT5R4I","k":"SV630"}]},{"n":"MS1H3-13C15CB-T334R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":3000.0,"tr":8.34,"tm":20.85,"j":21.5,"v":380,"e":"T3","b":1,"st":"B","d":[{"m":"SV630NS012I","k":"SV630"},{"m":"SV630PS012I","k":"SV630"}]},{"n":"MS1H3-13C15CD-T334R","h":"H3","f":130,"kw":1.3,"nr":1500,"nm":3000.0,"tr":8.34,"tm":20.85,"j":21.5,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630PT5R4I","k":"SV630"},{"m":"SV630NT5R4I","k":"SV630"}]},{"n":"MS1H3-18C15CB-A331R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":24.9,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV660FS012I-FS","k":"SV660"},{"m":"SV670CS018I","k":"SV670"},{"m":"SV660NS012I","k":"SV660"},{"m":"SV660AS012I","k":"SV660"},{"m":"SV670PS018I-FS","k":"SV670"},{"m":"SV670NS018I","k":"SV670"},{"m":"SV670AS018I","k":"SV670"},{"m":"SV660FS012I","k":"SV660"},{"m":"SV670PS018I","k":"SV670"},{"m":"SV670CS018I-FS","k":"SV670"},{"m":"SV660CS012I","k":"SV660"},{"m":"SV660NS012I-FS","k":"SV660"},{"m":"SV670NS018I-FS","k":"SV670"},{"m":"SV660PS012I","k":"SV660"}]},{"n":"MS1H3-18C15CD-A331R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":24.9,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV670PT8R4I-FS","k":"SV670"},{"m":"SV670NT8R4I","k":"SV670"},{"m":"SV660NT8R4I","k":"SV660"},{"m":"SV660PT8R4I","k":"SV660"},{"m":"SV670NT8R4I-FS","k":"SV670"},{"m":"SV670CT8R4I-FS","k":"SV670"},{"m":"SV670CT8R4I","k":"SV670"},{"m":"SV660FT8R4I","k":"SV660"},{"m":"SV670PT8R4I","k":"SV670"},{"m":"SV660NT8R4I-FS","k":"SV660"},{"m":"SV660CT8R4I","k":"SV660"},{"m":"SV660FT8R4I-FS","k":"SV660"},{"m":"SV670AT8R4I","k":"SV670"},{"m":"SV660AT8R4I","k":"SV660"}]},{"n":"MS1H3-18C15CB-A334R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":27.2,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV660FS012I-FS","k":"SV660"},{"m":"SV670CS018I","k":"SV670"},{"m":"SV660NS012I","k":"SV660"},{"m":"SV660AS012I","k":"SV660"},{"m":"SV670PS018I-FS","k":"SV670"},{"m":"SV670NS018I","k":"SV670"},{"m":"SV670AS018I","k":"SV670"},{"m":"SV660FS012I","k":"SV660"},{"m":"SV670PS018I","k":"SV670"},{"m":"SV670CS018I-FS","k":"SV670"},{"m":"SV660CS012I","k":"SV660"},{"m":"SV660NS012I-FS","k":"SV660"},{"m":"SV670NS018I-FS","k":"SV670"},{"m":"SV660PS012I","k":"SV660"}]},{"n":"MS1H3-18C15CD-A334R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":27.2,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV670PT8R4I-FS","k":"SV670"},{"m":"SV670NT8R4I","k":"SV670"},{"m":"SV660NT8R4I","k":"SV660"},{"m":"SV660PT8R4I","k":"SV660"},{"m":"SV670NT8R4I-FS","k":"SV670"},{"m":"SV670CT8R4I-FS","k":"SV670"},{"m":"SV670CT8R4I","k":"SV670"},{"m":"SV660FT8R4I","k":"SV660"},{"m":"SV670PT8R4I","k":"SV670"},{"m":"SV660NT8R4I-FS","k":"SV660"},{"m":"SV660CT8R4I","k":"SV660"},{"m":"SV660FT8R4I-FS","k":"SV660"},{"m":"SV670AT8R4I","k":"SV670"},{"m":"SV660AT8R4I","k":"SV660"}]},{"n":"MS1H3-18C15CB-A631R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":24.9,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS018I","k":"SV680"},{"m":"SV680PS018I","k":"SV680"}]},{"n":"MS1H3-18C15CD-A631R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":24.9,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680PT8R4I","k":"SV680"},{"m":"SV680NT8R4I","k":"SV680"}]},{"n":"MS1H3-18C15CB-A634R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":27.2,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS018I","k":"SV680"},{"m":"SV680PS018I","k":"SV680"}]},{"n":"MS1H3-18C15CD-A634R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":27.2,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680PT8R4I","k":"SV680"},{"m":"SV680NT8R4I","k":"SV680"}]},{"n":"MS1H3-18C15CB-S631R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":24.9,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS018S","k":"SV680"},{"m":"SV680NS018S","k":"SV680"}]},{"n":"MS1H3-18C15CD-S631R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":24.9,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT8R4S","k":"SV680"},{"m":"SV680NT8R4S","k":"SV680"}]},{"n":"MS1H3-18C15CB-S634R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":27.2,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS018S","k":"SV680"},{"m":"SV680NS018S","k":"SV680"}]},{"n":"MS1H3-18C15CD-S634R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":4500.0,"tr":11.5,"tm":28.75,"j":27.2,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT8R4S","k":"SV680"},{"m":"SV680NT8R4S","k":"SV680"}]},{"n":"MS1H3-18C15CB-T331R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":3000.0,"tr":11.5,"tm":28.75,"j":24.9,"v":380,"e":"T3","b":0,"st":"B","d":[{"m":"SV630NS012I","k":"SV630"},{"m":"SV630PS012I","k":"SV630"}]},{"n":"MS1H3-18C15CB-T334R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":3000.0,"tr":11.5,"tm":28.75,"j":27.2,"v":380,"e":"T3","b":1,"st":"B","d":[{"m":"SV630NS012I","k":"SV630"},{"m":"SV630PS012I","k":"SV630"}]},{"n":"MS1H3-18C15CD-T334R","h":"H3","f":130,"kw":1.8,"nr":1500,"nm":3000.0,"tr":11.5,"tm":28.75,"j":27.2,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630PT8R4I","k":"SV630"},{"m":"SV630NT8R4I","k":"SV630"}]},{"n":"MS1H3-29C15CB-A331R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":44.7,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670PS022I","k":"SV670"},{"m":"SV670CS022I-FS","k":"SV670"},{"m":"SV670PS022I-FS","k":"SV670"},{"m":"SV670NS022I","k":"SV670"},{"m":"SV670AS022I","k":"SV670"},{"m":"SV670NS022I-FS","k":"SV670"},{"m":"SV670CS022I","k":"SV670"}]},{"n":"MS1H3-29C15CD-A331R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":44.7,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV660NT012I-FS","k":"SV660"},{"m":"SV660CT012I","k":"SV660"},{"m":"SV670NT012I-FS","k":"SV670"},{"m":"SV670CT012I-FS","k":"SV670"},{"m":"SV660FT012I","k":"SV660"},{"m":"SV660FT012I-FS","k":"SV660"},{"m":"SV660PT012I","k":"SV660"},{"m":"SV670CT012I","k":"SV670"},{"m":"SV670PT012I","k":"SV670"},{"m":"SV670PT012I-FS","k":"SV670"},{"m":"SV660AT012I","k":"SV660"},{"m":"SV670NT012I","k":"SV670"},{"m":"SV660NT012I","k":"SV660"},{"m":"SV670AT012I","k":"SV670"}]},{"n":"MS1H3-29C15CB-A334R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":52.35,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670PS022I","k":"SV670"},{"m":"SV670CS022I-FS","k":"SV670"},{"m":"SV670PS022I-FS","k":"SV670"},{"m":"SV670NS022I","k":"SV670"},{"m":"SV670AS022I","k":"SV670"},{"m":"SV670NS022I-FS","k":"SV670"},{"m":"SV670CS022I","k":"SV670"}]},{"n":"MS1H3-29C15CD-A334R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":52.35,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV660NT012I-FS","k":"SV660"},{"m":"SV660CT012I","k":"SV660"},{"m":"SV670NT012I-FS","k":"SV670"},{"m":"SV670CT012I-FS","k":"SV670"},{"m":"SV660FT012I","k":"SV660"},{"m":"SV660FT012I-FS","k":"SV660"},{"m":"SV660PT012I","k":"SV660"},{"m":"SV670CT012I","k":"SV670"},{"m":"SV670PT012I","k":"SV670"},{"m":"SV670PT012I-FS","k":"SV670"},{"m":"SV660AT012I","k":"SV660"},{"m":"SV670NT012I","k":"SV670"},{"m":"SV660NT012I","k":"SV660"},{"m":"SV670AT012I","k":"SV670"}]},{"n":"MS1H3-29C15CB-A631R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":44.7,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS022I","k":"SV680"},{"m":"SV680PS022I","k":"SV680"}]},{"n":"MS1H3-29C15CD-A631R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":44.7,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680NT012I","k":"SV680"},{"m":"SV680PT012I","k":"SV680"}]},{"n":"MS1H3-29C15CB-A634R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":52.35,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS022I","k":"SV680"},{"m":"SV680PS022I","k":"SV680"}]},{"n":"MS1H3-29C15CD-A634R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":52.35,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680NT012I","k":"SV680"},{"m":"SV680PT012I","k":"SV680"}]},{"n":"MS1H3-29C15CB-S631R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":44.7,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680NS022S","k":"SV680"},{"m":"SV680PS022S","k":"SV680"}]},{"n":"MS1H3-29C15CD-S631R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":44.7,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT012S","k":"SV680"},{"m":"SV680NT012S","k":"SV680"}]},{"n":"MS1H3-29C15CB-S634R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":52.35,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680NS022S","k":"SV680"},{"m":"SV680PS022S","k":"SV680"}]},{"n":"MS1H3-29C15CD-S634R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":4500.0,"tr":18.6,"tm":46.5,"j":52.35,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT012S","k":"SV680"},{"m":"SV680NT012S","k":"SV680"}]},{"n":"MS1H3-29C15CD-T331R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":3000.0,"tr":18.6,"tm":46.5,"j":44.7,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630NT012I","k":"SV630"},{"m":"SV630PT012I","k":"SV630"}]},{"n":"MS1H3-29C15CD-T334R","h":"H3","f":180,"kw":2.9,"nr":1500,"nm":3000.0,"tr":18.6,"tm":46.5,"j":52.35,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630NT012I","k":"SV630"},{"m":"SV630PT012I","k":"SV630"}]},{"n":"MS1H3-44C15CB-A331R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":64.9,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670PS027I-FS","k":"SV670"},{"m":"SV670AS027I","k":"SV670"},{"m":"SV670CS027I-FS","k":"SV670"},{"m":"SV670PS027I","k":"SV670"},{"m":"SV670NS027I","k":"SV670"},{"m":"SV670CS027I","k":"SV670"},{"m":"SV670NS027I-FS","k":"SV670"}]},{"n":"MS1H3-44C15CD-A331R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":64.9,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV670CT017I-FS","k":"SV670"},{"m":"SV660PT017I","k":"SV660"},{"m":"SV660NT017I-FS","k":"SV660"},{"m":"SV670PT017I","k":"SV670"},{"m":"SV660CT017I","k":"SV660"},{"m":"SV670CT017I","k":"SV670"},{"m":"SV670NT017I-FS","k":"SV670"},{"m":"SV670PT017I-FS","k":"SV670"},{"m":"SV670NT017I","k":"SV670"},{"m":"SV660NT017I","k":"SV660"},{"m":"SV660FT017I","k":"SV660"},{"m":"SV670AT017I","k":"SV670"},{"m":"SV660FT017I-FS","k":"SV660"},{"m":"SV660AT017I","k":"SV660"}]},{"n":"MS1H3-44C15CB-A334R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":72.55,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670PS027I-FS","k":"SV670"},{"m":"SV670AS027I","k":"SV670"},{"m":"SV670CS027I-FS","k":"SV670"},{"m":"SV670PS027I","k":"SV670"},{"m":"SV670NS027I","k":"SV670"},{"m":"SV670CS027I","k":"SV670"},{"m":"SV670NS027I-FS","k":"SV670"}]},{"n":"MS1H3-44C15CD-A334R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":72.55,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV670CT017I-FS","k":"SV670"},{"m":"SV660PT017I","k":"SV660"},{"m":"SV660NT017I-FS","k":"SV660"},{"m":"SV670PT017I","k":"SV670"},{"m":"SV660CT017I","k":"SV660"},{"m":"SV670CT017I","k":"SV670"},{"m":"SV670NT017I-FS","k":"SV670"},{"m":"SV670PT017I-FS","k":"SV670"},{"m":"SV670NT017I","k":"SV670"},{"m":"SV660NT017I","k":"SV660"},{"m":"SV660FT017I","k":"SV660"},{"m":"SV670AT017I","k":"SV670"},{"m":"SV660FT017I-FS","k":"SV660"},{"m":"SV660AT017I","k":"SV660"}]},{"n":"MS1H3-44C15CB-A631R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":64.9,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS027I","k":"SV680"},{"m":"SV680PS027I","k":"SV680"}]},{"n":"MS1H3-44C15CD-A631R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":64.9,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680PT017I","k":"SV680"},{"m":"SV680NT017I","k":"SV680"}]},{"n":"MS1H3-44C15CB-A634R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":72.55,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS027I","k":"SV680"},{"m":"SV680PS027I","k":"SV680"}]},{"n":"MS1H3-44C15CD-A634R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":72.55,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680PT017I","k":"SV680"},{"m":"SV680NT017I","k":"SV680"}]},{"n":"MS1H3-44C15CB-S631R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":64.9,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS027S","k":"SV680"},{"m":"SV680NS027S","k":"SV680"}]},{"n":"MS1H3-44C15CD-S631R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":64.9,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680NT017S","k":"SV680"},{"m":"SV680PT017S","k":"SV680"}]},{"n":"MS1H3-44C15CB-S634R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":72.55,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS027S","k":"SV680"},{"m":"SV680NS027S","k":"SV680"}]},{"n":"MS1H3-44C15CD-S634R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":4500.0,"tr":28.4,"tm":71.1,"j":72.55,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680NT017S","k":"SV680"},{"m":"SV680PT017S","k":"SV680"}]},{"n":"MS1H3-44C15CD-T331R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":3000.0,"tr":28.4,"tm":71.1,"j":64.9,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630NT017I","k":"SV630"},{"m":"SV630PT017I","k":"SV630"}]},{"n":"MS1H3-44C15CD-T334R","h":"H3","f":180,"kw":4.4,"nr":1500,"nm":3000.0,"tr":28.4,"tm":71.1,"j":72.55,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630NT017I","k":"SV630"},{"m":"SV630PT017I","k":"SV630"}]},{"n":"MS1H3-55C15CD-A331R","h":"H3","f":180,"kw":5.5,"nr":1500,"nm":4500.0,"tr":35.0,"tm":87.6,"j":86.9,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV660FT021I","k":"SV660"},{"m":"SV670CT021I-FS","k":"SV670"},{"m":"SV670PT021I","k":"SV670"},{"m":"SV660PT021I","k":"SV660"},{"m":"SV660CT021I","k":"SV660"},{"m":"SV670CT021I","k":"SV670"},{"m":"SV670NT021I","k":"SV670"},{"m":"SV660NT021I","k":"SV660"},{"m":"SV670PT021I-FS","k":"SV670"},{"m":"SV670NT021I-FS","k":"SV670"},{"m":"SV660FT021I-FS","k":"SV660"},{"m":"SV670AT021I","k":"SV670"},{"m":"SV660AT021I","k":"SV660"},{"m":"SV660NT021I-FS","k":"SV660"}]},{"n":"MS1H3-55C15CD-A334R","h":"H3","f":180,"kw":5.5,"nr":1500,"nm":4500.0,"tr":35.0,"tm":87.6,"j":94.55,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV660FT021I","k":"SV660"},{"m":"SV670CT021I-FS","k":"SV670"},{"m":"SV670PT021I","k":"SV670"},{"m":"SV660PT021I","k":"SV660"},{"m":"SV660CT021I","k":"SV660"},{"m":"SV670CT021I","k":"SV670"},{"m":"SV670NT021I","k":"SV670"},{"m":"SV660NT021I","k":"SV660"},{"m":"SV670PT021I-FS","k":"SV670"},{"m":"SV670NT021I-FS","k":"SV670"},{"m":"SV660FT021I-FS","k":"SV660"},{"m":"SV670AT021I","k":"SV670"},{"m":"SV660AT021I","k":"SV660"},{"m":"SV660NT021I-FS","k":"SV660"}]},{"n":"MS1H3-55C15CD-A631R","h":"H3","f":180,"kw":5.5,"nr":1500,"nm":4500.0,"tr":35.0,"tm":87.6,"j":86.9,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680PT021I","k":"SV680"},{"m":"SV680NT021I","k":"SV680"}]},{"n":"MS1H3-55C15CD-A634R","h":"H3","f":180,"kw":5.5,"nr":1500,"nm":4500.0,"tr":35.0,"tm":87.6,"j":94.55,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680PT021I","k":"SV680"},{"m":"SV680NT021I","k":"SV680"}]},{"n":"MS1H3-55C15CD-S631R","h":"H3","f":180,"kw":5.5,"nr":1500,"nm":4500.0,"tr":35.0,"tm":87.6,"j":86.9,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT021S","k":"SV680"},{"m":"SV680NT021S","k":"SV680"}]},{"n":"MS1H3-55C15CD-S634R","h":"H3","f":180,"kw":5.5,"nr":1500,"nm":4500.0,"tr":35.0,"tm":87.6,"j":94.55,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT021S","k":"SV680"},{"m":"SV680NT021S","k":"SV680"}]},{"n":"MS1H3-55C15CD-T331R","h":"H3","f":180,"kw":5.5,"nr":1500,"nm":3000.0,"tr":35.0,"tm":87.6,"j":86.9,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630NT021I","k":"SV630"},{"m":"SV630PT021I","k":"SV630"}]},{"n":"MS1H3-55C15CD-T334R","h":"H3","f":180,"kw":5.5,"nr":1500,"nm":3000.0,"tr":35.0,"tm":87.6,"j":94.55,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630NT021I","k":"SV630"},{"m":"SV630PT021I","k":"SV630"}]},{"n":"MS1H3-75C15CD-A331R","h":"H3","f":180,"kw":7.5,"nr":1500,"nm":4500.0,"tr":48.0,"tm":119.0,"j":127.5,"v":380,"e":"A3","b":0,"st":"D","d":[{"m":"SV670PT026I","k":"SV670"},{"m":"SV660PT026I","k":"SV660"},{"m":"SV660FT026I","k":"SV660"},{"m":"SV660CT026I","k":"SV660"},{"m":"SV670CT026I","k":"SV670"},{"m":"SV660NT026I-FS","k":"SV660"},{"m":"SV670NT026I-FS","k":"SV670"},{"m":"SV660FT026I-FS","k":"SV660"},{"m":"SV660NT026I","k":"SV660"},{"m":"SV660AT026I","k":"SV660"},{"m":"SV670CT026I-FS","k":"SV670"},{"m":"SV670NT026I","k":"SV670"},{"m":"SV670AT026I","k":"SV670"},{"m":"SV670PT026I-FS","k":"SV670"}]},{"n":"MS1H3-75C15CD-A334R","h":"H3","f":180,"kw":7.5,"nr":1500,"nm":4500.0,"tr":48.0,"tm":119.0,"j":135.15,"v":380,"e":"A3","b":1,"st":"D","d":[{"m":"SV670PT026I","k":"SV670"},{"m":"SV660PT026I","k":"SV660"},{"m":"SV660FT026I","k":"SV660"},{"m":"SV660CT026I","k":"SV660"},{"m":"SV670CT026I","k":"SV670"},{"m":"SV660NT026I-FS","k":"SV660"},{"m":"SV670NT026I-FS","k":"SV670"},{"m":"SV660FT026I-FS","k":"SV660"},{"m":"SV660NT026I","k":"SV660"},{"m":"SV660AT026I","k":"SV660"},{"m":"SV670CT026I-FS","k":"SV670"},{"m":"SV670NT026I","k":"SV670"},{"m":"SV670AT026I","k":"SV670"},{"m":"SV670PT026I-FS","k":"SV670"}]},{"n":"MS1H3-75C15CD-A631R","h":"H3","f":180,"kw":7.5,"nr":1500,"nm":4500.0,"tr":48.0,"tm":119.0,"j":127.5,"v":380,"e":"A6","b":0,"st":"D","d":[{"m":"SV680NT026I","k":"SV680"},{"m":"SV680PT026I","k":"SV680"}]},{"n":"MS1H3-75C15CD-A634R","h":"H3","f":180,"kw":7.5,"nr":1500,"nm":4500.0,"tr":48.0,"tm":119.0,"j":135.15,"v":380,"e":"A6","b":1,"st":"D","d":[{"m":"SV680NT026I","k":"SV680"},{"m":"SV680PT026I","k":"SV680"}]},{"n":"MS1H3-75C15CD-S631R","h":"H3","f":180,"kw":7.5,"nr":1500,"nm":4500.0,"tr":48.0,"tm":119.0,"j":127.5,"v":380,"e":"S6","b":0,"st":"D","d":[{"m":"SV680PT026S","k":"SV680"},{"m":"SV680NT026S","k":"SV680"}]},{"n":"MS1H3-75C15CD-S634R","h":"H3","f":180,"kw":7.5,"nr":1500,"nm":4500.0,"tr":48.0,"tm":119.0,"j":135.15,"v":380,"e":"S6","b":1,"st":"D","d":[{"m":"SV680PT026S","k":"SV680"},{"m":"SV680NT026S","k":"SV680"}]},{"n":"MS1H3-75C15CD-T331R","h":"H3","f":180,"kw":7.5,"nr":1500,"nm":3000.0,"tr":48.0,"tm":119.0,"j":127.5,"v":380,"e":"T3","b":0,"st":"D","d":[{"m":"SV630NT026I","k":"SV630"},{"m":"SV630PT026I","k":"SV630"}]},{"n":"MS1H3-75C15CD-T334R","h":"H3","f":180,"kw":7.5,"nr":1500,"nm":3000.0,"tr":48.0,"tm":119.0,"j":135.15,"v":380,"e":"T3","b":1,"st":"D","d":[{"m":"SV630NT026I","k":"SV630"},{"m":"SV630PT026I","k":"SV630"}]},{"n":"MS1H4-05B30CB-A331R","h":"H4","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.038,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H4-05B30CB-A334R","h":"H4","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.04,"v":220,"e":"A3","b":1,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H4-05B30CB-A631R","h":"H4","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.038,"v":220,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS1R6I","k":"SV680"},{"m":"SV680PS1R6I","k":"SV680"}]},{"n":"MS1H4-05B30CB-A634R","h":"H4","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.04,"v":220,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS1R6I","k":"SV680"},{"m":"SV680PS1R6I","k":"SV680"}]},{"n":"MS1H4-05B30CB-S630R","h":"H4","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.038,"v":220,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS1R6S","k":"SV680"},{"m":"SV680NS1R6S","k":"SV680"}]},{"n":"MS1H4-05B30CB-S632R","h":"H4","f":40,"kw":0.05,"nr":3000,"nm":7000.0,"tr":0.16,"tm":0.56,"j":0.04,"v":220,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS1R6S","k":"SV680"},{"m":"SV680NS1R6S","k":"SV680"}]},{"n":"MS1H4-05B30CB-T331R","h":"H4","f":40,"kw":0.05,"nr":3000,"nm":6000.0,"tr":0.16,"tm":0.56,"j":0.038,"v":220,"e":"T3","b":0,"st":"B","d":[{"m":"SV630PS1R6I","k":"SV630"},{"m":"SV630NS1R6I","k":"SV630"}]},{"n":"MS1H4-05B30CB-T334R","h":"H4","f":40,"kw":0.05,"nr":3000,"nm":6000.0,"tr":0.16,"tm":0.56,"j":0.04,"v":220,"e":"T3","b":1,"st":"B","d":[{"m":"SV630PS1R6I","k":"SV630"},{"m":"SV630NS1R6I","k":"SV630"}]},{"n":"MS1H4-10B30CB-A331R","h":"H4","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.072,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H4-10B30CB-A334R","h":"H4","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.074,"v":220,"e":"A3","b":1,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H4-10B30CB-A631R","h":"H4","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.072,"v":220,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS1R6I","k":"SV680"},{"m":"SV680PS1R6I","k":"SV680"}]},{"n":"MS1H4-10B30CB-A634R","h":"H4","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.074,"v":220,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS1R6I","k":"SV680"},{"m":"SV680PS1R6I","k":"SV680"}]},{"n":"MS1H4-10B30CB-S630R","h":"H4","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.072,"v":220,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS1R6S","k":"SV680"},{"m":"SV680NS1R6S","k":"SV680"}]},{"n":"MS1H4-10B30CB-S632R","h":"H4","f":40,"kw":0.1,"nr":3000,"nm":7000.0,"tr":0.32,"tm":1.12,"j":0.074,"v":220,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS1R6S","k":"SV680"},{"m":"SV680NS1R6S","k":"SV680"}]},{"n":"MS1H4-10B30CB-T331R","h":"H4","f":40,"kw":0.1,"nr":3000,"nm":6000.0,"tr":0.32,"tm":1.12,"j":0.072,"v":220,"e":"T3","b":0,"st":"B","d":[{"m":"SV630PS1R6I","k":"SV630"},{"m":"SV630NS1R6I","k":"SV630"}]},{"n":"MS1H4-10B30CB-T334R","h":"H4","f":40,"kw":0.1,"nr":3000,"nm":6000.0,"tr":0.32,"tm":1.12,"j":0.074,"v":220,"e":"T3","b":1,"st":"B","d":[{"m":"SV630PS1R6I","k":"SV630"},{"m":"SV630NS1R6I","k":"SV630"}]},{"n":"MS1H4-20B30CB-A331R","h":"H4","f":60,"kw":0.2,"nr":3000,"nm":7000.0,"tr":0.64,"tm":2.24,"j":0.22,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H4-20B30CB-A334R","h":"H4","f":60,"kw":0.2,"nr":3000,"nm":7000.0,"tr":0.64,"tm":2.24,"j":0.23,"v":220,"e":"A3","b":1,"st":"B","d":[{"m":"SV660FS1R6I","k":"SV660"},{"m":"SV660NS1R6I","k":"SV660"},{"m":"SV660NS1R6I-FS","k":"SV660"},{"m":"SV670AS1R6I","k":"SV670"},{"m":"SV660AS1R6I","k":"SV660"},{"m":"SV670NS1R6I-FS","k":"SV670"},{"m":"SV670NS1R6I","k":"SV670"},{"m":"SV660FS1R6I-FS","k":"SV660"},{"m":"SV660CS1R6I","k":"SV660"},{"m":"SV670PS1R6I","k":"SV670"},{"m":"SV670CS1R6I","k":"SV670"},{"m":"SV670CS1R6I-FS","k":"SV670"},{"m":"SV660PS1R6I","k":"SV660"},{"m":"SV670PS1R6I-FS","k":"SV670"}]},{"n":"MS1H4-20B30CB-A631R","h":"H4","f":60,"kw":0.2,"nr":3000,"nm":7000.0,"tr":0.64,"tm":2.24,"j":0.22,"v":220,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS1R6I","k":"SV680"},{"m":"SV680PS1R6I","k":"SV680"}]},{"n":"MS1H4-20B30CB-A634R","h":"H4","f":60,"kw":0.2,"nr":3000,"nm":7000.0,"tr":0.64,"tm":2.24,"j":0.23,"v":220,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS1R6I","k":"SV680"},{"m":"SV680PS1R6I","k":"SV680"}]},{"n":"MS1H4-20B30CB-S631R","h":"H4","f":60,"kw":0.2,"nr":3000,"nm":7000.0,"tr":0.64,"tm":2.24,"j":0.22,"v":220,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS1R6S","k":"SV680"},{"m":"SV680NS1R6S","k":"SV680"}]},{"n":"MS1H4-20B30CB-S634R","h":"H4","f":60,"kw":0.2,"nr":3000,"nm":7000.0,"tr":0.64,"tm":2.24,"j":0.23,"v":220,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS1R6S","k":"SV680"},{"m":"SV680NS1R6S","k":"SV680"}]},{"n":"MS1H4-20B30CB-T331R","h":"H4","f":60,"kw":0.2,"nr":3000,"nm":6000.0,"tr":0.64,"tm":2.24,"j":0.22,"v":220,"e":"T3","b":0,"st":"B","d":[{"m":"SV630PS1R6I","k":"SV630"},{"m":"SV630NS1R6I","k":"SV630"}]},{"n":"MS1H4-20B30CB-T334R","h":"H4","f":60,"kw":0.2,"nr":3000,"nm":6000.0,"tr":0.64,"tm":2.24,"j":0.23,"v":220,"e":"T3","b":1,"st":"B","d":[{"m":"SV630PS1R6I","k":"SV630"},{"m":"SV630NS1R6I","k":"SV630"}]},{"n":"MS1H4-40B30CB-A331R","h":"H4","f":60,"kw":0.4,"nr":3000,"nm":7000.0,"tr":1.27,"tm":4.45,"j":0.43,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV660FS2R8I","k":"SV660"},{"m":"SV660CS2R8I","k":"SV660"},{"m":"SV670CS2R8I","k":"SV670"},{"m":"SV660NS2R8I-FS","k":"SV660"},{"m":"SV660NS2R8I","k":"SV660"},{"m":"SV670AS2R8I","k":"SV670"},{"m":"SV660AS2R8I","k":"SV660"},{"m":"SV670NS2R8I","k":"SV670"},{"m":"SV660FS2R8I-FS","k":"SV660"},{"m":"SV670PS2R8I-FS","k":"SV670"},{"m":"SV660PS2R8I","k":"SV660"},{"m":"SV670PS2R8I","k":"SV670"},{"m":"SV670NS2R8I-FS","k":"SV670"},{"m":"SV670CS2R8I-FS","k":"SV670"}]},{"n":"MS1H4-40B30CB-A334R","h":"H4","f":60,"kw":0.4,"nr":3000,"nm":7000.0,"tr":1.27,"tm":4.45,"j":0.44,"v":220,"e":"A3","b":1,"st":"B","d":[{"m":"SV660FS2R8I","k":"SV660"},{"m":"SV660CS2R8I","k":"SV660"},{"m":"SV670CS2R8I","k":"SV670"},{"m":"SV660NS2R8I-FS","k":"SV660"},{"m":"SV660NS2R8I","k":"SV660"},{"m":"SV670AS2R8I","k":"SV670"},{"m":"SV660AS2R8I","k":"SV660"},{"m":"SV670NS2R8I","k":"SV670"},{"m":"SV660FS2R8I-FS","k":"SV660"},{"m":"SV670PS2R8I-FS","k":"SV670"},{"m":"SV660PS2R8I","k":"SV660"},{"m":"SV670PS2R8I","k":"SV670"},{"m":"SV670NS2R8I-FS","k":"SV670"},{"m":"SV670CS2R8I-FS","k":"SV670"}]},{"n":"MS1H4-40B30CB-A631R","h":"H4","f":60,"kw":0.4,"nr":3000,"nm":7000.0,"tr":1.27,"tm":4.45,"j":0.43,"v":220,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS2R8I","k":"SV680"},{"m":"SV680PS2R8I","k":"SV680"}]},{"n":"MS1H4-40B30CB-A634R","h":"H4","f":60,"kw":0.4,"nr":3000,"nm":7000.0,"tr":1.27,"tm":4.45,"j":0.44,"v":220,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS2R8I","k":"SV680"},{"m":"SV680PS2R8I","k":"SV680"}]},{"n":"MS1H4-40B30CB-S631R","h":"H4","f":60,"kw":0.4,"nr":3000,"nm":7000.0,"tr":1.27,"tm":4.45,"j":0.43,"v":220,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS2R8S","k":"SV680"},{"m":"SV680NS2R8S","k":"SV680"}]},{"n":"MS1H4-40B30CB-S634R","h":"H4","f":60,"kw":0.4,"nr":3000,"nm":7000.0,"tr":1.27,"tm":4.45,"j":0.44,"v":220,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS2R8S","k":"SV680"},{"m":"SV680NS2R8S","k":"SV680"}]},{"n":"MS1H4-40B30CB-T331R","h":"H4","f":60,"kw":0.4,"nr":3000,"nm":6000.0,"tr":1.27,"tm":4.45,"j":0.43,"v":220,"e":"T3","b":0,"st":"B","d":[{"m":"SV630PS2R8I","k":"SV630"},{"m":"SV630NS2R8I","k":"SV630"}]},{"n":"MS1H4-40B30CB-T334R","h":"H4","f":60,"kw":0.4,"nr":3000,"nm":6000.0,"tr":1.27,"tm":4.45,"j":0.44,"v":220,"e":"T3","b":1,"st":"B","d":[{"m":"SV630PS2R8I","k":"SV630"},{"m":"SV630NS2R8I","k":"SV630"}]},{"n":"MS1H4-55B30CB-A331R","h":"H4","f":80,"kw":0.55,"nr":3000,"nm":7000.0,"tr":1.75,"tm":6.13,"j":1.12,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV670CS5R5I","k":"SV670"},{"m":"SV660FS5R5I","k":"SV660"},{"m":"SV660CS5R5I","k":"SV660"},{"m":"SV660FS5R5I-FS","k":"SV660"},{"m":"SV670AS5R5I","k":"SV670"},{"m":"SV670PS5R5I-FS","k":"SV670"},{"m":"SV670NS5R5I","k":"SV670"},{"m":"SV670CS5R5I-FS","k":"SV670"},{"m":"SV660AS5R5I","k":"SV660"},{"m":"SV660NS5R5I","k":"SV660"},{"m":"SV670NS5R5I-FS","k":"SV670"},{"m":"SV670PS5R5I","k":"SV670"},{"m":"SV660PS5R5I","k":"SV660"},{"m":"SV660NS5R5I-FS","k":"SV660"}]},{"n":"MS1H4-55B30CB-A631R","h":"H4","f":80,"kw":0.55,"nr":3000,"nm":7000.0,"tr":1.75,"tm":6.13,"j":1.12,"v":220,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS5R5I","k":"SV680"},{"m":"SV680PS5R5I","k":"SV680"}]},{"n":"MS1H4-55B30CB-S631R","h":"H4","f":80,"kw":0.55,"nr":3000,"nm":7000.0,"tr":1.75,"tm":6.13,"j":1.12,"v":220,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS5R5S","k":"SV680"},{"m":"SV680NS5R5S","k":"SV680"}]},{"n":"MS1H4-55B30CB-T331R","h":"H4","f":80,"kw":0.55,"nr":3000,"nm":6000.0,"tr":1.75,"tm":6.13,"j":1.12,"v":220,"e":"T3","b":0,"st":"B","d":[{"m":"SV630NS5R5I","k":"SV630"}]},{"n":"MS1H4-75B30CB-A331R","h":"H4","f":80,"kw":0.75,"nr":3000,"nm":7000.0,"tr":2.39,"tm":8.37,"j":1.46,"v":220,"e":"A3","b":0,"st":"B","d":[{"m":"SV670CS5R5I","k":"SV670"},{"m":"SV660FS5R5I","k":"SV660"},{"m":"SV660CS5R5I","k":"SV660"},{"m":"SV660FS5R5I-FS","k":"SV660"},{"m":"SV670AS5R5I","k":"SV670"},{"m":"SV670PS5R5I-FS","k":"SV670"},{"m":"SV670NS5R5I","k":"SV670"},{"m":"SV670CS5R5I-FS","k":"SV670"},{"m":"SV660AS5R5I","k":"SV660"},{"m":"SV660NS5R5I","k":"SV660"},{"m":"SV670NS5R5I-FS","k":"SV670"},{"m":"SV670PS5R5I","k":"SV670"},{"m":"SV660PS5R5I","k":"SV660"},{"m":"SV660NS5R5I-FS","k":"SV660"}]},{"n":"MS1H4-75B30CB-A334R","h":"H4","f":80,"kw":0.75,"nr":3000,"nm":7000.0,"tr":2.39,"tm":8.37,"j":1.51,"v":220,"e":"A3","b":1,"st":"B","d":[{"m":"SV670CS5R5I","k":"SV670"},{"m":"SV660FS5R5I","k":"SV660"},{"m":"SV660CS5R5I","k":"SV660"},{"m":"SV660FS5R5I-FS","k":"SV660"},{"m":"SV670AS5R5I","k":"SV670"},{"m":"SV670PS5R5I-FS","k":"SV670"},{"m":"SV670NS5R5I","k":"SV670"},{"m":"SV670CS5R5I-FS","k":"SV670"},{"m":"SV660AS5R5I","k":"SV660"},{"m":"SV660NS5R5I","k":"SV660"},{"m":"SV670NS5R5I-FS","k":"SV670"},{"m":"SV670PS5R5I","k":"SV670"},{"m":"SV660PS5R5I","k":"SV660"},{"m":"SV660NS5R5I-FS","k":"SV660"}]},{"n":"MS1H4-75B30CB-A631R","h":"H4","f":80,"kw":0.75,"nr":3000,"nm":7000.0,"tr":2.39,"tm":8.37,"j":1.46,"v":220,"e":"A6","b":0,"st":"B","d":[{"m":"SV680NS5R5I","k":"SV680"},{"m":"SV680PS5R5I","k":"SV680"}]},{"n":"MS1H4-75B30CB-A634R","h":"H4","f":80,"kw":0.75,"nr":3000,"nm":7000.0,"tr":2.39,"tm":8.37,"j":1.51,"v":220,"e":"A6","b":1,"st":"B","d":[{"m":"SV680NS5R5I","k":"SV680"},{"m":"SV680PS5R5I","k":"SV680"}]},{"n":"MS1H4-75B30CB-S631R","h":"H4","f":80,"kw":0.75,"nr":3000,"nm":7000.0,"tr":2.39,"tm":8.37,"j":1.46,"v":220,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS5R5S","k":"SV680"},{"m":"SV680NS5R5S","k":"SV680"}]},{"n":"MS1H4-75B30CB-S634R","h":"H4","f":80,"kw":0.75,"nr":3000,"nm":7000.0,"tr":2.39,"tm":8.37,"j":1.51,"v":220,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS5R5S","k":"SV680"},{"m":"SV680NS5R5S","k":"SV680"}]},{"n":"MS1H4-75B30CB-T331R","h":"H4","f":80,"kw":0.75,"nr":3000,"nm":6000.0,"tr":2.39,"tm":8.37,"j":1.46,"v":220,"e":"T3","b":0,"st":"B","d":[{"m":"SV630NS5R5I","k":"SV630"}]},{"n":"MS1H4-75B30CB-T334R","h":"H4","f":80,"kw":0.75,"nr":3000,"nm":6000.0,"tr":2.39,"tm":8.37,"j":1.51,"v":220,"e":"T3","b":1,"st":"B","d":[{"m":"SV630NS5R5I","k":"SV630"}]},{"n":"MS1H4-10C30CB-A331R","h":"H4","f":80,"kw":1.0,"nr":3000,"nm":7000.0,"tr":3.18,"tm":11.13,"j":1.87,"v":380,"e":"A3","b":0,"st":"B","d":[{"m":"SV670PS7R6I","k":"SV670"},{"m":"SV660FS7R6I","k":"SV660"},{"m":"SV660PS7R6I","k":"SV660"},{"m":"SV670CS7R6I-FS","k":"SV670"},{"m":"SV670CS7R6I","k":"SV670"},{"m":"SV660CS7R6I","k":"SV660"},{"m":"SV670PS7R6I-FS","k":"SV670"},{"m":"SV670NS7R6I","k":"SV670"},{"m":"SV660FS7R6I-FS","k":"SV660"},{"m":"SV670AS7R6I","k":"SV670"},{"m":"SV660AS7R6I","k":"SV660"},{"m":"SV660NS7R6I","k":"SV660"},{"m":"SV660NS7R6I-FS","k":"SV660"},{"m":"SV670NS7R6I-FS","k":"SV670"}]},{"n":"MS1H4-10C30CB-A334R","h":"H4","f":80,"kw":1.0,"nr":3000,"nm":7000.0,"tr":3.18,"tm":11.13,"j":1.97,"v":380,"e":"A3","b":1,"st":"B","d":[{"m":"SV670PS7R6I","k":"SV670"},{"m":"SV660FS7R6I","k":"SV660"},{"m":"SV660PS7R6I","k":"SV660"},{"m":"SV670CS7R6I-FS","k":"SV670"},{"m":"SV670CS7R6I","k":"SV670"},{"m":"SV660CS7R6I","k":"SV660"},{"m":"SV670PS7R6I-FS","k":"SV670"},{"m":"SV670NS7R6I","k":"SV670"},{"m":"SV660FS7R6I-FS","k":"SV660"},{"m":"SV670AS7R6I","k":"SV670"},{"m":"SV660AS7R6I","k":"SV660"},{"m":"SV660NS7R6I","k":"SV660"},{"m":"SV660NS7R6I-FS","k":"SV660"},{"m":"SV670NS7R6I-FS","k":"SV670"}]},{"n":"MS1H4-10C30CB-A631R","h":"H4","f":80,"kw":1.0,"nr":3000,"nm":7000.0,"tr":3.18,"tm":11.13,"j":1.87,"v":380,"e":"A6","b":0,"st":"B","d":[{"m":"SV680PS7R6I","k":"SV680"},{"m":"SV680NS7R6I","k":"SV680"}]},{"n":"MS1H4-10C30CB-A634R","h":"H4","f":80,"kw":1.0,"nr":3000,"nm":7000.0,"tr":3.18,"tm":11.13,"j":1.97,"v":380,"e":"A6","b":1,"st":"B","d":[{"m":"SV680PS7R6I","k":"SV680"},{"m":"SV680NS7R6I","k":"SV680"}]},{"n":"MS1H4-10C30CB-S631R","h":"H4","f":80,"kw":1.0,"nr":3000,"nm":7000.0,"tr":3.18,"tm":11.13,"j":1.87,"v":380,"e":"S6","b":0,"st":"B","d":[{"m":"SV680PS7R6S","k":"SV680"},{"m":"SV680NS7R6S","k":"SV680"}]},{"n":"MS1H4-10C30CB-S634R","h":"H4","f":80,"kw":1.0,"nr":3000,"nm":7000.0,"tr":3.18,"tm":11.13,"j":1.97,"v":380,"e":"S6","b":1,"st":"B","d":[{"m":"SV680PS7R6S","k":"SV680"},{"m":"SV680NS7R6S","k":"SV680"}]},{"n":"MS1H4-10C30CB-T331R","h":"H4","f":80,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":11.13,"j":1.87,"v":380,"e":"T3","b":0,"st":"B","d":[{"m":"SV630PS7R6I","k":"SV630"},{"m":"SV630NS7R6I","k":"SV630"}]},{"n":"MS1H4-10C30CB-T334R","h":"H4","f":80,"kw":1.0,"nr":3000,"nm":6000.0,"tr":3.18,"tm":11.13,"j":1.97,"v":380,"e":"T3","b":1,"st":"B","d":[{"m":"SV630PS7R6I","k":"SV630"},{"m":"SV630NS7R6I","k":"SV630"}]}];
+
+const H_INFO = {
+  H1:{t:'H1 · 低惯量 / 小容量', d:'40–80 机座，转速高、惯量小，适合快速启停、轻载高节拍'},
+  H2:{t:'H2 · 低惯量 / 中容量', d:'100–130 机座，中功率段低惯量，兼顾响应与刚性'},
+  H3:{t:'H3 · 中惯量 / 中容量', d:'130–180 机座，中惯量大扭矩，适合皮带、丝杠、重载定位'},
+  H4:{t:'H4 · 中惯量 / 小容量', d:'40–80 机座，小功率中惯量，抗扰动优于 H1'}
+};
+const ENC_LABEL = {A3:'A3 23位', A6:'A6 26位', S6:'S6 安全26位', T3:'T3 18位'};
+const ENC_FULL  = {A3:'A3 · 23 位多圈绝对值（4,194,304 p/r）', A6:'A6 · 26 位多圈绝对值', S6:'S6 · 功能安全型 26 位多圈绝对值', T3:'T3 · 18 位多圈绝对值'};
+const COMM_LABEL = {P:'P · 脉冲', N:'N · EtherCAT', F:'F · PROFINET', C:'C · CANopen', A:'A · 模拟量'};
+const COMM_SHORT = {P:'脉冲', N:'EtherCAT', F:'PROFINET', C:'CANopen', A:'模拟量'};
+const LENS = [3,5,10];
+
+const $ = id => document.getElementById(id);
+const uniq = a => [...new Set(a)];
+const kwTxt = k => k < 1 ? Math.round(k*1000) + 'W' : k + 'kW';
+const commOf = model => (model.match(/^SV\d{3}([A-Z])/) || [])[1] || '?';
+const fsOf = model => /-FS$/.test(model);
+
+/* ============================================================
+   状态
+   ============================================================ */
+const DEFAULT = () => ({
+  h:'H1', v:220, f:40, kw:0.1, e:'A3', b:0, st:'B',
+  series:'SV660', comm:'N', fs:false,
+  len:5, outlet:'后出线', cPower:true, cEnc:true,
+  noCable:false
+});
+let S = DEFAULT(), BOM = [];
+
+/* ============================================================
+   可用性
+   ============================================================ */
+const pool  = () => CAT.filter(x => x.h === S.h && x.v === S.v);
+const frames = () => uniq(pool().map(x => x.f)).sort((a,b) => a-b);
+const kws   = () => uniq(pool().filter(x => x.f === S.f).map(x => x.kw)).sort((a,b) => a-b);
+const encs  = () => ['A3','A6','S6','T3'].filter(e => pool().some(x => x.f===S.f && x.kw===S.kw && x.e===e));
+const brakes= () => uniq(pool().filter(x=>x.f===S.f&&x.kw===S.kw&&x.e===S.e).map(x=>x.b)).sort();
+const sts   = () => uniq(pool().filter(x=>x.f===S.f&&x.kw===S.kw&&x.e===S.e&&x.b===S.b).map(x=>x.st)).sort();
+
+const motor = () => pool().find(x => x.f===S.f && x.kw===S.kw && x.e===S.e && x.b===S.b && x.st===S.st) || null;
+
+const drivePool = () => (motor() ? motor().d : []);
+const seriesList = () => uniq(drivePool().map(d => d.k)).sort();
+const commList = () => uniq(drivePool().filter(d => d.k === S.series).map(d => commOf(d.m))).sort();
+const fsAvail = () => drivePool().some(d => d.k === S.series && commOf(d.m) === S.comm && fsOf(d.m));
+const driveSel = () => {
+  const p = drivePool().filter(d => d.k === S.series && commOf(d.m) === S.comm);
+  if (!p.length) return null;
+  const f = p.find(d => fsOf(d.m) === S.fs) || p.find(d => fsOf(d.m)) || p[0];
+  return f.m;
+};
+
+/* 线缆规则：源自 MS1 系列手册线缆选型表。
+   带抱闸电机的动力线为 B 系列（动力 + 抱闸一体化），不再单独配抱闸线 */
+function cableSet(){
+  const m = motor(); if (!m) return null;
+  const L = '-' + S.len + '.0';
+  if (S.h === 'H1' || S.h === 'H4'){
+    const back = S.outlet === '后出线';
+    const p = back ? 'M108' : 'M107';
+    const b = back ? 'B108' : 'B107';
+    const e = back ? 'P125' : 'P124';
+    return {power:'S6-L-' + (S.b ? b : p) + L, enc:'S6-L-' + e + L,
+            rule:(S.outlet) + '，小功率端子型电机（' + (S.b ? 'B 系列含抱闸芯线' : 'M 系列纯动力') + '）'};
+  }
+  if (S.h === 'H2' || (S.h === 'H3' && m.kw <= 3.0)){
+    return {power:'S6-L-' + (S.b ? 'B011' : 'M011') + L, enc:'S6-L-P021' + L,
+            rule:'100/130 机座（1.8kW 及以下），' + (S.b ? 'B 系列含抱闸芯线' : 'M 系列纯动力')};
+  }
+  if (S.h === 'H3' && m.kw === 2.9){
+    return {power:'S6-L-' + (S.b ? 'B112' : 'M112') + L, enc:'S6-L-P021' + L,
+            rule:'180 机座 2.9kW，' + (S.b ? 'B 系列含抱闸芯线' : 'M 系列纯动力')};
+  }
+  return {power:'S6-L-' + (S.b ? 'B022' : 'M022') + L, enc:'S6-L-P021' + L,
+          rule:'180 机座 4.4kW 及以上，' + (S.b ? 'B 系列含抱闸芯线' : 'M 系列纯动力')};
+}
+
+/* ============================================================
+   归一化
+   ============================================================ */
+function ensure(){
+  if (!frames().length) return;
+  if (!frames().includes(S.f)) S.f = frames()[0];
+  if (!kws().length) return;
+  if (!kws().includes(S.kw)) S.kw = kws()[0];
+  const es = encs();
+  if (es.length && !es.includes(S.e)) S.e = es[0];
+  const bs = brakes();
+  if (bs.length && !bs.includes(S.b)) S.b = bs[0];
+  const ss = sts();
+  if (ss.length && !ss.includes(S.st)) S.st = ss[0];
+
+  const sl = seriesList();
+  if (sl.length && !sl.includes(S.series)) S.series = sl.includes('SV660') ? 'SV660' : sl[0];
+  const cl = commList();
+  if (cl.length && !cl.includes(S.comm)) S.comm = cl.includes('N') ? 'N' : cl[0];
+  if (!fsAvail()) S.fs = false;
+
+  if (S.h === 'H2' || S.h === 'H3') S.outlet = '后出线';
+}
+
+/* ============================================================
+   渲染
+   ============================================================ */
+function segHTML(key, opts, cur, cfg){
+  cfg = cfg || {};
+  const locked = cfg.locked || [], labels = cfg.labels || {}, tip = cfg.tip || {};
+  return '<div class="seg" data-seg="' + key + '">' + opts.map(function(o){
+    const dis = locked.indexOf(o) >= 0;
+    return '<button data-v="' + o + '" class="' + (o == cur ? 'on' : '') + '"' + (dis ? ' disabled' : '') +
+      ' title="' + (tip[o] || '') + '">' + (labels[o] || o) + '</button>';
+  }).join('') + '</div>';
+}
+function bindSegs(root, handlers){
+  root.querySelectorAll('[data-seg]').forEach(function(g){
+    const fn = handlers[g.dataset.seg];
+    if (!fn) return;
+    g.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){ if (b.disabled) return; fn(b.dataset.v); };
+    });
+  });
+}
+const chk = function(k, label, on, dis, tip){
+  return '<label class="chk ' + (dis ? 'dis' : '') + ' ' + (on && !dis ? 'on' : '') + '" title="' + (tip || '') + '">' +
+    '<input type="checkbox" data-k="' + k + '"' + (on ? ' checked' : '') + (dis ? ' disabled' : '') + '> ' + label + '</label>';
+};
+
+function renderCat(){
+  const el = $('sec-cat');
+  const hs = ['H1','H2','H3','H4'];
+  el.innerHTML =
+    '<div class="field"><div class="fl">惯量类别</div><div class="fc">' +
+      segHTML('h', hs, S.h, {
+        labels: Object.fromEntries(hs.map(function(h){ return [h, h + ' ' + (H_INFO[h].t.split('· ')[1] || '')]; }))
+      }) +
+      '<div class="note">' + H_INFO[S.h].d + '</div>' +
+    '</div></div>' +
+    '<div class="field"><div class="fl">电压等级</div><div class="fc">' +
+      segHTML('v', [220, 380], S.v, {
+        labels: {220:'220V（单相）', 380:'380V（三相）'},
+        locked: [220,380].filter(function(v){ return !CAT.some(function(x){ return x.h===S.h && x.v===v; }); }),
+        tip: {380:'该惯量类别无 380V 机型', 220:'该惯量类别无 220V 机型'}
+      }) +
+      '<div class="note">型号第 4 位为 B（220V）/ C（380V），选错电压驱动器会直接报欠压或过压</div>' +
+    '</div></div>';
+
+  bindSegs(el, {
+    h: function(v){ S.h = v; ensure(); render(); },
+    v: function(v){ S.v = Number(v); ensure(); render(); }
+  });
+}
+
+function renderMotor(){
+  const el = $('sec-motor');
+  const m = motor();
+  const fs_ = frames(), ks = kws(), es = encs(), bs = brakes(), ss = sts();
+
+  el.innerHTML =
+    '<div class="field"><div class="fl">法兰框号</div><div class="fc">' +
+      segHTML('f', fs_, S.f, {labels: Object.fromEntries(fs_.map(function(f){ return [f, f + ' 框']; }))}) +
+    '</div></div>' +
+
+    '<div class="field"><div class="fl">额定功率</div><div class="fc">' +
+      segHTML('kw', ks, S.kw, {labels: Object.fromEntries(ks.map(function(k){ return [k, kwTxt(k)]; }))}) +
+      (m ? '<div class="note">额定 ' + m.nr + ' rpm / 最大 ' + m.nm + ' rpm，额定扭矩 ' + m.tr + ' N·m</div>' : '') +
+    '</div></div>' +
+
+    '<div class="field"><div class="fl">编码器</div><div class="fc">' +
+      segHTML('e', ['A3','A6','S6','T3'], S.e, {
+        labels: ENC_LABEL,
+        locked: ['A3','A6','S6','T3'].filter(function(e){ return es.indexOf(e) < 0; })
+      }) +
+      '<div class="note">' + ENC_FULL[S.e] + '</div>' +
+    '</div></div>' +
+
+    '<div class="field"><div class="fl">抱闸</div><div class="fc">' +
+      segHTML('b', [0,1], S.b, {
+        labels: {0:'不带抱闸', 1:'带抱闸'},
+        locked: [0,1].filter(function(b){ return bs.indexOf(b) < 0; }),
+        tip: {1:'型号尾数变 2/4，转动惯量增加，垂直轴必须选'}
+      }) +
+    '</div></div>' +
+
+    '<div class="field ' + (ss.length === 1 ? 'locked' : '') + '">' +
+      '<div class="fl">结构代号 ' + (ss.length === 1 ? '<span class="tag lock">唯一</span>' : '') + '</div>' +
+      '<div class="fc">' + segHTML('st', ss, S.st, {
+        labels: Object.fromEntries(ss.map(function(s){ return [s, '结构 ' + s]; })),
+        tip: {B:'型号第 7 位 B，轴向/径向结构差异按样本确认', D:'型号第 7 位 D，轴向/径向结构差异按样本确认'}
+      }) + '<div class="note">同功率下 B/D 为两种轴端结构，型号不同但电气参数一致</div></div>' +
+    '</div>';
+
+  bindSegs(el, {
+    f:  function(v){ S.f = Number(v); ensure(); render(); },
+    kw: function(v){ S.kw = Number(v); ensure(); render(); },
+    e:  function(v){ S.e = v; ensure(); render(); },
+    b:  function(v){ S.b = Number(v); ensure(); render(); },
+    st: function(v){ S.st = v; ensure(); render(); }
+  });
+}
+
+function renderDrive(){
+  const el = $('sec-drive');
+  const sl = seriesList(), cl = commList();
+  const d = driveSel();
+
+  el.innerHTML =
+    '<div class="field"><div class="fl">驱动系列</div><div class="fc">' +
+      segHTML('series', sl, S.series, {
+        labels: Object.fromEntries(sl.map(function(s){
+          return [s, s + (s==='SV680'?' 旗舰':s==='SV670'?' 通用':s==='SV660'?' 标准':' 经济')];
+        }))
+      }) +
+      '<div class="note">SV660 标准型 / SV670 新一代通用 / SV680 高端旗舰，按成本与性能取舍</div>' +
+    '</div></div>' +
+
+    '<div class="field"><div class="fl">通讯接口</div><div class="fc">' +
+      segHTML('comm', ['N','P','F','C','A'], S.comm, {
+        labels: COMM_LABEL,
+        locked: ['N','P','F','C','A'].filter(function(c){ return cl.indexOf(c) < 0; })
+      }) +
+      '<div class="note">N=EtherCAT，P=脉冲，F=PROFINET，C=CANopen，A=模拟量</div>' +
+    '</div></div>' +
+
+    '<div class="field"><div class="fl">功能安全</div><div class="fc">' +
+      '<div class="seg">' + chk('fs', '带 -FS（SIL3 / STO）', S.fs, !fsAvail(),
+        fsAvail() ? '该型号提供 -FS 功能安全版本' : '该组合无 -FS 版本') + '</div>' +
+    '</div></div>' +
+
+    '<div class="field locked"><div class="fl">驱动器型号 <span class="tag lock">自动</span></div><div class="fc">' +
+      '<b style="font-size:13px">' + (d || '—') + '</b>' +
+      '<div class="note">' + (d ? '容量按电机功率在选型库中的标准配型取定' : '') + '</div>' +
+    '</div></div>';
+
+  el.querySelectorAll('.chk input').forEach(function(inp){
+    inp.onchange = function(){ S.fs = inp.checked; ensure(); render(); };
+  });
+  bindSegs(el, {
+    series: function(v){ S.series = v; ensure(); render(); },
+    comm:   function(v){ S.comm = v; ensure(); render(); }
+  });
+}
+
+function renderCable(){
+  const el = $('sec-cable');
+  const c = cableSet();
+  const terminal = S.h === 'H1' || S.h === 'H4';
+
+  el.innerHTML =
+    '<div class="field"><div class="fl">线缆长度</div><div class="fc">' +
+      segHTML('len', LENS, S.len, {labels: Object.fromEntries(LENS.map(function(l){ return [l, l + 'm']; }))}) +
+    '</div></div>' +
+
+    '<div class="field ' + (terminal ? '' : 'locked') + '">' +
+      '<div class="fl">出线方向 ' + (terminal ? '' : '<span class="tag lock">固定</span>') + '</div>' +
+      '<div class="fc">' + (terminal
+        ? segHTML('outlet', ['前出线','后出线'], S.outlet)
+        : '<b style="font-size:12.5px">后出线</b><div class="note">100/130/180 机座的线缆代号与出线方向无关</div>') +
+      '</div>' +
+    '</div>' +
+
+    '<div class="field"><div class="fl">线缆项</div><div class="fc">' +
+      '<div class="seg" style="gap:8px">' +
+        chk('cPower', '动力线缆', S.cPower, false) +
+        chk('cEnc', '编码器线缆', S.cEnc, false) +
+      '</div>' +
+      '<div class="note">' + (c ? c.rule + '；整根成品线两端预装插头' : '') + '</div>' +
+    '</div></div>' +
+
+    '<div class="field locked"><div class="fl">配套线缆 <span class="tag lock">自动</span></div><div class="fc">' +
+      '<div class="note" style="margin-top:0">' +
+        (c ? '动力 ' + c.power + '<br>编码器 ' + c.enc : '—') +
+      '</div>' +
+    '</div></div>';
+
+  el.querySelectorAll('.chk input').forEach(function(inp){
+    inp.onchange = function(){ S[inp.dataset.k] = inp.checked; ensure(); render(); };
+  });
+  bindSegs(el, {
+    len: function(v){ S.len = Number(v); render(); },
+    outlet: function(v){ S.outlet = v; render(); }
+  });
+}
+
+/* ---- 清单 ---- */
+function buildBOM(){
+  const m = motor(); if (!m) return [];
+  const out = [];
+  out.push({role:'电机', code:m.n, desc:m.h + ' · ' + m.f + '框 · ' + kwTxt(m.kw) + ' · ' + m.nr + 'rpm · ' +
+    m.tr + 'N·m · ' + S.v + 'V · ' + S.e + (S.b ? ' · 带抱闸' : '')});
+  const d = driveSel();
+  if (d) out.push({role:'驱动器', code:d, desc:S.series + ' · ' + (COMM_SHORT[S.comm] || S.comm) + ' · ' +
+    kwTxt(m.kw) + ' 配套' + (S.fs ? ' · 功能安全' : '')});
+  if (S.noCable) return out;
+  const c = cableSet();
+  if (c){
+    if (S.cPower) out.push({role:'动力线', code:c.power, desc:'动力线缆 ' + S.len + 'm' + (S.b ? '（含抱闸芯线）' : '')});
+    if (S.cEnc)   out.push({role:'编码器线', code:c.enc, desc:'编码器线缆 ' + S.len + 'm'});
+  }
+  return out;
+}
+
+function renderPreview(){
+  const items = buildBOM();
+  $('preview').innerHTML = items.map(function(it){
+    return '<div class="prow"><div class="k">' + it.role + '</div><div class="v">' + it.code + '</div></div>' +
+           '<div class="prow" style="border:0;padding:0 0 6px 60px"><div class="d">' + it.desc + '</div></div>';
+  }).join('') || '<div class="empty">请完成上方选择</div>';
+
+  const m = motor(), sp = $('specs');
+  if (m){
+    sp.style.display = '';
+    sp.innerHTML = '<b>电机参数</b>（' + m.n + '）' +
+      '<div class="kv"><span>额定功率 / 额定转速</span><span>' + kwTxt(m.kw) + ' / ' + m.nr + ' rpm</span></div>' +
+      '<div class="kv"><span>最大转速</span><span>' + Math.round(m.nm) + ' rpm</span></div>' +
+      '<div class="kv"><span>额定 / 最大扭矩</span><span>' + m.tr + ' / ' + m.tm + ' N·m</span></div>' +
+      '<div class="kv"><span>转动惯量</span><span>' + m.j + ' kg·cm²</span></div>' +
+      '<div class="kv"><span>编码器</span><span>' + S.e + '</span></div>' +
+      '<div class="kv"><span>法兰 / 电压</span><span>' + m.f + ' 框 / ' + S.v + 'V</span></div>';
+  } else sp.style.display = 'none';
+
+  let w = '';
+  if (S.v === 380) w += '<div class="info"><b>380V 机型：</b>型号第 4 位为 C，驱动器为三相进线（T 代码），不可与 220V 电机混用。</div>';
+  if (S.e === 'T3') w += '<div class="warn"><b>T3 · 18 位编码器：</b>最大转速受限于 6000 rpm 档，且不适用于高精度多圈定位的场合。</div>';
+  if (S.e === 'S6') w += '<div class="info"><b>S6 · 功能安全编码器：</b>配 -FS 驱动器才能用上安全功能（STO/SS1 等）。</div>';
+  if (S.b) w += '<div class="info"><b>带抱闸：</b>型号尾数为 2/4，动力线自动切到 B 系列（动力 + 抱闸一体），垂直轴必须选。</div>';
+  $('warnbox').innerHTML = w;
+  $('addBtn').disabled = !items.length;
+}
+
+function renderBOM(){
+  $('bomBody').innerHTML = BOM.map(function(r, i){
+    return '<tr><td style="color:var(--ink3)">' + (i+1) + '</td>' +
+      '<td class="code">' + r.code + '</td><td class="desc">' + r.desc + '</td>' +
+      '<td><span class="qty"><button data-q="-1" data-i="' + i + '">−</button>' +
+      '<input type="text" value="' + r.qty + '" data-i="' + i + '">' +
+      '<button data-q="1" data-i="' + i + '">+</button></span></td>' +
+      '<td><button class="del" data-i="' + i + '" title="删除">×</button></td></tr>';
+  }).join('');
+  $('bomEmpty').style.display = BOM.length ? 'none' : 'block';
+  $('cnt').textContent = BOM.length + ' 项 · ' + BOM.reduce(function(s, r){ return s + r.qty; }, 0) + ' 件';
+
+  $('bomBody').querySelectorAll('button[data-q]').forEach(function(b){
+    b.onclick = function(){ const i = +b.dataset.i; BOM[i].qty = Math.max(1, BOM[i].qty + (+b.dataset.q)); renderBOM(); };
+  });
+  $('bomBody').querySelectorAll('button.del').forEach(function(b){
+    b.onclick = function(){ BOM.splice(+b.dataset.i, 1); renderBOM(); };
+  });
+  $('bomBody').querySelectorAll('input[data-i]').forEach(function(inp){
+    inp.onchange = function(){ const i = +inp.dataset.i; const v = parseInt(inp.value, 10); BOM[i].qty = (isFinite(v) && v > 0) ? v : 1; renderBOM(); };
+  });
+}
+
+function render(){ renderCat(); renderMotor(); renderDrive(); renderCable(); renderPreview(); }
+
+/* ============================================================
+   交互
+   ============================================================ */
+$('addBtn').onclick = function(){
+  const items = buildBOM();
+  if (!items.length) return;
+  items.forEach(function(it){
+    const ex = BOM.find(function(r){ return r.code === it.code; });
+    if (ex) ex.qty += 1; else BOM.push({code:it.code, desc:it.desc, qty:1});
+  });
+  renderBOM();
+  toast('已添加 ' + items.length + ' 项到清单');
+};
+$('resetBtn').onclick = function(){ S = DEFAULT(); ensure(); render(); };
+$('clearBtn').onclick = function(){ if (BOM.length && !confirm('确定清空选型清单？')) return; BOM = []; renderBOM(); };
+$('noCable').onchange = function(e){ S.noCable = e.target.checked; render(); };
+
+$('copyBtn').onclick = async function(){
+  if (!BOM.length) return toast('清单为空');
+  const txt = BOM.map(function(r, i){ return (i+1) + '\t' + r.code + '\t' + r.qty + '\t' + r.desc; }).join('\n');
+  try { await navigator.clipboard.writeText(txt); toast('已复制到剪贴板'); }
+  catch(e){ toast('复制失败，请手动选择'); }
+};
+$('csvBtn').onclick = function(){
+  if (!BOM.length) return toast('清单为空');
+  const rows = [['序号','型号','说明','数量']].concat(BOM.map(function(r, i){ return [i+1, r.code, r.desc, r.qty]; }));
+  const csv = '\ufeff' + rows.map(function(r){
+    return r.map(function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+  }).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = '汇川伺服选型清单.csv';
+  a.click();
+  toast('已导出 CSV');
+};
+
+let tid;
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(tid); tid = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+}
+
+/* ============================================================
+   启动
+   ============================================================ */
+$('foot').innerHTML = '<b>数据来源与说明</b>' +
+  '<ol>' +
+  '<li><b>数据来源：</b>汇川官方选型器接口（<code>selectCondition/queryProduct</code>），抓取 MS1-R 系列共 <b>272 个电机型号</b>，含法兰框号、功率、额定/最大转速、额定/最大扭矩、转动惯量；配套驱动器取自每个型号的官方关联产品字段。</li>' +
+  '<li><b>型号规则：</b><code>MS1 + 惯量类别(H1–H4) + 功率代号 + 电压(B=220V / C=380V) + 30(转速) + 编码器位 + 结构(B/D) - 编码器(A3/A6/S6/T3) + 3 + 抱闸位 + R</code>。抱闸位：0/1 = 不带抱闸，2/4 = 带抱闸（该判断已用官方配件隐藏参数逐台核对）。</li>' +
+  '<li><b>编码器（官方释义）：</b>A3 = 23 位多圈绝对值；A6 = 26 位多圈绝对值；S6 = 功能安全型 26 位；T3 = 18 位多圈绝对值。T3 因分辨率限制，最大转速档位低于 A3。</li>' +
+  '<li><b>驱动器：</b>型号第二位字母为通讯方式（N=EtherCAT、P=脉冲、F=PROFINET、C=CANopen、A=模拟量），末位 <code>-FS</code> 为功能安全版本；容量代号由官方配型给出，不同系列同功率的容量代号可能不同（如 2kW：SV660 为 S012、SV670 为 S018）。</li>' +
+  '<li><b>线缆：</b>代号取自 MS1 系列手册线缆选型表。H1/H4 小机座区分前/后出线（M107/M108 动力、B107/B108 带抱闸、P124/P125 编码器）；H2 与 H3（1.8kW 及以下）用 M011/B011 + P021；H3 2.9kW 用 M112/B112；H3 4.4kW 及以上用 M022/B022。<b>带抱闸电机的动力线为 B 系列（动力 + 抱闸一体化），不单独配抱闸线。</b>注意：部分较新样本把 100/130 机座的动力线写作 <code>M111/B111</code>，下单前请按最新样本核对 <code>M011</code> 与 <code>M111</code>。</li>' +
+  '<li><b>未覆盖：</b>本页只做电机 + 驱动器 + 线缆，不含 SV630/SV670 之外的特殊机型、直线电机、直驱电机、编码器分辨率 26 位以上的特殊订货，也不含制动电阻、滤波器等驱动器侧选件。</li>' +
+  '</ol>';
+
+S = DEFAULT(); ensure(); render(); renderBOM();
+</script>
+</body>
+</html>
